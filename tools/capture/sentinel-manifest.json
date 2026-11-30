@@ -1,0 +1,345 @@
+{
+  "version": 2,
+  "capturedAt": "2026-11-30T16:54:44.512Z",
+  "source": {
+    "repo": "Sentinel demo (fictitious data)",
+    "commit": "-",
+    "mode": "imported screenshots",
+    "flagProfile": "-",
+    "locale": "en",
+    "theme": "-"
+  },
+  "screens": {
+    "sentinel-alerts": {
+      "route": "Alerts › Alerts",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "alerts.png",
+      "review": "Alert queue as it opens, multi-account alerts included; the Customer column (names) hidden; Portuguese alert names and the currency hidden where possible (decision t).",
+      "hero": {
+        "path": "assets/hero/sentinel-alerts.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 57334,
+        "quality": 0.82,
+        "sha256": "7d719393d68bc21fb284aca3ef37d50f2ad294d3d8b94b1dadfd11e6d9a1bdbb"
+      },
+      "file": {
+        "path": "assets/product/sentinel-alerts.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 162910,
+        "quality": 0.82,
+        "sha256": "06145276f7b67656984b5eff6a3d24b2556b64eb0358cba3a2d221312d3e8653"
+      }
+    },
+    "sentinel-alerts-mobile": {
+      "route": "Alerts › Alerts",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "source": "alerts-mobile.png",
+      "review": "Phone width; same hidden parts as the desktop alert queue.",
+      "file": {
+        "path": "assets/product/sentinel-alerts-mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 41176,
+        "quality": 0.82,
+        "sha256": "51c32687aae104a3d90015a8e7e641cf14ee3b38f9e2d701e9e0feeb933498a7"
+      }
+    },
+    "sentinel-transactions": {
+      "route": "Investigate › Transactions",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "transactions.png",
+      "review": "Username column left out through the cols parameter; the Connections column shown when it fits; amounts and lifetime value visible, the currency hidden where possible (decision t).",
+      "hero": {
+        "path": "assets/hero/sentinel-transactions.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 77170,
+        "quality": 0.82,
+        "sha256": "5b18bdedf48c589718c25f54cc439891b74e31747cd90dd8ba1c5465fbef8464"
+      },
+      "file": {
+        "path": "assets/product/sentinel-transactions.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 210802,
+        "quality": 0.82,
+        "sha256": "81369c04b1dc003ad68e48c18cf3abdf30931788615c05fadf2d209c0cf44506"
+      }
+    },
+    "sentinel-withdrawals": {
+      "route": "Investigate › Transactions (Withdrawal filter)",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "withdrawals-queue.png",
+      "review": "Withdrawals with their risk; not an approval queue.",
+      "file": {
+        "path": "assets/product/sentinel-withdrawals.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 218922,
+        "quality": 0.82,
+        "sha256": "d8d7322497db38cde9d93125dbb097d0e4015afb8e795f2f81b57adb54f84308"
+      }
+    },
+    "sentinel-withdrawals-mobile": {
+      "route": "Investigate › Transactions (Withdrawal filter)",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "source": "withdrawals-queue-mobile.png",
+      "review": "Phone width; Event, Risk and Amount only; the amount visible, the currency (BRL, R$) hidden where possible (decision t).",
+      "file": {
+        "path": "assets/product/sentinel-withdrawals-mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 63734,
+        "quality": 0.82,
+        "sha256": "69f1d75a7359e2a4379915652be845919153dfe9c0297424b8e6b1cb1eccf954"
+      }
+    },
+    "sentinel-transaction-detail": {
+      "route": "Transaction detail",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "withdrawal-detail.png",
+      "review": "Withdrawal in the manual queue. The first-round file has the multi-account verdict, the IP map and the \"Remote access\" reason blanked; the second round (RHS-062) shows the verdict and the reason, with the map hidden. Either way: IP addresses, cookie and fingerprint values (hashes), personal data and any place name hidden.",
+      "file": {
+        "path": "assets/product/sentinel-transaction-detail.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 162800,
+        "quality": 0.82,
+        "sha256": "427fd1140f892058fc77aa8ae0778e9332228813f7fcde2f569b4a6c75cf31c7"
+      }
+    },
+    "sentinel-alert-detail": {
+      "route": "Alert detail",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "case-detail.png",
+      "review": "Event data and review steps. The first-round file has the multi-account block, the fired rules, the Links tab and the name blanked; the second round (RHS-062) shows the block, the fired rules and the Links tab label. Either way: IP addresses, cookie and fingerprint values and personal data hidden.",
+      "file": {
+        "path": "assets/product/sentinel-alert-detail.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 156976,
+        "quality": 0.82,
+        "sha256": "8e4df4262d4183fb3762c5825cb679f0c7e8d83a83b26df96e699d31b933c523"
+      }
+    },
+    "sentinel-rules": {
+      "route": "Rules › Basic",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "rules.png",
+      "review": "Top of the basic rules: packages and categories, multi-accounting included; any category naming a country or regulator hidden.",
+      "hero": {
+        "path": "assets/hero/sentinel-rules.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 73472,
+        "quality": 0.82,
+        "sha256": "f8a37a559e13c92b2e823149ca51b4f7746713160bb2398b280564909a11f0fa"
+      },
+      "file": {
+        "path": "assets/product/sentinel-rules.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 200992,
+        "quality": 0.82,
+        "sha256": "2301af994c6df12f1c33766d39fa716e738219d056bb41c2d80a7d7d601b56f1"
+      }
+    },
+    "sentinel-approvals": {
+      "route": "Rules › Approvals",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "approvals.png",
+      "review": "Empty state; the internal endpoint sentence hidden.",
+      "file": {
+        "path": "assets/product/sentinel-approvals.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 72476,
+        "quality": 0.82,
+        "sha256": "69fe1f599e60d6498c3aded4ed8f7843c3f6ad593f820bdfaada7c3a1a8ed4e6"
+      }
+    },
+    "sentinel-roles": {
+      "route": "Team & access › Roles",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "users.png",
+      "review": "Permission matrix by role, never the list of people.",
+      "file": {
+        "path": "assets/product/sentinel-roles.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 102706,
+        "quality": 0.82,
+        "sha256": "806dee1b9e561ad769f1ba66d439034984d1e324af86f6f573f3b9425ddcbc84"
+      }
+    },
+    "sentinel-search": {
+      "route": "Global search (Ctrl+K)",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "global-search.png",
+      "review": "Search for a neutral English term; no customer names in the results.",
+      "file": {
+        "path": "assets/product/sentinel-search.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 76258,
+        "quality": 0.82,
+        "sha256": "8ec38b2622af33cd9384c3f12ff23d91f5924b5a45384ac4613df451603078d0"
+      }
+    },
+    "sentinel-customer": {
+      "route": "Customer file › Record",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "player-360-summary.png",
+      "review": "Status, KYC, balance and lifetime value visible; name, e-mail, avatar initials, IP addresses, cookie and fingerprint values and the country value hidden; no \"CPF\" text or \"Ver CPF\" button; currency hidden where possible (decision t).",
+      "file": {
+        "path": "assets/product/sentinel-customer.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 156838,
+        "quality": 0.82,
+        "sha256": "2fdefc10432a8825071e6a130c11230e30e35ead70fb090deb70d1fd18910c0a"
+      }
+    },
+    "sentinel-customer-mobile": {
+      "route": "Customer file › Record",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "source": "player-360-summary-mobile.png",
+      "review": "Phone width; same hidden parts as the desktop customer file; status, KYC, balance and lifetime value in view.",
+      "file": {
+        "path": "assets/product/sentinel-customer-mobile.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 43766,
+        "quality": 0.82,
+        "sha256": "91f0690f4ab9a1fefec903febbbd2c4f6904e79bbc53140add05d8443ea2c5e1"
+      }
+    },
+    "sentinel-radar": {
+      "route": "Radar",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "radar.png",
+      "review": "Dashboard; no IP address, cookie or fingerprint value, personal data or place name visible; maps hidden.",
+      "hero": {
+        "path": "assets/hero/sentinel-radar.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 57394,
+        "quality": 0.82,
+        "sha256": "4d19ab09cbcaeb425c2b759c220a6b2e53bab4ec7a0018e67d59bb48cbcdb5a2"
+      },
+      "file": {
+        "path": "assets/product/sentinel-radar.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 152068,
+        "quality": 0.82,
+        "sha256": "3548fd716920890687467af1ccb5b607e5b9f519d3064f2809fa788d87e1f8ea"
+      }
+    },
+    "sentinel-connections": {
+      "route": "Investigate › Connections",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "connections.png",
+      "review": "Links between accounts, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
+      "file": {
+        "path": "assets/product/sentinel-connections.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 119456,
+        "quality": 0.82,
+        "sha256": "af6bf3632d69db08d3c79aa2c0c18d0896a111992fb5b73157416b1183318619"
+      }
+    },
+    "sentinel-customer-overview": {
+      "route": "Customer file › Overview",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "customer-overview.png",
+      "review": "Fraud signals of one customer; name, e-mail, IP addresses, cookie and fingerprint values and any place name hidden; maps hidden.",
+      "file": {
+        "path": "assets/product/sentinel-customer-overview.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 196326,
+        "quality": 0.82,
+        "sha256": "71051f55ce07dbe36d059629df17bc8ccb0c341a9f8da0f203a1b01dc6a972e7"
+      }
+    },
+    "sentinel-customer-links": {
+      "route": "Customer file › Links",
+      "viewport": [
+        1600,
+        1000
+      ],
+      "scale": 2,
+      "source": "customer-links.png",
+      "review": "Linked accounts of one customer, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
+      "failed": "source not found: customer-links.png"
+    }
+  }
+}
