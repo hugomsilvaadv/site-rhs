@@ -12,7 +12,7 @@
         "bottom": 38.78125
       },
       "overflow": 0,
-      "header": "01  /  Operations overview (concept)"
+      "header": "01  /  Transactions"
     },
     "clicked": {
       "visible": 1,
@@ -24,13 +24,18 @@
         "bottom": 38.78125
       },
       "overflow": 0,
-      "header": "03  /  Payments overview (concept)"
+      "header": "03  /  Rules"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 282
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -48,7 +53,7 @@
         "bottom": 38.78125
       },
       "overflow": 0,
-      "header": "01  /  Vista de operaciones (concepto)"
+      "header": "01  /  Transacciones"
     },
     "clicked": {
       "visible": 1,
@@ -60,13 +65,18 @@
         "bottom": 38.78125
       },
       "overflow": 0,
-      "header": "03  /  Vista de pagos (concepto)"
+      "header": "03  /  Reglas"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 282
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -84,7 +94,7 @@
         "bottom": 45.5
       },
       "overflow": 0,
-      "header": "01  /  Operations overview (concept)"
+      "header": "01  /  Transactions"
     },
     "clicked": {
       "visible": 1,
@@ -96,13 +106,18 @@
         "bottom": 45.5
       },
       "overflow": 0,
-      "header": "03  /  Payments overview (concept)"
+      "header": "03  /  Rules"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -120,7 +135,7 @@
         "bottom": 45.5
       },
       "overflow": 0,
-      "header": "01  /  Vista de operaciones (concepto)"
+      "header": "01  /  Transacciones"
     },
     "clicked": {
       "visible": 1,
@@ -132,13 +147,18 @@
         "bottom": 45.5
       },
       "overflow": 0,
-      "header": "03  /  Vista de pagos (concepto)"
+      "header": "03  /  Reglas"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -156,7 +176,7 @@
         "bottom": 47.34375
       },
       "overflow": 0,
-      "header": "01  /  Operations overview (concept)"
+      "header": "01  /  Transactions"
     },
     "clicked": {
       "visible": 1,
@@ -168,13 +188,18 @@
         "bottom": 47.34375
       },
       "overflow": 0,
-      "header": "03  /  Payments overview (concept)"
+      "header": "03  /  Rules"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -192,7 +217,7 @@
         "bottom": 47.34375
       },
       "overflow": 0,
-      "header": "01  /  Vista de operaciones (concepto)"
+      "header": "01  /  Transacciones"
     },
     "clicked": {
       "visible": 1,
@@ -204,13 +229,18 @@
         "bottom": 47.34375
       },
       "overflow": 0,
-      "header": "03  /  Vista de pagos (concepto)"
+      "header": "03  /  Reglas"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -228,7 +258,7 @@
         "bottom": 52.2265625
       },
       "overflow": 0,
-      "header": "01  /  Operations overview (concept)"
+      "header": "01  /  Transactions"
     },
     "clicked": {
       "visible": 1,
@@ -240,13 +270,18 @@
         "bottom": 52.2265625
       },
       "overflow": 0,
-      "header": "03  /  Payments overview (concept)"
+      "header": "03  /  Rules"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []
@@ -264,7 +299,7 @@
         "bottom": 52.2265625
       },
       "overflow": 0,
-      "header": "01  /  Vista de operaciones (concepto)"
+      "header": "01  /  Transacciones"
     },
     "clicked": {
       "visible": 1,
@@ -276,13 +311,18 @@
         "bottom": 52.2265625
       },
       "overflow": 0,
-      "header": "03  /  Vista de pagos (concepto)"
+      "header": "03  /  Reglas"
     },
     "tour": {
       "shown": [
         "tour-alerts"
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "sentinel-alerts-mobile.webp",
+          "width": 298
+        }
+      ],
       "overflow": 0
     },
     "errors": []

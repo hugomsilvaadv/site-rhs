@@ -9,7 +9,7 @@ sys.path.insert(0, 'tools')
 import render, sections
 results = {}
 for code in render.published():
-    results['current_' + code] = open(render.route_file(code)).read() == render.render(code, render.hero_state())
+    results['current_' + code] = open(render.route_file(code), encoding='utf-8').read() == render.render(code, render.hero_state())
 render.check_parity()
 broken = copy.deepcopy(render.PAGE['es']); broken['nav'] = broken['nav'][:-1]
 saved = render.PAGE['es']; render.PAGE['es'] = broken
@@ -38,12 +38,20 @@ render.check_parity()
 en, xx = render.render('en', state), render.render('xx', state)
 results['published_linked'] = 'hreflang="xx" href="/xx/"' in en and 'data-language="xx"' in en
 results['third_page'] = '<html lang="xx">' in xx and 'og:locale" content="xx_XX"' in xx and 'rel="canonical" href="/xx/"' in xx
-results['third_file'] = str(render.route_file('xx')).endswith('xx/index.html')
+results['third_file'] = render.route_file('xx').as_posix().endswith('xx/index.html')
 render.LANGUAGES['xx']['published'] = False
-# Hero swap point: with the swap on (tools/capture/hero.json), the capture copies replace the concept art
-# and the badge says product UI; a missing copy stops the generator.
+# Hero swap point: off by default (no tools/capture/hero.json); only hero-swap.mjs turns it on, and then the
+# checkout's state names the three Sentinel screens, front panel first, with their capture copies. With the swap
+# on, the capture copies replace the concept art and the badge says product UI; a missing copy stops the generator.
 names = ['sentinel-transactions', 'sentinel-alerts', 'sentinel-rules']
-results['swap_off_by_default'] = state.get('active') is not True
+saved_state = render.HERO_STATE
+render.HERO_STATE = render.ROOT / 'tools/capture/hero-state-that-does-not-exist.json'
+results['swap_off_by_default'] = not render.hero_state().get('active')
+render.HERO_STATE = saved_state
+# Off the way the generator and tools/stage.mjs read it (a falsy value); on only as the boolean true.
+active = state.get('active')
+results['swap_state'] = not active or (active is True and state.get('screens') == names and bool(state.get('swappedAt'))
+                                       and all((render.ROOT / ('assets/hero/' + name + '.webp')).exists() for name in names))
 render.hero_file_exists = lambda rel: True
 swapped = render.render('en', {'active': True})
 results['swap_images'] = all('src="/assets/hero/' + name + '.webp"' in swapped for name in names)
@@ -61,4 +69,4 @@ assert.equal(run.status, 0, run.stderr);
 const results = JSON.parse(run.stdout.trim().split('\n').pop());
 for (const [name, ok] of Object.entries(results)) assert.equal(ok, true, name);
 assert.ok(results.current_en && results.current_es, 'pages regenerated');
-console.log('PASS: generator parity (checked-in pages = output), EN/ES structure guard, unpublished third language, hero swap point (off until hero-swap.mjs; needs the capture copies)');
+console.log('PASS: generator parity (checked-in pages = output), EN/ES structure guard, unpublished third language, hero swap point (off by default; on only as hero-swap.mjs leaves it, with the capture copies)');

@@ -3,20 +3,23 @@
 ## Fase 8 — o Sentinel como produto (2026-11-27, em andamento)
 
 O proprietário confirmou que os dados do demo do Sentinel são fictícios e que o produto pronto para venda hoje é o Sentinel; o back-office (PAM) ainda não está pronto e deve aparecer como "em desenvolvimento" (RHS-056). A fase 8 (`feat/site-f8-sentinel-20261127`, criada a partir da fase 7) traz:
-- a página com o Sentinel no centro (RHS-057): o H1 aprovado de produção, quatro áreas do Sentinel, How it works, Access & integration, os módulos por disponibilidade e a seção do back-office PAM com o selo "In development", sem imagens;
+- a página com o Sentinel no centro (RHS-057): o H1 aprovado de produção, cinco áreas do Sentinel (a quinta, Connections, desde RHS-062), How it works, Access & integration, os módulos por disponibilidade e a seção do back-office PAM com o selo "In development", sem imagens;
 - "Available" no lugar de "available now" (RHS-058);
 - `tools/capture/import.mjs`, que transforma os prints revisados do demo nas imagens do site, com o selo e a cópia do hero, sem reescrever nada;
 - `tools/stage.mjs`, que deixa de publicar os placeholders do back-office;
-- as correções da revisão da fase 7 (ordem dos passos de captura, testes, codificação UTF-8 do gerador e os botões de contato em espanhol entre 901 e 993 px).
+- as correções da revisão da fase 7 (ordem dos passos de captura, testes, codificação UTF-8 do gerador e os botões de contato em espanhol entre 901 e 993 px);
+- as 16 telas da segunda rodada no demo (`6278133`), 7 delas na página, e a troca do hero para as telas do Sentinel (RHS-065).
 
 | Item | Estado |
 |---|---|
-| Texto do Sentinel | Escrito a partir do relatório da primeira rodada no demo e auditado em três rodadas: 35 achados confirmados e aplicados (RHS-059), depois 8 (RHS-060) e 3 de gravidade baixa (RHS-061), com as lentes do Sentinel e do espanhol já sem achados. Falta conferi-lo com o inventário em texto (item s de `DECISIONS.md`) e fazer uma nova rodada de auditoria depois disso. |
-| Imagens | Nenhuma ainda: a página fica com texto, diagramas e a lista de telas até a importação. A segunda rodada no notebook (RHS-064) refaz as 13 telas da primeira sem o seletor de ambiente e acrescenta o Radar, Connections e a Overview e a aba Links da ficha. |
-| Hero | **Condição para publicar.** As imagens conceituais mostram multicontas, dispositivos, IP e cripto e não vão ao `main` com a fase 8; antes, a troca para `sentinel-transactions`, `sentinel-alerts` e `sentinel-rules` (RHS-057, RHS-059). Até lá, o selo delas diz "ILLUSTRATIVE CONCEPT · SIMULATED DATA · NOT THE CURRENT PRODUCT". Depois da troca, `tools/stage.mjs` deixa de publicar os três arquivos (RHS-060). |
+| Texto do Sentinel | Escrito a partir do relatório da primeira rodada no demo e auditado em três rodadas: 35 achados confirmados e aplicados (RHS-059), depois 8 (RHS-060) e 3 de gravidade baixa (RHS-061), com as lentes do Sentinel e do espanhol já sem achados. Falta conferi-lo com o inventário em texto (item s de `DECISIONS.md`) e fazer uma nova rodada de auditoria depois disso. Antes do merge, pela revisão de 2026-11-30 (RHS-065): o texto que manda o saque de risco à fila manual contradiz as faixas de decisão da tela Rules, agora na página, e a pontuação do detalhe do saque diverge do selo de risco. |
+| Imagens | 16 telas da segunda rodada no notebook (RHS-064) importadas em `6278133`; a aba Links da ficha ficou de fora. A página usa 10 dos 16 arquivos (RHS-065): 7 telas (as cinco áreas do tour, o detalhe do saque em How it works e a matriz de papéis em Access & integration), três delas também na versão de celular. Os outros 6 vão ao site só como arquivos. Na área Connections, sem o grafo, que tinha nomes, a imagem mostra um cartão grande vazio. |
+| Hero | Trocado em 2026-11-30 (RHS-065): `sentinel-transactions` na frente, `sentinel-alerts` e `sentinel-rules` recuados, com o selo "AVAILABLE · PRODUCT UI · SYNTHETIC DATA". O manifesto de integridade foi regravado, as imagens OG trazem a captura frontal e `tools/stage.mjs` não publica mais as três imagens conceituais (RHS-060). A condição de publicação de RHS-059 está cumprida. |
 | Multicontas | Liberado pelo proprietário em 2026-11-27 (RHS-062): a área Connections, as regras avançadas e o veredito de multicontas entraram no texto, só com o que o demo mostrou. As imagens continuam escondendo endereços IP, valores de cookie e fingerprint e dados pessoais. |
-| Testes | Os 11 testes do README foram adaptados à página nova. |
-| PR | Ainda não aberto. Ao `main` vai um só PR, o da fase 8, que contém as fases 1 a 7. |
+| Testes | Em 2026-11-30, no notebook Windows, passaram os 11 testes do README, o autoteste da importação, o da captura e o `hero-swap --check`. Navegador: o Chromium headless 1243 do Playwright 1.63 do back-office, sem instalar nada. `geometry` e `visual` rodaram contra o `main` servido na porta 8001, como em RHS-030, porque a referência V6 não está no notebook. O servidor local foi o `http.server` do Python com uma fila de conexões maior, porque o Windows recusa as que passam da fila padrão de 5. Não rodaram nesta rodada: Lighthouse, Safari e Firefox. |
+| Antes e depois | `docs/web-studio/real-product-evidence/before-after.md`: cada seção do `main` ao lado da fase 8, em inglês, a 1440 e a 390 px, com o nome de cada lado, e as outras quatro áreas do tour, que só existem na fase 8. |
+| Revisão independente | Em 2026-11-30, quatro lentes (a página, as afirmações diante das imagens, a exposição pública e os testes e registros), cada achado conferido por um verificador: nenhuma exposição nas imagens novas; 9 achados confirmados, 7 resolvidos e 2 levados ao item s (RHS-065). |
+| PR | Aberto em rascunho para o `main` em 2026-11-30. É o único PR que vai ao `main`, o da fase 8, e contém as fases 1 a 7. O merge publica em produção e depende de aprovação expressa. |
 
 ## Fase 7 — publicável sem prints (2026-11-27)
 
@@ -44,7 +47,7 @@ Para publicar faltam a conferência do preview com o login da Vercel, as decisõ
 | Capturas | Nenhuma de 30: são 30 placeholders, registrados em `tools/capture/placeholders.json`. O comando `node tools/capture/screens.mjs --dry-run` confere as 30 rotas no menu do back-office e diz o que ainda é placeholder. |
 | Hero | Três imagens conceituais, com os mesmos bytes do manifesto de integridade, e o selo "ILLUSTRATIVE CONCEPT · SIMULATED DATA". O ponto de troca está pronto (`tools/capture/hero-swap.mjs` e `tools/capture/hero.json`); o `--check` recusa, como esperado, enquanto houver placeholders. |
 | Folha de contato | Pendente: ela sai junto com as capturas reais (`tools/capture/contact-sheet.png`). Até agora só rodou o autoteste da ferramenta, contra o site estático. |
-| Antes e depois | `docs/web-studio/real-product-evidence/before-after.md`: cada seção do `main` ao lado da fase 6, em inglês, a 1440 e a 390 px, gerado de novo depois da revisão das afirmações. |
+| Antes e depois | `docs/web-studio/real-product-evidence/before-after.md`: cada seção do `main` ao lado da fase 6, em inglês, a 1440 e a 390 px, gerado de novo depois da revisão das afirmações. Desde 2026-11-30 o arquivo compara o `main` com a fase 8; a versão da fase 6 fica no histórico, em `0a428d9`. |
 
 ### Como trocar os placeholders (notebook Windows)
 

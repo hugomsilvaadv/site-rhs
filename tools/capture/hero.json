@@ -1,0 +1,9 @@
+{
+  "active": true,
+  "screens": [
+    "sentinel-transactions",
+    "sentinel-alerts",
+    "sentinel-rules"
+  ],
+  "swappedAt": "2026-11-30T21:27:25.578Z"
+}
