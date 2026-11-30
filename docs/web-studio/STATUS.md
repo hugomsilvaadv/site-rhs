@@ -19,7 +19,7 @@ O proprietário confirmou que os dados do demo do Sentinel são fictícios e que
 | Testes | Em 2026-11-30, no notebook Windows, passaram os 11 testes do README, o autoteste da importação, o da captura e o `hero-swap --check`. Navegador: o Chromium headless 1243 do Playwright 1.63 do back-office, sem instalar nada. `geometry` e `visual` rodaram contra o `main` servido na porta 8001, como em RHS-030, porque a referência V6 não está no notebook. O servidor local foi o `http.server` do Python com uma fila de conexões maior, porque o Windows recusa as que passam da fila padrão de 5. Não rodaram nesta rodada: Lighthouse, Safari e Firefox. |
 | Antes e depois | `docs/web-studio/real-product-evidence/before-after.md`: cada seção do `main` ao lado da fase 8, em inglês, a 1440 e a 390 px, com o nome de cada lado, e as outras quatro áreas do tour, que só existem na fase 8. |
 | Revisão independente | Em 2026-11-30, quatro lentes (a página, as afirmações diante das imagens, a exposição pública e os testes e registros), cada achado conferido por um verificador: nenhuma exposição nas imagens novas; 9 achados confirmados, 7 resolvidos e 2 levados ao item s (RHS-065). |
-| PR | Aberto em rascunho para o `main` em 2026-11-30. É o único PR que vai ao `main`, o da fase 8, e contém as fases 1 a 7. O merge publica em produção e depende de aprovação expressa. |
+| PR | #10, aberto em rascunho para o `main` em 2026-11-30. É o único PR que vai ao `main`, o da fase 8, e contém as fases 1 a 7. O merge publica em produção e depende de aprovação expressa. |
 
 ## Fase 7 — publicável sem prints (2026-11-27)
 
