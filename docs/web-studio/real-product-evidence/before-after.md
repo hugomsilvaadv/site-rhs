@@ -4,27 +4,33 @@ Before: `main` (published site). After: this branch. English, reduced motion. Ge
 
 | Section | Width | Before (main) | After (this branch) |
 |---|---|---|---|
-| hero | 1440 | ![](before-after/hero-1440-before.jpg) | ![](before-after/hero-1440-after.jpg) |
-| tour | 1440 | ![](before-after/tour-1440-before.jpg) | ![](before-after/tour-1440-after.jpg) |
-| modules | 1440 | ![](before-after/modules-1440-before.jpg) | ![](before-after/modules-1440-after.jpg) |
-| player-360 | 1440 | — (new section) | ![](before-after/player-360-1440-after.jpg) |
-| payments | 1440 | ![](before-after/payments-1440-before.jpg) | ![](before-after/payments-1440-after.jpg) |
-| compliance | 1440 | — (new section) | ![](before-after/compliance-1440-after.jpg) |
-| intelligence | 1440 | ![](before-after/intelligence-1440-before.jpg) | ![](before-after/intelligence-1440-after.jpg) |
-| security | 1440 | ![](before-after/security-1440-before.jpg) | ![](before-after/security-1440-after.jpg) |
-| pilot | 1440 | ![](before-after/pilot-1440-before.jpg) | ![](before-after/pilot-1440-after.jpg) |
-| company | 1440 | ![](before-after/company-1440-before.jpg) | ![](before-after/company-1440-after.jpg) |
-| contact | 1440 | ![](before-after/contact-1440-before.jpg) | ![](before-after/contact-1440-after.jpg) |
-| footer | 1440 | ![](before-after/footer-1440-before.jpg) | ![](before-after/footer-1440-after.jpg) |
-| hero | 390 | ![](before-after/hero-390-before.jpg) | ![](before-after/hero-390-after.jpg) |
-| tour | 390 | ![](before-after/tour-390-before.jpg) | ![](before-after/tour-390-after.jpg) |
-| modules | 390 | ![](before-after/modules-390-before.jpg) | ![](before-after/modules-390-after.jpg) |
-| player-360 | 390 | — (new section) | ![](before-after/player-360-390-after.jpg) |
-| payments | 390 | ![](before-after/payments-390-before.jpg) | ![](before-after/payments-390-after.jpg) |
-| compliance | 390 | — (new section) | ![](before-after/compliance-390-after.jpg) |
-| intelligence | 390 | ![](before-after/intelligence-390-before.jpg) | ![](before-after/intelligence-390-after.jpg) |
-| security | 390 | ![](before-after/security-390-before.jpg) | ![](before-after/security-390-after.jpg) |
-| pilot | 390 | ![](before-after/pilot-390-before.jpg) | ![](before-after/pilot-390-after.jpg) |
-| company | 390 | ![](before-after/company-390-before.jpg) | ![](before-after/company-390-after.jpg) |
-| contact | 390 | ![](before-after/contact-390-before.jpg) | ![](before-after/contact-390-after.jpg) |
-| footer | 390 | ![](before-after/footer-390-before.jpg) | ![](before-after/footer-390-after.jpg) |
+| Hero | 1440 | ![](before-after/hero-1440-before.jpg) | ![](before-after/hero-1440-after.jpg) |
+| Sentinel (tour) (main: Platform overview) | 1440 | ![](before-after/tour-1440-before.jpg) | ![](before-after/tour-1440-after.jpg) |
+| How it works (main: Payments & risk) | 1440 | ![](before-after/how-1440-before.jpg) | ![](before-after/how-1440-after.jpg) |
+| Access & integration (main: Built for control) | 1440 | ![](before-after/security-1440-before.jpg) | ![](before-after/security-1440-after.jpg) |
+| Modules (main: Our products) | 1440 | ![](before-after/modules-1440-before.jpg) | ![](before-after/modules-1440-after.jpg) |
+| Connected intelligence (main only) | 1440 | ![](before-after/intelligence-1440-before.jpg) | — (removed) |
+| The PAM back-office | 1440 | — (new) | ![](before-after/back-office-1440-after.jpg) |
+| Getting started (main: From data to decisions) | 1440 | ![](before-after/pilot-1440-before.jpg) | ![](before-after/pilot-1440-after.jpg) |
+| About RHS Labs | 1440 | ![](before-after/company-1440-before.jpg) | ![](before-after/company-1440-after.jpg) |
+| Get in touch | 1440 | ![](before-after/contact-1440-before.jpg) | ![](before-after/contact-1440-after.jpg) |
+| Footer | 1440 | ![](before-after/footer-1440-before.jpg) | ![](before-after/footer-1440-after.jpg) |
+| Sentinel (tour) › Connections | 1440 | — (new) | ![](before-after/tour-connections-1440-after.jpg) |
+| Sentinel (tour) › Alerts | 1440 | — (new) | ![](before-after/tour-alerts-1440-after.jpg) |
+| Sentinel (tour) › Rules | 1440 | — (new) | ![](before-after/tour-rules-1440-after.jpg) |
+| Sentinel (tour) › Customers | 1440 | — (new) | ![](before-after/tour-customers-1440-after.jpg) |
+| Hero | 390 | ![](before-after/hero-390-before.jpg) | ![](before-after/hero-390-after.jpg) |
+| Sentinel (tour) (main: Platform overview) | 390 | ![](before-after/tour-390-before.jpg) | ![](before-after/tour-390-after.jpg) |
+| How it works (main: Payments & risk) | 390 | ![](before-after/how-390-before.jpg) | ![](before-after/how-390-after.jpg) |
+| Access & integration (main: Built for control) | 390 | ![](before-after/security-390-before.jpg) | ![](before-after/security-390-after.jpg) |
+| Modules (main: Our products) | 390 | ![](before-after/modules-390-before.jpg) | ![](before-after/modules-390-after.jpg) |
+| Connected intelligence (main only) | 390 | ![](before-after/intelligence-390-before.jpg) | — (removed) |
+| The PAM back-office | 390 | — (new) | ![](before-after/back-office-390-after.jpg) |
+| Getting started (main: From data to decisions) | 390 | ![](before-after/pilot-390-before.jpg) | ![](before-after/pilot-390-after.jpg) |
+| About RHS Labs | 390 | ![](before-after/company-390-before.jpg) | ![](before-after/company-390-after.jpg) |
+| Get in touch | 390 | ![](before-after/contact-390-before.jpg) | ![](before-after/contact-390-after.jpg) |
+| Footer | 390 | ![](before-after/footer-390-before.jpg) | ![](before-after/footer-390-after.jpg) |
+| Sentinel (tour) › Connections | 390 | — (new) | ![](before-after/tour-connections-390-after.jpg) |
+| Sentinel (tour) › Alerts | 390 | — (new) | ![](before-after/tour-alerts-390-after.jpg) |
+| Sentinel (tour) › Rules | 390 | — (new) | ![](before-after/tour-rules-390-after.jpg) |
+| Sentinel (tour) › Customers | 390 | — (new) | ![](before-after/tour-customers-390-after.jpg) |
