@@ -21,14 +21,14 @@ LANGUAGES = {
 PAGE = {
  'en': {'title': 'RHS Labs Sentinel — Risk and fraud control for regulated betting operators',
         'description': 'Risk and fraud control for regulated betting operators: transaction risk scores, multi-account signals, '
-                       'alerts, rules with ready-made packages and manual review of risky withdrawals.',
+                       'alerts, rules with ready-made packages and recommendations on withdrawals.',
         'og_alt': 'RHS Labs Sentinel: risk and fraud control for regulated operators.',
         'nav': [['Platform', '#platform'], ['How it works', '#how'], ['Integration', '#security'], ['Modules', '#modules'], ['Back-office', '#back-office'], ['Pilot', '#pilot']],
         'skip': 'Skip to content', 'back_to_top': 'RHS Labs Sentinel — back to top', 'main_menu': 'Main menu',
         'open_navigation': 'Open navigation', 'close_navigation': 'Close navigation'},
  'es': {'title': 'RHS Labs Sentinel — Control de riesgo y fraude para operadores de apuestas regulados',
         'description': 'Control de riesgo y fraude para operadores de apuestas regulados: puntuación de riesgo de las transacciones, '
-                       'señales de multicuenta, alertas, reglas con paquetes listos para usar y revisión manual de los retiros de riesgo.',
+                       'señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
         'og_alt': 'RHS Labs Sentinel: control de riesgo y fraude para operadores regulados.',
         'nav': [['Plataforma', '#platform'], ['Cómo funciona', '#how'], ['Integración', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Saltar al contenido', 'back_to_top': 'RHS Labs Sentinel — volver al inicio', 'main_menu': 'Menú principal',
@@ -41,7 +41,7 @@ HERO = {
  'en': {'section': 'Sentinel platform showcase', 'eyebrow': 'SENTINEL PLATFORM',
         'h1': 'See risk. Stop fraud. <span>Stay ahead.</span>',
         'subtitle': 'RHS Labs Sentinel is risk and fraud control for regulated betting operators: '
-                    'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and manual review of risky withdrawals.',
+                    'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and recommendations on withdrawals.',
         'carousel': {'concept': 'Three concept illustrations of Sentinel', 'product': 'Three Sentinel screens'},
         'choose': 'Choose showcase screen', 'show': 'Show {name}', 'suffix': 'CONTINUOUS 3D ORBIT', 'roledescription': 'carousel',
         'pause': 'Pause motion', 'resume': 'Resume motion',
@@ -54,7 +54,7 @@ HERO = {
  'es': {'section': 'Presentación de la plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
         'h1': 'Vea el riesgo. Frene el fraude. <span>Anticípese.</span>',
         'subtitle': 'RHS Labs Sentinel es control de riesgo y fraude para operadores de apuestas regulados: '
-                    'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y revisión manual de los retiros de riesgo.',
+                    'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
         'carousel': {'concept': 'Tres ilustraciones conceptuales de Sentinel', 'product': 'Tres pantallas de Sentinel'},
         'choose': 'Elegir una pantalla', 'show': 'Mostrar {name}', 'suffix': 'ÓRBITA 3D CONTINUA', 'roledescription': 'carrusel',
         'pause': 'Pausar movimiento', 'resume': 'Reanudar movimiento',

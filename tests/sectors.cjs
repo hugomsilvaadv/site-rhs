@@ -30,7 +30,7 @@ assert.deepEqual(panels.map(x=>x.id),['tour-transactions','tour-connections','to
 assert.deepEqual(panels.map(x=>x.hidden),[false,true,true,true,true],'only the first area visible at load '+where);
 for(const x of panels){assert.ok(x.bullets>=2&&x.bullets<=3,x.id+' bullets');assert.ok(x.screens>=2,x.id+' screens');}
 // How it works, access and integration, modules, getting started.
-assert.equal(await p.locator('#how .rhs-flow-step').count(),6,'six steps of a risky withdrawal '+where);
+assert.equal(await p.locator('#how .rhs-flow-step').count(),6,'six steps of a withdrawal '+where);
 assert.equal(await p.locator('#how .rhs-flow-optional').count(),2,'two steps depend on the settings '+where);
 assert.equal(await p.locator('#how .rhs-capabilities li').count(),6,'six review capabilities '+where);
 assert.equal(await p.locator('#security .rhs-security-list li').count(),4,'four access and integration points '+where);assert.equal(await p.locator('#security .rhs-arch li').count(),3);
