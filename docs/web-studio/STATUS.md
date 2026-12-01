@@ -3,7 +3,7 @@
 ## Fase 8 — o Sentinel como produto (2026-11-27, em andamento)
 
 O proprietário confirmou que os dados do demo do Sentinel são fictícios e que o produto pronto para venda hoje é o Sentinel; o back-office (PAM) ainda não está pronto e deve aparecer como "em desenvolvimento" (RHS-056). A fase 8 (`feat/site-f8-sentinel-20261127`, criada a partir da fase 7) traz:
-- a página com o Sentinel no centro (RHS-057): o H1 aprovado de produção, cinco áreas do Sentinel (a quinta, Connections, desde RHS-062), How it works, Access & integration, os módulos por disponibilidade e a seção do back-office PAM com o selo "In development", sem imagens;
+- a página com o Sentinel no centro (RHS-057): o H1, que voltou ao aprovado de produção e, em 2026-12-01, passou a "See risk. Decide with confidence. Stay ahead." (RHS-070), cinco áreas do Sentinel (a quinta, Connections, desde RHS-062), How it works, Access & integration, os módulos por disponibilidade e a seção do back-office PAM com o selo "In development", sem imagens;
 - "Available" no lugar de "available now" (RHS-058);
 - `tools/capture/import.mjs`, que transforma os prints revisados do demo nas imagens do site, com o selo e a cópia do hero, sem reescrever nada;
 - `tools/stage.mjs`, que deixa de publicar os placeholders do back-office e, de `assets/product/` e `assets/hero/`, publica só as imagens que a página usa (RHS-069);

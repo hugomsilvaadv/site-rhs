@@ -39,7 +39,7 @@ PAGE = {
 # and swapped in on purpose (tools/capture/hero-swap.mjs); the badge under the orbit says which.
 HERO = {
  'en': {'section': 'Sentinel platform showcase', 'eyebrow': 'SENTINEL PLATFORM',
-        'h1': 'See risk. Stop fraud. <span>Stay ahead.</span>',
+        'h1': 'See risk. Decide with confidence. <span>Stay&nbsp;ahead.</span>',  # kept together: no lone "ahead." on a line
         'subtitle': 'RHS Labs Sentinel is risk and fraud control for regulated betting operators: '
                     'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and recommendations on withdrawals.',
         'carousel': {'concept': 'Three concept illustrations of Sentinel', 'product': 'Three Sentinel screens'},
@@ -52,7 +52,7 @@ HERO = {
                    ['Alerts', 'Triggers and review steps'],
                    ['Rules', 'Ready-made packages and basic rules']]},
  'es': {'section': 'Presentación de la plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
-        'h1': 'Vea el riesgo. Frene el fraude. <span>Anticípese.</span>',
+        'h1': 'Vea el riesgo. Decida con confianza. <span>Anticípese.</span>',
         'subtitle': 'RHS Labs Sentinel es control de riesgo y fraude para operadores de apuestas regulados: '
                     'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
         'carousel': {'concept': 'Tres ilustraciones conceptuales de Sentinel', 'product': 'Tres pantallas de Sentinel'},
