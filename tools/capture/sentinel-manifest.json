@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "capturedAt": "2026-11-30T16:54:44.512Z",
+  "capturedAt": "2026-12-01T12:45:23.215Z",
   "source": {
     "repo": "Sentinel demo (fictitious data)",
     "commit": "-",
@@ -124,14 +124,14 @@
       ],
       "scale": 2,
       "source": "withdrawal-detail.png",
-      "review": "Withdrawal in the manual queue. The first-round file has the multi-account verdict, the IP map and the \"Remote access\" reason blanked; the second round (RHS-062) shows the verdict and the reason, with the map hidden. Either way: IP addresses, cookie and fingerprint values (hashes), personal data and any place name hidden.",
+      "review": "A withdrawal recommended for rejection: 100 points, the \"Overall\" gauge also at 100, so the badge, the gauge and the decision band agree (RHS-068; it replaces the 30-point withdrawal in the manual queue, whose badge and gauge diverged). The multi-account verdict and the shared signals show as counts; names, IP addresses, cookie and fingerprint values (hashes), device identifiers, places, the network operator, the currency and the map hidden.",
       "file": {
         "path": "assets/product/sentinel-transaction-detail.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 162800,
+        "bytes": 164278,
         "quality": 0.82,
-        "sha256": "427fd1140f892058fc77aa8ae0778e9332228813f7fcde2f569b4a6c75cf31c7"
+        "sha256": "5a23fe1b0a2a380748e64a460a2f6ab889aadc8b6bcfb5f9a5bde7ea5bc06e2f"
       }
     },
     "sentinel-alert-detail": {
