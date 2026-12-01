@@ -43,7 +43,7 @@ HERO = {
         'subtitle': 'RHS Labs Sentinel is risk and fraud control for regulated betting operators: '
                     'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and recommendations on withdrawals.',
         'carousel': {'concept': 'Three concept illustrations of Sentinel', 'product': 'Three Sentinel screens'},
-        'choose': 'Choose showcase screen', 'show': 'Show {name}', 'suffix': 'CONTINUOUS 3D ORBIT', 'roledescription': 'carousel',
+        'choose': 'Choose showcase screen', 'show': 'Show {name}', 'roledescription': 'carousel',
         'pause': 'Pause motion', 'resume': 'Resume motion',
         'badge': {'concept': ['ILLUSTRATIVE CONCEPT', 'SIMULATED DATA', 'NOT THE CURRENT PRODUCT'],
                   'product': ['AVAILABLE', 'PRODUCT UI', 'SYNTHETIC DATA']},
@@ -56,7 +56,7 @@ HERO = {
         'subtitle': 'RHS Labs Sentinel es control de riesgo y fraude para operadores de apuestas regulados: '
                     'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
         'carousel': {'concept': 'Tres ilustraciones conceptuales de Sentinel', 'product': 'Tres pantallas de Sentinel'},
-        'choose': 'Elegir una pantalla', 'show': 'Mostrar {name}', 'suffix': 'ÓRBITA 3D CONTINUA', 'roledescription': 'carrusel',
+        'choose': 'Elegir una pantalla', 'show': 'Mostrar {name}', 'roledescription': 'carrusel',
         'pause': 'Pausar movimiento', 'resume': 'Reanudar movimiento',
         'badge': {'concept': ['CONCEPTO ILUSTRATIVO', 'DATOS SIMULADOS', 'NO ES EL PRODUCTO ACTUAL'],
                   'product': ['DISPONIBLE', 'INTERFAZ DEL PRODUCTO', 'DATOS SINTÉTICOS']},
@@ -217,7 +217,8 @@ def render_hero(code, state):
  # WCAG 2.2.2: the continuous orbit gets a pause control beside the dots (it also pauses the backlight).
  html = replace_once(html, v['dots_close'], f'</div>\n      <button class="carousel-pause" id="motion-toggle" type="button" aria-pressed="false" data-label-pause="{esc(h["pause"])}" data-label-resume="{esc(h["resume"])}">{h["pause"]}</button>\n    </div>\n    <p class="screen-name"')
  names = [panel['name'][code] for panel in panels]
- html = replace_once(html, v['title'], f'<p class="screen-name" id="showcase-title" data-suffix="{esc(h["suffix"])}">01 &nbsp; / &nbsp; {esc(names[0])}</p>')
+ # No data-suffix: the caption is the screen alone, without "CONTINUOUS 3D ORBIT" (RHS-071); hero-v6.js adds a suffix only when it is set.
+ html = replace_once(html, v['title'], f'<p class="screen-name" id="showcase-title">01 &nbsp; / &nbsp; {esc(names[0])}</p>')
  html = replace_once(html, v['badge'], '<div class="carousel-disclosure" data-hero-images="' + kind + '">' + ' &nbsp;·&nbsp; '.join(h['badge'][kind]) + '</div>')
  for index, ((figure, dot), panel) in enumerate(zip(v['panels'], panels)):
   # The front image is fetched first; the two side images wait (low priority) so the headline's font and the
