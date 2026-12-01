@@ -134,24 +134,6 @@
         "sha256": "5a23fe1b0a2a380748e64a460a2f6ab889aadc8b6bcfb5f9a5bde7ea5bc06e2f"
       }
     },
-    "sentinel-alert-detail": {
-      "route": "Alert detail",
-      "viewport": [
-        1600,
-        1000
-      ],
-      "scale": 2,
-      "source": "case-detail.png",
-      "review": "Event data and review steps. The first-round file has the multi-account block, the fired rules, the Links tab and the name blanked; the second round (RHS-062) shows the block, the fired rules and the Links tab label. Either way: IP addresses, cookie and fingerprint values and personal data hidden.",
-      "file": {
-        "path": "assets/product/sentinel-alert-detail.webp",
-        "width": 3200,
-        "height": 2000,
-        "bytes": 156976,
-        "quality": 0.82,
-        "sha256": "8e4df4262d4183fb3762c5825cb679f0c7e8d83a83b26df96e699d31b933c523"
-      }
-    },
     "sentinel-rules": {
       "route": "Rules › Basic",
       "viewport": [

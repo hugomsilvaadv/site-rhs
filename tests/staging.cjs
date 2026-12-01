@@ -13,5 +13,12 @@ for(const lang of ['en','es']){const jpg=fs.readFileSync(path.join(root,'public/
 // A registered "Screenshot pending" placeholder is never published.
 const crypto=require('node:crypto');const registry=JSON.parse(fs.readFileSync(path.join(root,'tools/capture/placeholders.json'),'utf8')).files;
 for(const [rel,hash] of Object.entries(registry)){const published=path.join(root,'public',rel);if(fs.existsSync(published))assert.notEqual(crypto.createHash('sha256').update(fs.readFileSync(published)).digest('hex'),hash,rel+' is a placeholder and must not be published');}
+// From assets/product/ and assets/hero/, exactly the files the two pages reference are published (RHS-069).
+const refs=new Set(['index.html','es/index.html'].flatMap(f=>[...fs.readFileSync(path.join(root,f),'utf8').matchAll(/\/?assets\/(product|hero)\/([A-Za-z0-9._-]+)/g)].map(m=>m[1]+'/'+m[2])));
+assert.ok(refs.size>0,'the pages reference product images');
+for(const dir of ['product','hero']){
+ for(const name of fs.readdirSync(path.join(root,'assets',dir))){const rel=dir+'/'+name;const pending=registry['assets/'+rel]!==undefined&&crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets',rel))).digest('hex')===registry['assets/'+rel];assert.equal(fs.existsSync(path.join(root,'public/assets',rel)),refs.has(rel)&&!pending,rel+(refs.has(rel)?' is referenced and must be published':' is not referenced and must stay out of the deploy'));}
+ const staged=path.join(root,'public/assets',dir);if(fs.existsSync(staged))for(const name of fs.readdirSync(staged))assert.ok(refs.has(dir+'/'+name),dir+'/'+name+' published without a reference');
+}
 const bad=spawnSync(process.execPath,['tools/stage.mjs'],{cwd:root,env:{...process.env,PUBLIC_SITE_ORIGIN:'http://localhost:8000/path'},encoding:'utf8'});assert.notEqual(bad.status,0,'invalid production origin is rejected');
-console.log('PASS: deployment allowlist (no placeholder), sitemap, absolute metadata and invalid-origin guard');
+console.log('PASS: deployment allowlist (no placeholder; from assets/product/ and assets/hero/ only the '+refs.size+' images the pages reference), sitemap, absolute metadata and invalid-origin guard');

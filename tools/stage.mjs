@@ -22,16 +22,26 @@ await mkdir(path.join(output,'assets'),{recursive:true});
 // never shows one, and the back-office capture plan keeps them only for its own future captures.
 const placeholders=JSON.parse(await readFile(path.join(root,'tools/capture/placeholders.json'),'utf8')).files;
 const placeholder=async rel=>placeholders[rel]!==undefined&&createHash('sha256').update(await readFile(path.join(root,rel))).digest('hex')===placeholders[rel];
+// From assets/product/ and assets/hero/, only the files the two pages reference are published (RHS-069): the
+// captures the page does not use and the back-office placeholders stay in the repository, out of the deploy.
+// A referenced file that is missing stops the staging instead of publishing a page with a broken image.
+const IMAGE_DIRS=['product','hero'];
+const referenced=new Set();
+for(const rel of ['index.html','es/index.html'])for(const m of (await readFile(path.join(root,rel),'utf8')).matchAll(/\/?assets\/(product|hero)\/([A-Za-z0-9._-]+)/g))referenced.add(m[1]+'/'+m[2]);
 for(const name of await readdir(path.join(root,'assets'))){
- if(name.endsWith('-fragment.html'))continue;
+ if(name.endsWith('-fragment.html')||IMAGE_DIRS.includes(name))continue;
  await cp(path.join(root,'assets',name),path.join(output,'assets',name),{recursive:true});
+}
+for(const ref of [...referenced].sort()){
+ await mkdir(path.dirname(path.join(output,'assets',ref)),{recursive:true});
+ await cp(path.join(root,'assets',ref),path.join(output,'assets',ref));
 }
 for(const rel of Object.keys(placeholders))if(await placeholder(rel))await rm(path.join(output,rel),{force:true});
 // After the deliberate hero swap (tools/capture/hero.json), the three concept dashboards are no longer published:
 // they show content the website must not depict (multi-account, devices, IP addresses, crypto).
 let hero={};try{hero=JSON.parse(await readFile(path.join(root,'tools/capture/hero.json'),'utf8'));}catch{}
 if(hero.active)for(const name of ['dashboard-1.webp','dashboard-2.webp','dashboard-3.webp'])await rm(path.join(output,'assets',name),{force:true});
-console.log('Staged public website only in public/. No studio documents or build tools included.');
+console.log('Staged public website only in public/, with the '+referenced.size+' product and hero images the pages reference. No studio documents or build tools included.');
 
 if(origin){
  for(const rel of ['index.html','es/index.html']){

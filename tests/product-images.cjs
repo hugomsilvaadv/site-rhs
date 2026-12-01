@@ -58,10 +58,13 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
     for (const [rel, buffer] of Object.entries(imported)) fs.writeFileSync(path.join(dir, rel), buffer);
     render();
     pages().forEach((html, i) => assert.deepEqual(referenced(html).filter(rel => !referenced(before[i]).includes(rel)), files.slice().sort(), 'rendering again shows the two captures and no other product image'));
+    // a capture the pages do not reference stays out of the deploy (RHS-069)
+    fs.writeFileSync(path.join(dir, 'assets/product/sentinel-unused.webp'), await fixture(3200, 2000, 'unused'));
     const stage = spawnSync(process.execPath, ['tools/stage.mjs'], { cwd: dir, encoding: 'utf8', env: { ...process.env, PUBLIC_SITE_ORIGIN: '' } });
     assert.equal(stage.status, 0, stage.stderr);
     for (const rel of plan) if (sha(fs.readFileSync(path.join(dir, rel))) === registry[rel]) assert.ok(!fs.existsSync(path.join(dir, 'public', rel)), rel + ' placeholder is never published');
     for (const rel of files) assert.ok(fs.existsSync(path.join(dir, 'public', rel)), rel + ' capture is published');
+    assert.ok(!fs.existsSync(path.join(dir, 'public/assets/product/sentinel-unused.webp')), 'a capture the pages do not reference is not published');
     server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1', '--directory', path.join(dir, 'public')], { stdio: 'ignore' });
     for (let i = 0; i < 40; i++) { try { await (await fetch(`http://127.0.0.1:${PORT}/`)).text(); break; } catch { await new Promise(r => setTimeout(r, 150)); } }
     for (const [width, rel] of [[1440, files[0]], [390, files[1]]]) {
@@ -101,6 +104,11 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
     assert.equal(staged.status, 0, staged.stderr);
     for (const name of ['dashboard-1.webp', 'dashboard-2.webp', 'dashboard-3.webp']) assert.ok(!fs.existsSync(path.join(dir, 'public/assets', name)), name + ' is not published after the swap');
     for (const name of HERO) assert.ok(fs.existsSync(path.join(dir, 'public/assets/hero', name + '.webp')), name + ' hero copy is published');
-    console.log('PASS: 30 back-office placeholders at the final paths, never shown nor published; an imported Sentinel capture appears after rendering again (desktop and phone); hero swap refuses missing copies, rewrites the integrity manifest, turns the product badge on and unpublishes the concept dashboards');
+    // a referenced image that is missing stops the staging instead of publishing a broken page
+    fs.rmSync(path.join(dir, `assets/hero/${HERO[2]}.webp`));
+    const broken = spawnSync(process.execPath, ['tools/stage.mjs'], { cwd: dir, encoding: 'utf8', env: { ...process.env, PUBLIC_SITE_ORIGIN: '' } });
+    assert.notEqual(broken.status, 0, 'staging stops when a referenced image is missing');
+    assert.match(broken.stderr, /ENOENT/, 'the missing file is reported');
+    console.log('PASS: 30 back-office placeholders at the final paths, never shown nor published; an imported Sentinel capture appears after rendering again (desktop and phone); only referenced captures are published and a missing one stops the staging; hero swap refuses missing copies, rewrites the integrity manifest, turns the product badge on and unpublishes the concept dashboards');
   } finally { server?.kill(); await browser.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

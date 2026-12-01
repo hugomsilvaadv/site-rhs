@@ -154,7 +154,7 @@ async function selfTest() {
     assert.deepEqual(again['sentinel-rules'].removed, ['assets/product/sentinel-rules.webp'], 'the earlier image of a refused screen is removed');
     assert.ok(existsSync(path.join(dir, 'assets/product/sentinel-alerts-mobile.webp')), 'the imported screens stay');
     // A folder with none of the listed PNGs (a wrong path) is refused before anything changes.
-    await assert.rejects(importAll({ from: path.join(dir, 'no-such-folder'), out: dir }), /none of the 17 listed PNGs/);
+    await assert.rejects(importAll({ from: path.join(dir, 'no-such-folder'), out: dir }), /none of the 16 listed PNGs/);
     assert.ok(existsSync(path.join(dir, 'assets/product/sentinel-alerts-mobile.webp')), 'nothing removed for a wrong folder');
     console.log('PASS: import self-test (sizes, badge, clean hero copy, budget, refused and missing sources, earlier images removed, wrong folder refused, contact sheet) in ' + dir);
   } finally { await rm(dir, { recursive: true, force: true }); }
