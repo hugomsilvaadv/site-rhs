@@ -8,7 +8,7 @@ replacement must match exactly once, so a changed fragment fails loudly instead 
 import json
 from html import escape as esc
 from pathlib import Path
-from sections import COPY, check_structure, cta_link, faq_jsonld, icon, lower_page, mailto, whatsapp_href
+from sections import CONTACT, COPY, LINKEDIN, check_structure, cta_link, faq_jsonld, icon, lower_page, mailto, whatsapp_href
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO_STATE = ROOT / 'tools/capture/hero.json'  # written by tools/capture/hero-swap.mjs, the hero swap point
@@ -16,6 +16,7 @@ SITE_CONFIG = json.loads((ROOT / 'site.config.json').read_text(encoding='utf-8')
 # RHS-079: the privacy policy page, from the drafts in docs/web-studio/drafts/, is built only when this flag is on.
 # It stays off until the owner, a lawyer, reviews the drafts.
 PRIVACY_PAGE = SITE_CONFIG.get('privacyPage') is True
+ORIGIN = SITE_CONFIG['productionOrigin'].rstrip('/')  # structured data needs absolute addresses
 DRAFTS = ROOT / 'docs/web-studio/drafts'
 
 LANGUAGES = {
@@ -31,23 +32,23 @@ def tag(code):
  return LANGUAGES[code].get('tag', code)
 
 PAGE = {
- 'en': {'title': 'RHS Labs Sentinel — Risk and fraud control for regulated betting operators',
-        'description': 'Risk and fraud control for regulated betting operators: transaction risk scores, multi-account signals, '
-                       'alerts, rules with ready-made packages and recommendations on withdrawals.',
+ 'en': {'title': 'RHS Labs Sentinel — Fraud and risk control for betting operators',
+        'description': 'Fraud and risk control for betting operators: a risk score per transaction, '
+                       'multi-account signals, alerts, ready-made rules and withdrawal recommendations.',
         'og_alt': 'RHS Labs Sentinel: risk and fraud control for regulated operators.',
         'nav': [['Platform', '#platform'], ['How it works', '#how'], ['Integration', '#security'], ['Modules', '#modules'], ['Back-office', '#back-office'], ['Pilot', '#pilot']],
         'skip': 'Skip to content', 'back_to_top': 'RHS Labs Sentinel — back to top', 'main_menu': 'Main menu',
         'open_navigation': 'Open navigation', 'close_navigation': 'Close navigation'},
- 'pt': {'title': 'RHS Labs Sentinel — Antifraude e controle de risco para bets autorizadas',
-        'description': 'Antifraude para bets: score de risco das transações, sinais de multicontas, alertas, regras com pacotes prontos '
-                       'e recomendações sobre saques, para operadoras de apostas reguladas.',
+ 'pt': {'title': 'RHS Labs Sentinel — Antifraude para bets autorizadas',
+        'description': 'Antifraude para bets: score de risco em cada transação, sinais de multicontas, alertas, '
+                       'regras prontas e recomendações sobre saques para operadoras reguladas.',
         'og_alt': 'RHS Labs Sentinel: controle de risco e fraude para operadoras reguladas.',
         'nav': [['Plataforma', '#platform'], ['Como funciona', '#how'], ['Integração', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Pular para o conteúdo', 'back_to_top': 'RHS Labs Sentinel — voltar ao topo', 'main_menu': 'Menu principal',
         'open_navigation': 'Abrir navegação', 'close_navigation': 'Fechar navegação'},
- 'es': {'title': 'RHS Labs Sentinel — Control de riesgo y fraude para operadores de apuestas regulados',
-        'description': 'Control de riesgo y fraude para operadores de apuestas regulados: puntuación de riesgo de las transacciones, '
-                       'señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
+ 'es': {'title': 'RHS Labs Sentinel — Antifraude para operadores de apuestas',
+        'description': 'Antifraude para operadores de apuestas: puntuación de riesgo de cada transacción, señales '
+                       'de multicuenta, alertas, reglas listas y recomendaciones de retiros.',
         'og_alt': 'RHS Labs Sentinel: control de riesgo y fraude para operadores regulados.',
         'nav': [['Plataforma', '#platform'], ['Cómo funciona', '#how'], ['Integración', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Saltar al contenido', 'back_to_top': 'RHS Labs Sentinel — volver al inicio', 'main_menu': 'Menú principal',
@@ -304,14 +305,28 @@ def render(code, state=None):
 <title>{p['title']}</title><meta name="description" content="{p['description']}">
 <link rel="canonical" href="{language['path']}">{alternates}<link rel="alternate" hreflang="x-default" href="/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="RHS Labs"><meta property="og:title" content="{p['title']}"><meta property="og:description" content="{p['description']}"><meta property="og:locale" content="{language['og_locale']}">{locale_alternates}<meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(p['og_alt'])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_image}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="{panels[0]['src']}" as="image" fetchpriority="high">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preload" href="{panels[0]['src']}" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/hero-v6.css"><link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script><script src="/assets/hero-v6.js" defer></script>
+<script type="application/ld+json">{site_jsonld(code)}</script>
 <script type="application/ld+json">{faq_jsonld(code)}</script>
 </head><body><a class="rhs-skip" href="#platform">{p['skip']}</a>
 {header}<main>{hero}
 {lower_page(code, languages, hero_kind, privacy_href(code))}</main></body></html>'''
+
+
+def site_jsonld(code):
+ """Organization and SoftwareApplication structured data (RHS-081): only facts the page states. No rating,
+ review, price or offer: none exists to show."""
+ org = f'{ORIGIN}/#organization'
+ data = {'@context': 'https://schema.org', '@graph': [
+  {'@type': 'Organization', '@id': org, 'name': 'RHS Labs', 'url': f'{ORIGIN}/', 'logo': f'{ORIGIN}/assets/icon-512.png',
+   'email': CONTACT, 'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressCountry': 'BR'}},
+  {'@type': 'SoftwareApplication', '@id': f'{ORIGIN}/#sentinel', 'name': 'Sentinel', 'applicationCategory': 'BusinessApplication',
+   'operatingSystem': 'Web', 'description': PAGE[code]['description'], 'url': ORIGIN + LANGUAGES[code]['path'],
+   'inLanguage': tag(code), 'publisher': {'@id': org}}]}
+ return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
 def unreviewed(text):
