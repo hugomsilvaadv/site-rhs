@@ -8,7 +8,7 @@ replacement must match exactly once, so a changed fragment fails loudly instead 
 import json
 from html import escape as esc
 from pathlib import Path
-from sections import COPY, check_structure, cta_link, lower_page, mailto
+from sections import COPY, check_structure, cta_link, icon, lower_page, mailto, whatsapp_href
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO_STATE = ROOT / 'tools/capture/hero.json'  # written by tools/capture/hero-swap.mjs, the hero swap point
@@ -240,7 +240,9 @@ def render_header(code):
  html = replace_once(html, v['main_menu'], f'aria-label="{esc(p["main_menu"])}"')
  html = replace_once(html, v['open_navigation'], f'aria-label="{esc(p["open_navigation"])}" data-label-open="{esc(p["open_navigation"])}" data-label-close="{esc(p["close_navigation"])}"')
  html = replace_once(html, v['languages'], '<span class="lang">' + ' · '.join(language_links(code)) + '</span>')
- html = replace_once(html, v['nav_close'], '<span class="rhs-mobile-language">' + ' · '.join(language_links(code)) + '</span></nav>')
+ # WhatsApp in the phone menu only (RHS-076); the desktop header keeps the demo button alone.
+ whatsapp = f'<a class="rhs-nav-whatsapp" href="{esc(whatsapp_href(code))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp-menu">{icon("whatsapp")}WhatsApp<span class="rhs-sr"> {COPY[code]["cta"]["whatsapp_opens"]}</span></a>'
+ html = replace_once(html, v['nav_close'], whatsapp + '<span class="rhs-mobile-language">' + ' · '.join(language_links(code)) + '</span></nav>')
  cta = COPY[code]['cta']
  html = replace_once(html, v['cta'], f'<a class="btn sm" href="{esc(mailto(code, "demo"))}" data-cta="demo">{cta["demo_short"]}<span class="rhs-sr"> {cta["opens"]}</span> <span aria-hidden="true">↗</span></a>')
  html = replace_once(html, v['links'], ''.join(f'<a href="{href}">{label}</a>' for label, href in p['nav']))

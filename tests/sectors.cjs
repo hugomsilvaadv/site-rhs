@@ -62,9 +62,12 @@ assert.equal(notice.includes('product'),imgs.length>0||hero==='product','the foo
 assert.equal(notice.includes('concept'),hero==='concept','the footer speaks of concept art only while the hero shows it '+where);
 assert.equal(await p.locator('.rhs-footer [data-notice]').count(),1,'one footer notice');
 // Conversion: "Request a demo" first (header, hero, contact), "Discuss a pilot" second (hero → #pilot, pilot, contact);
-// every CTA is a pre-filled e-mail with a subject and the template fields, never a form.
-const ctas=await p.locator('a[data-cta]').evaluateAll(els=>els.map(a=>({kind:a.dataset.cta,href:a.getAttribute('href'),where:a.closest('header')?'header':a.closest('#home')?'hero':a.closest('section')?.id})));
+// every e-mail CTA is a pre-filled e-mail with a subject and the template fields, never a form. WhatsApp (RHS-076) is in
+// the phone menu, the contact card and the floating button; tests/contact.cjs checks its number and greeting.
+const all=await p.locator('a[data-cta]').evaluateAll(els=>els.map(a=>({kind:a.dataset.cta,href:a.getAttribute('href'),where:a.closest('header')?'header':a.closest('#home')?'hero':a.closest('section')?.id||'page'})));
+const ctas=all.filter(c=>!c.kind.startsWith('whatsapp'));
 assert.deepEqual(ctas.map(c=>c.where+':'+c.kind),['header:demo','hero:demo','pilot:pilot','contact:demo','contact:pilot'],'CTA placement '+where);
+assert.deepEqual(all.filter(c=>c.kind.startsWith('whatsapp')).map(c=>c.where+':'+c.kind),['header:whatsapp-menu','contact:whatsapp','page:whatsapp-float'],'WhatsApp placement '+where);
 assert.equal(await p.locator('#home .hero-buttons a.alt').getAttribute('href'),'#pilot','secondary hero CTA explains how to start');
 const fields=lang==='es'?['Empresa:','Jurisdicción(es):','Volumen aproximado','Módulos de interés']:['Company:','Jurisdiction(s):','Approximate volume','Modules of interest'];
 for(const c of ctas){const url=new URL(c.href);assert.equal(url.protocol+url.pathname,'mailto:sales@rhs-labs.com');

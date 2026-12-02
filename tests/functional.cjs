@@ -27,7 +27,7 @@ const site = process.env.SITE_URL || 'http://127.0.0.1:8000/';
  await page.keyboard.press('Escape');
  assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await toggle.getAttribute('aria-label'),'Open navigation');
  assert.ok(await toggle.evaluate(el=>document.activeElement===el),'focus returns to the menu button');
- assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(els=>els.map(a=>a.hash).filter(h=>!document.getElementById(h.slice(1)))),[],'menu anchors exist');
+ assert.deepEqual(await page.locator('#main-nav > a[href^="#"]').evaluateAll(els=>els.map(a=>a.hash).filter(h=>!document.getElementById(h.slice(1)))),[],'menu anchors exist');
  // Tour: click each area; exactly one panel visible and labelled by its tab.
  const tabs=page.locator('#platform [role="tab"]');
  for(let i=0;i<await tabs.count();i++){

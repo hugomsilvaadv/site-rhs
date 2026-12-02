@@ -15,6 +15,10 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTACT = 'sales@rhs-labs.com'
+# The owner's WhatsApp Business number (+55 31 99587-1227) and the company page (RHS-076). Plain links: no script,
+# no tracking.
+WHATSAPP = '5531995871227'
+LINKEDIN = 'https://www.linkedin.com/company/145373465'
 # The registered placeholders (tools/capture/placeholders.json): a file that still matches one is never shown.
 PLACEHOLDERS = json.loads((ROOT / 'tools/capture/placeholders.json').read_text(encoding='utf-8'))['files']
 
@@ -60,6 +64,8 @@ SHAPES = {
  'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
  'pulse': '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
  'list': '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ 'whatsapp': '<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.2 18.6Z"/><path d="M9.3 8.6c-.3 1.4.4 3.1 1.8 4.4s3 2 4.3 1.7l.6-1.5-1.8-1-1 .8a4.6 4.6 0 0 1-2.5-2.5l.8-1-.9-1.8Z"/>',
+ 'copy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
 }
 
 
@@ -199,17 +205,20 @@ COPY = {
   'brandline': 'Risk and fraud control <br>for regulated operators.'},
  'contact': {'head': ['GET IN TOUCH', 'See Sentinel with<br>your own use cases.', 'Tell us about your operation and jurisdiction. We will walk you through Sentinel with synthetic data and discuss a pilot.'],
   'sales': 'Talk to our team', 'salessub': 'A walkthrough of Sentinel for your team, with synthetic data.',
-  'emailnote': 'Each button opens your email application with a short template to complete. This website does not send messages; please do not include player personal data.'},
+  'emailnote': 'The email buttons open your email application with a short template; without one, copy the address. WhatsApp opens a chat with our team. This website sends nothing itself; please do not include player personal data.'},
  'cta': {'demo': 'Request a demo', 'demo_short': 'Request a demo', 'pilot': 'Discuss a pilot', 'opens': '(opens your email application)',
   'mail': {'demo': ['Sentinel demo request', 'I would like a demo of RHS Labs Sentinel.'], 'pilot': ['Sentinel pilot program', 'We would like to discuss a Sentinel pilot.']},
   'fields': ['Company:', 'Jurisdiction(s):', 'Approximate volume (active players or monthly transactions):', 'Modules of interest (Fraud is available; Core, Payments and Intelligence are in development):'],
-  'greeting': 'Hello RHS Labs team,', 'privacy': 'Please do not include player personal data in this email.'},
+  'greeting': 'Hello RHS Labs team,', 'privacy': 'Please do not include player personal data in this email.',
+  'whatsapp': 'WhatsApp', 'whatsapp_text': 'Hello RHS Labs, I\'d like to learn about Sentinel for my operation.', 'whatsapp_opens': '(opens WhatsApp)',
+  'whatsapp_float': 'Talk to RHS Labs on WhatsApp',
+  'copy': 'Copy email', 'copied': 'Copied', 'copy_done': 'Email address copied.', 'copy_failed': 'Could not copy. Please select the address.'},
  'footer': {'tagline': 'Risk and fraud control for regulated operators.', 'nav': ['Platform', 'How it works', 'Integration', 'Modules', 'Back-office', 'Pilot', 'Company'], 'nav_label': 'Footer',
   'notice': {'available': 'Sentinel is available; scope and terms are confirmed in commercial discussions. The PAM back-office is in development.',
              'concept': 'The dashboards at the top of the page are concept illustrations with simulated data, not the current product.',
              'product': 'Product screens show synthetic demo data.',
              'map': 'Map in the customer screen: © OpenStreetMap contributors.'},
-  'privacy': 'Privacy & inquiries', 'privacynote': 'This static website has no inquiry form or analytics tracker. Only your language preference is stored in this browser. Email links open your own email app; please do not share player personal data. Organizational and data-handling details are confirmed before any pilot.'},
+  'privacy': 'Privacy & inquiries', 'privacynote': 'This static website has no inquiry form or analytics tracker. Only your language preference is stored in this browser. Email links open your own email app; the WhatsApp links open WhatsApp, a third-party service run by Meta. Please do not share player personal data through either channel. Organizational and data-handling details are confirmed before any pilot.'},
 },
 'es': {
  'status': {'available': 'Disponible', 'development': 'En desarrollo'},
@@ -290,17 +299,20 @@ COPY = {
   'brandline': 'Control de riesgo y fraude <br>para operadores regulados.'},
  'contact': {'head': ['CONTACTO', 'Vea Sentinel con<br>sus propios casos de uso.', 'Cuéntenos sobre su operación y su jurisdicción. Le mostraremos Sentinel con datos sintéticos y conversaremos sobre un piloto.'],
   'sales': 'Hable con nuestro equipo', 'salessub': 'Un recorrido por Sentinel para su equipo, con datos sintéticos.',
-  'emailnote': 'Cada botón abre su aplicación de correo con una breve plantilla para completar. Este sitio no envía mensajes; no incluya datos personales de jugadores.'},
+  'emailnote': 'Los botones de correo abren su aplicación de correo con una breve plantilla; si no tiene una, copie la dirección. WhatsApp abre una conversación con nuestro equipo. Este sitio no envía nada por sí mismo; no incluya datos personales de jugadores.'},
  'cta': {'demo': 'Solicitar una demostración', 'demo_short': 'Solicitar demo', 'pilot': 'Conversar sobre un piloto', 'opens': '(abre su aplicación de correo)',
   'mail': {'demo': ['Solicitud de demostración de Sentinel', 'Me gustaría ver una demostración de RHS Labs Sentinel.'], 'pilot': ['Programa piloto de Sentinel', 'Nos gustaría conversar sobre un piloto de Sentinel.']},
   'fields': ['Empresa:', 'Jurisdicción(es):', 'Volumen aproximado (jugadores activos o transacciones mensuales):', 'Módulos de interés (Fraud está disponible; Core, Payments e Intelligence están en desarrollo):'],
-  'greeting': 'Hola, equipo de RHS Labs:', 'privacy': 'Por favor, no incluya datos personales de jugadores en este correo.'},
+  'greeting': 'Hola, equipo de RHS Labs:', 'privacy': 'Por favor, no incluya datos personales de jugadores en este correo.',
+  'whatsapp': 'WhatsApp', 'whatsapp_text': 'Hola, RHS Labs. Me gustaría conocer Sentinel para mi operación.', 'whatsapp_opens': '(abre WhatsApp)',
+  'whatsapp_float': 'Hable con RHS Labs por WhatsApp',
+  'copy': 'Copiar correo', 'copied': 'Copiado', 'copy_done': 'Dirección de correo copiada.', 'copy_failed': 'No se pudo copiar. Seleccione la dirección.'},
  'footer': {'tagline': 'Control de riesgo y fraude para operadores regulados.', 'nav': ['Plataforma', 'Cómo funciona', 'Integración', 'Módulos', 'Back-office', 'Piloto', 'Empresa'], 'nav_label': 'Pie de página',
   'notice': {'available': 'Sentinel está disponible; el alcance y las condiciones se confirman en las conversaciones comerciales. El back-office PAM está en desarrollo.',
              'concept': 'Los paneles de la parte superior son ilustraciones conceptuales con datos simulados, no el producto actual.',
              'product': 'Las pantallas del producto muestran datos sintéticos de demostración.',
              'map': 'Mapa de la pantalla del cliente: © colaboradores de OpenStreetMap.'},
-  'privacy': 'Privacidad y consultas', 'privacynote': 'Este sitio estático no tiene formularios de consulta ni herramientas de analítica. Solo guarda su preferencia de idioma en este navegador. Los enlaces de correo abren su propia aplicación de correo; por favor, no comparta datos personales de jugadores. Los detalles organizativos y de tratamiento de datos se confirman antes de cualquier piloto.'},
+  'privacy': 'Privacidad y consultas', 'privacynote': 'Este sitio estático no tiene formularios de consulta ni herramientas de analítica. Solo guarda su preferencia de idioma en este navegador. Los enlaces de correo abren su propia aplicación de correo; los de WhatsApp abren WhatsApp, un servicio de terceros operado por Meta. Por favor, no comparta datos personales de jugadores por ninguno de los dos canales. Los detalles organizativos y de tratamiento de datos se confirman antes de cualquier piloto.'},
 },
 }
 FOOTER_LINKS = ['#platform', '#how', '#security', '#modules', '#back-office', '#pilot', '#company']
@@ -337,6 +349,22 @@ def mailto(lang, kind):
 def cta_link(lang, kind, cls='btn rhs-cta', arrow=True):
  c = COPY[lang]['cta']
  return f'<a class="{cls}" href="{esc(mailto(lang, kind))}" data-cta="{kind}">{c[kind]}<span class="rhs-sr"> {c["opens"]}</span>{" " + icon("arrow") if arrow else ""}</a>'
+
+
+def whatsapp_href(lang):
+ """WhatsApp click-to-chat with a greeting in the page's language: a plain link, no script, no tracking (RHS-076)."""
+ return f'https://wa.me/{WHATSAPP}?text={quote(COPY[lang]["cta"]["whatsapp_text"], safe="")}'
+
+
+def whatsapp_link(lang, cls='btn rhs-cta rhs-cta-alt rhs-cta-whatsapp'):
+ c = COPY[lang]['cta']
+ return f'<a class="{cls}" href="{esc(whatsapp_href(lang))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">{icon("whatsapp")}{c["whatsapp"]}<span class="rhs-sr"> {c["whatsapp_opens"]}</span></a>'
+
+
+def copy_button(lang):
+ """Fallback for visitors without an email app: copies the address. site.js shows it (it needs the clipboard)."""
+ c = COPY[lang]['cta']
+ return f'<button type="button" class="rhs-copy" data-copy="{CONTACT}" data-label="{esc(c["copy"])}" data-done="{esc(c["copied"])}" hidden>{icon("copy")}<span>{c["copy"]}</span></button>'
 
 
 def product_src(name):
@@ -411,7 +439,7 @@ def backoffice(t, n):
 def pilot(t, n):
  c = t['pilot']
  steps = ''.join(f'<li class="rhs-step"><span class="rhs-round-icon">{icon(ic)}</span><b class="rhs-step-number">0{i + 1}</b><h3>{title}</h3><p>{text}</p></li>' for i, (ic, (title, text)) in enumerate(zip(PILOT_ICONS, c['steps'])))
- return f'''<section id="pilot" class="rhs-sector rhs-process" data-sector="{n}"><span id="use-cases" class="rhs-anchor"></span><div class="wrap rhs-split"><div class="rhs-sector-copy">{kicker(n, c['head'][0])}<h2>{c['head'][1]}</h2><p>{c['head'][2]}</p>{cta_link(t['lang'], 'pilot')}</div><ol class="rhs-steps">{steps}</ol></div></section>'''
+ return f'''<section id="pilot" class="rhs-sector rhs-process" data-sector="{n}"><span id="use-cases" class="rhs-anchor"></span><div class="wrap rhs-split"><div class="rhs-sector-copy">{kicker(n, c['head'][0])}<h2>{c['head'][1]}</h2><p>{c['head'][2]}</p><div class="rhs-cta-row">{cta_link(t['lang'], 'pilot')}{copy_button(t['lang'])}</div></div><ol class="rhs-steps">{steps}</ol></div></section>'''
 
 
 def about(t, n):
@@ -421,8 +449,8 @@ def about(t, n):
 
 
 def contact(t, n):
- c = t['contact']
- return f'''<section id="contact" class="rhs-sector rhs-contact" data-sector="{n}"><div class="wrap rhs-split">{intro(n, c['head'])}<div class="rhs-sales-panel"><span class="rhs-icon-box">{icon('layers')}</span><div><h3>{c['sales']}</h3><p>{c['salessub']}</p><a class="rhs-sales-email" href="mailto:{CONTACT}">{CONTACT}</a></div><div class="rhs-cta-group">{cta_link(t['lang'], 'demo')}{cta_link(t['lang'], 'pilot', 'btn rhs-cta rhs-cta-alt', arrow=False)}</div><small>{c['emailnote']}</small></div></div></section>'''
+ c, lang = t['contact'], t['lang']
+ return f'''<section id="contact" class="rhs-sector rhs-contact" data-sector="{n}"><div class="wrap rhs-split">{intro(n, c['head'])}<div class="rhs-sales-panel"><span class="rhs-icon-box">{icon('layers')}</span><div><h3>{c['sales']}</h3><p>{c['salessub']}</p><p class="rhs-sales-email-row"><a class="rhs-sales-email" href="mailto:{CONTACT}">{CONTACT}</a>{copy_button(lang)}</p></div><div class="rhs-cta-group">{cta_link(lang, 'demo')}{whatsapp_link(lang)}{cta_link(lang, 'pilot', 'btn rhs-cta rhs-cta-alt', arrow=False)}</div><small>{c['emailnote']}</small></div></div></section>'''
 
 
 def footer(t, languages, notice):
@@ -440,4 +468,8 @@ def lower_page(lang, languages='', hero_kind='concept'):
  html = '\n'.join(sectors)
  shown = any(captured(name) for name in SHOTS)
  notice = ['available'] + (['concept'] if hero_kind == 'concept' else []) + (['product'] if shown or hero_kind == 'product' else []) + (['map'] if captured(MAP_SHOT) else [])
- return '<div class="rhs-content">\n' + html + '\n' + footer(t, languages, notice) + '\n</div>'
+ cta = t['cta']
+ # One status line for the copy buttons (aria-live) and the floating WhatsApp button, phones only (site.css).
+ copy_status = f'<p class="rhs-sr" id="rhs-copy-status" role="status" aria-live="polite" data-done="{esc(cta["copy_done"])}" data-failed="{esc(cta["copy_failed"])}"></p>'
+ float_whatsapp = f'<a class="rhs-wa-float" href="{esc(whatsapp_href(lang))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp-float" aria-label="{esc(cta["whatsapp_float"] + " " + cta["whatsapp_opens"])}">{icon("whatsapp")}</a>'
+ return '<div class="rhs-content">\n' + html + '\n' + footer(t, languages, notice) + '\n' + copy_status + float_whatsapp + '\n</div>'

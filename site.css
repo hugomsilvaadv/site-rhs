@@ -154,3 +154,20 @@ html:not(.rhs-js) .rhs-content .rhs-tour-panel[hidden]:target{display:grid}
 @media(max-width:359px){.rhs-content .rhs-sales-panel{grid-template-columns:1fr}.rhs-content .rhs-sales-panel>.rhs-cta-group,.rhs-content .rhs-sales-panel>small{grid-column:1}.rhs-content .rhs-flat-brand{gap:10px}.rhs-content .rhs-tour-tab{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.rhs-content *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.rhs-content .rhs-tour-tab[aria-selected="true"]{outline:2px solid ButtonText}.rhs-content .rhs-num{border:1px solid CanvasText}}
+/* RHS-076, phase 1 (contact): WhatsApp in the contact card, the phone menu and a floating button on phones; Copy email. */
+.rhs-cta-whatsapp .rhs-icon,.rhs-nav-whatsapp .rhs-icon{width:18px;height:18px}
+.rhs-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rhs-cta-row .rhs-cta{margin:0}
+.rhs-copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:rgba(20,40,66,.7);color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer}
+.rhs-copy[hidden]{display:none}
+.rhs-copy .rhs-icon{width:16px;height:16px}
+.rhs-copy:hover{background:#1d344d}
+.rhs-copy.is-copied{border-color:var(--accent);color:var(--accent2)}
+.rhs-copy:focus-visible,.rhs-wa-float:focus-visible,.rhs-nav-whatsapp:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.rhs-sales-email-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:9px 0 0}
+.rhs-sales-email-row .rhs-sales-email{margin-top:0}
+.rhs-nav-whatsapp{display:none}
+@media(max-width:1000px){#main-nav .rhs-nav-whatsapp{display:inline-flex;align-items:center;gap:8px;color:var(--accent2)}}
+.rhs-wa-float{display:none}
+@media(max-width:767px){.rhs-wa-float{position:fixed;z-index:60;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#062623;border:1px solid var(--accent2);box-shadow:0 8px 24px rgba(3,12,24,.45);transition:opacity .2s,transform .2s,visibility .2s}.rhs-wa-float .rhs-icon{width:26px;height:26px;stroke-width:1.8}.rhs-wa-float.is-tucked,.rhs-menu-open .rhs-wa-float{opacity:0;visibility:hidden;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.rhs-wa-float{transition:none}}

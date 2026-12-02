@@ -39,6 +39,7 @@ node tests/visual.cjs
 node tests/orbit.cjs
 node tests/geometry.cjs
 node tests/product-images.cjs
+node tests/contact.cjs
 ```
 
 `tests/generator.cjs` and `tests/integrity.cjs` need no browser: the first checks that the checked-in pages equal the generator output, that EN/ES keep the same copy structure, that a registered but unpublished third language changes nothing, and that the hero swap point stays off until `tools/capture/hero-swap.mjs` turns it on with the capture copies; the second checks the orbit images against the integrity manifest and the badge under the orbit.
