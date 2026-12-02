@@ -61,7 +61,7 @@ O mock reproduz a jurisdição de um único país (moeda, meio de pagamento, doc
 
 ## Sentinel (demo com dados fictícios)
 
-As telas do Sentinel vêm do demo da RHS, fotografadas no notebook do proprietário, que faz o login. Antes de cada print, os dados pessoais e os blocos que o site não mostra são escondidos na própria página. Desde a terceira rodada (RHS-072), o que fica escondido aparece coberto por uma máscara cinza, desenhada numa camada por cima da página, sem reescrever nada; a moeda e as caixas que ficariam vazias saem do layout. Depois, `import.mjs` transforma os PNGs no formato do site, sem reescrever nada:
+As telas do Sentinel vêm do demo da RHS, fotografadas no notebook do proprietário, que faz o login. Os dados do demo são sintéticos e, desde a quarta rodada (RHS-075), o print mostra a tela como ela é: nada é escondido nem mascarado, nem os dados pessoais, os endereços IP, os valores de cookie e de fingerprint, os mapas, a moeda e os textos em português, nem a busca, o seletor de ambiente, o de idioma e a conta logada da barra lateral, nem a equipe. Só sai do layout, sem máscara, o que for token, chave de API, segredo ou endereço interno de infraestrutura (na quarta rodada, só a frase da tela Approvals que cita um caminho da API interna), e o detalhe do alerta continua fora (RHS-069). O print é da página, sem nada do navegador nem do sistema, e por isso nada é recortado. Depois, `import.mjs` transforma os PNGs no formato do site, sem reescrever nada:
 
 ```powershell
 cd C:\caminho\site-rhs
@@ -77,7 +77,7 @@ node tools/capture/import.mjs C:\caminho\capturas-demo
 - Commit de `assets/product/sentinel-*.webp`, `assets/hero/sentinel-*.webp`, `tools/capture/sentinel-manifest.json` e da folha de contato.
 - `node tools/capture/import.mjs --self-test` confere a ferramenta sem imagens reais.
 
-Depois do push, gere a página de novo (`py tools/render.py`; sem Python no notebook, peça à sessão na nuvem) e faça commit de `index.html` e `es/index.html`: só então as imagens aparecem, no tour, em "How it works" e em "Access & integration". O hero troca à parte, de propósito, com as três telas `sentinel-transactions`, `sentinel-alerts` e `sentinel-rules`:
+Depois do push, gere a página de novo (`py tools/render.py`; sem Python no notebook, peça à sessão na nuvem) e faça commit de `index.html` e `es/index.html`: só então as imagens aparecem, no tour, em "How it works" e em "Access & integration". O hero troca à parte, de propósito, com as três telas `sentinel-transactions`, `sentinel-alerts` e `sentinel-rules`. Numa rodada nova, a importação refaz as cópias do hero, e o manifesto de integridade deixa de bater com elas: rode de novo os quatro comandos abaixo, que o regravam de propósito e refazem as imagens OG:
 
 ```powershell
 node tools/capture/hero-swap.mjs --check

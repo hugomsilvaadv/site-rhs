@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "capturedAt": "2026-12-02T01:04:19.607Z",
+  "capturedAt": "2026-12-02T15:54:13.237Z",
   "source": {
     "repo": "Sentinel demo (fictitious data)",
     "commit": "-",
@@ -18,22 +18,22 @@
       ],
       "scale": 2,
       "source": "alerts.png",
-      "review": "Alert queue as it opens, multi-account alerts included; the Customer column (names) hidden; Portuguese alert names and the currency hidden where possible (decision t).",
+      "review": "Alert queue as it opens (open alerts, all time): customer names and IDs, the alert names as the demo writes them, in Portuguese (\"Saque com score alto\"), alert IDs, amounts with the currency (BRL), deadlines and \"Unassigned\"; nothing hidden (RHS-075).",
       "hero": {
         "path": "assets/hero/sentinel-alerts.webp",
         "width": 1586,
         "height": 992,
-        "bytes": 57334,
+        "bytes": 83566,
         "quality": 0.82,
-        "sha256": "7d719393d68bc21fb284aca3ef37d50f2ad294d3d8b94b1dadfd11e6d9a1bdbb"
+        "sha256": "b33186f2ffac0b4a21558c0470bb0f0638ea78bb45d4fb2e04408d7c5439b489"
       },
       "file": {
         "path": "assets/product/sentinel-alerts.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 162910,
+        "bytes": 232232,
         "quality": 0.82,
-        "sha256": "06145276f7b67656984b5eff6a3d24b2556b64eb0358cba3a2d221312d3e8653"
+        "sha256": "6798b4da65a1506fcd7961349676a9f95b638a550144166afa52c350473ed314"
       }
     },
     "sentinel-alerts-mobile": {
@@ -44,14 +44,14 @@
       ],
       "scale": 2,
       "source": "alerts-mobile.png",
-      "review": "Phone width; same hidden parts as the desktop alert queue.",
+      "review": "Phone width; the same queue as cards (name and ID, alert name and ID, deadline and status; the phone cards have no amount); nothing hidden (RHS-075).",
       "file": {
         "path": "assets/product/sentinel-alerts-mobile.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 41176,
+        "bytes": 69898,
         "quality": 0.82,
-        "sha256": "51c32687aae104a3d90015a8e7e641cf14ee3b38f9e2d701e9e0feeb933498a7"
+        "sha256": "f2d4332936ff972e47e6ef012332787be57205cc6de0dc6b09b1dcfa135152d1"
       }
     },
     "sentinel-transactions": {
@@ -62,22 +62,22 @@
       ],
       "scale": 2,
       "source": "transactions.png",
-      "review": "Username column left out through the cols parameter; the Connections column shown when it fits; amounts and lifetime value visible, the currency hidden where possible (decision t).",
+      "review": "The default columns of the list (all events, all time), the Username column with name and e-mail included; amounts and lifetime value with the currency (BRL); nothing hidden (RHS-075).",
       "hero": {
         "path": "assets/hero/sentinel-transactions.webp",
         "width": 1586,
         "height": 992,
-        "bytes": 77170,
+        "bytes": 90164,
         "quality": 0.82,
-        "sha256": "5b18bdedf48c589718c25f54cc439891b74e31747cd90dd8ba1c5465fbef8464"
+        "sha256": "d4e0a5ab7c165f5925e6a963db0c4de37c38e2c6e5265a98e88a8a7030af56d9"
       },
       "file": {
         "path": "assets/product/sentinel-transactions.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 210802,
+        "bytes": 248590,
         "quality": 0.82,
-        "sha256": "81369c04b1dc003ad68e48c18cf3abdf30931788615c05fadf2d209c0cf44506"
+        "sha256": "5badd4ac1a27ae1193573086b25c16ac5aa80e15c74263007d70247d2ef3a036"
       }
     },
     "sentinel-withdrawals": {
@@ -88,14 +88,14 @@
       ],
       "scale": 2,
       "source": "withdrawals-queue.png",
-      "review": "Withdrawals with their risk; not an approval queue.",
+      "review": "Withdrawals with their risk, in the default columns, names and e-mails included; not an approval queue; nothing hidden (RHS-075). A long \"Suspected · VPN/proxy\" pill widens the Connections column, so the table scrolls sideways and the Amount column is cut at its right edge, with LTV and When out of view (the product's own layout).",
       "file": {
         "path": "assets/product/sentinel-withdrawals.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 218922,
+        "bytes": 227440,
         "quality": 0.82,
-        "sha256": "d8d7322497db38cde9d93125dbb097d0e4015afb8e795f2f81b57adb54f84308"
+        "sha256": "994f9cba6eddf2193b1c5fbefc019a8b60f26f59926eb52128899a8e11d84460"
       }
     },
     "sentinel-withdrawals-mobile": {
@@ -106,14 +106,14 @@
       ],
       "scale": 2,
       "source": "withdrawals-queue-mobile.png",
-      "review": "Phone width; Event, Risk and Amount only; the amount visible, the currency (BRL, R$) hidden where possible (decision t).",
+      "review": "Phone width; Risk, Event and Amount, the columns chosen through the cols parameter so that the amount fits the phone; the amount with the currency (BRL); nothing hidden (RHS-075).",
       "file": {
         "path": "assets/product/sentinel-withdrawals-mobile.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 63734,
+        "bytes": 67220,
         "quality": 0.82,
-        "sha256": "69f1d75a7359e2a4379915652be845919153dfe9c0297424b8e6b1cb1eccf954"
+        "sha256": "57de8514d2f864e220129429731c891a19baa9d1f53670da979209b84e8f81fa"
       }
     },
     "sentinel-transaction-detail": {
@@ -124,14 +124,14 @@
       ],
       "scale": 2,
       "source": "withdrawal-detail.png",
-      "review": "A withdrawal recommended for rejection: 100 points, the \"Overall\" gauge also at 100, so the badge, the gauge and the decision band agree (RHS-068; it replaces the 30-point withdrawal in the manual queue, whose badge and gauge diverged). The multi-account verdict and the shared signals show as counts; names, IP addresses, cookie and fingerprint values (hashes), device identifiers, places, the network operator and the map hidden. Since RHS-072, what is hidden shows as a gray mask, and the ID chip with its copy button, the separator before the amount and the currency are out of the layout, so the heading reads \"Withdrawal 400.00\".",
+      "review": "A withdrawal recommended for rejection: 100 points, the \"Overall\" gauge also at 100, so the badge, the gauge and the decision band agree (RHS-068). Nothing hidden since RHS-075: the heading reads \"Withdrawal · R$ 400.00\", next to the ID chip; the customer and the linked accounts by name, IP addresses, place, device, cookie and fingerprint values (hashes) and device identifiers in view. The badge says \"High risk\" and the gauge \"Critical\", the same number in different words (RHS-068). The list of the rules that fired is below the fold: in view are their count (\"Rules fired 6\") and the label's reasons in words, without rule codes or points.",
       "file": {
         "path": "assets/product/sentinel-transaction-detail.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 170766,
-        "quality": 0.82,
-        "sha256": "dd003a7a3bff7ed9bad18410ac4dbc87f4238e62e0c9fbfac6702fdacb4e1fdf"
+        "bytes": 234208,
+        "quality": 0.78,
+        "sha256": "a8bcb9de2bf4cf1620392c25e2006e4dc4d6d40ab393619bc00874dd5da72903"
       }
     },
     "sentinel-rules": {
@@ -142,22 +142,22 @@
       ],
       "scale": 2,
       "source": "rules.png",
-      "review": "Top of the basic rules: packages and categories, multi-accounting included; any category naming a country or regulator hidden.",
+      "review": "Top of the basic rules (Recipes): the decision bands, packages and categories, multi-accounting included, and recipe cards with their points and thresholds; the one category that names the country and the regulator (\"Brazil regulatory (SPA)\") in view since RHS-075.",
       "hero": {
         "path": "assets/hero/sentinel-rules.webp",
         "width": 1586,
         "height": 992,
-        "bytes": 73472,
+        "bytes": 75206,
         "quality": 0.82,
-        "sha256": "f8a37a559e13c92b2e823149ca51b4f7746713160bb2398b280564909a11f0fa"
+        "sha256": "30aa85f24d72761613bcb046adb60cbdb2b9e259b3c5972b5929a7ecbc686181"
       },
       "file": {
         "path": "assets/product/sentinel-rules.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 200992,
+        "bytes": 206316,
         "quality": 0.82,
-        "sha256": "2301af994c6df12f1c33766d39fa716e738219d056bb41c2d80a7d7d601b56f1"
+        "sha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5"
       }
     },
     "sentinel-approvals": {
@@ -168,14 +168,14 @@
       ],
       "scale": 2,
       "source": "approvals.png",
-      "review": "Empty state; the internal endpoint sentence hidden.",
+      "review": "Empty state (\"Nothing waiting for approval\"). The sentence under it names an internal back-office API path, so it is out of the layout (RHS-075: internal infrastructure addresses stay out); nothing else hidden.",
       "file": {
         "path": "assets/product/sentinel-approvals.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 72476,
+        "bytes": 75948,
         "quality": 0.82,
-        "sha256": "69fe1f599e60d6498c3aded4ed8f7843c3f6ad593f820bdfaada7c3a1a8ed4e6"
+        "sha256": "98fc3b310507e21eb8b23e5190dbca234222a0a361d4c1dad5e623b0eb9b1b77"
       }
     },
     "sentinel-roles": {
@@ -186,14 +186,14 @@
       ],
       "scale": 2,
       "source": "users.png",
-      "review": "Permission matrix by role, never the list of people.",
+      "review": "Permission matrix by role, never the list of people (Teammates is never photographed).",
       "file": {
         "path": "assets/product/sentinel-roles.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 102706,
+        "bytes": 108940,
         "quality": 0.82,
-        "sha256": "806dee1b9e561ad769f1ba66d439034984d1e324af86f6f573f3b9425ddcbc84"
+        "sha256": "a03eca5684b9a4cf9eccb49d984fd68cd1bd98c7066181a8c18327e81355477d"
       }
     },
     "sentinel-search": {
@@ -204,14 +204,14 @@
       ],
       "scale": 2,
       "source": "global-search.png",
-      "review": "Search for a neutral English term; no customer names in the results.",
+      "review": "Search for a neutral English term (\"withdrawal\") over the alert queue: the rules the palette lists, with their codes; nothing hidden (RHS-075).",
       "file": {
         "path": "assets/product/sentinel-search.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 76258,
+        "bytes": 86886,
         "quality": 0.82,
-        "sha256": "8ec38b2622af33cd9384c3f12ff23d91f5924b5a45384ac4613df451603078d0"
+        "sha256": "5bc6b01e8a26a24fb994e82ca73d79540cef8c55066a6d7227ed214f9e2e4b48"
       }
     },
     "sentinel-customer": {
@@ -222,14 +222,14 @@
       ],
       "scale": 2,
       "source": "player-360-summary.png",
-      "review": "Status, KYC, balance and lifetime value visible; name, e-mail, avatar initials, IP addresses, cookie and fingerprint values and the country value hidden; no \"CPF\" text or \"Ver CPF\" button. Since RHS-072, what is hidden shows as a gray mask (the map as a hatched box), and the e-mail chip and the currency are out of the layout.",
+      "review": "Customer record: name, e-mail, status, KYC, balance and lifetime value with the currency (BRL), country and the latest device; on the right, the multi-account verdict with its actions (a linked account by name) and the map of where the IP is. Nothing hidden since RHS-075, without the masks of RHS-072. The map credit (Leaflet | © OpenStreetMap) is in the image, partly under the badge; the page footer gives it in full.",
       "file": {
         "path": "assets/product/sentinel-customer.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 158638,
+        "bytes": 226758,
         "quality": 0.82,
-        "sha256": "2aaf436052f875e862f80ba89fd9d1cdc175249d77a823de469e533c48c3bdbc"
+        "sha256": "a09d8e1894e321533ff5eca90cbf18beb570362b481d79164dc99f9fed7b77dd"
       }
     },
     "sentinel-customer-mobile": {
@@ -240,14 +240,14 @@
       ],
       "scale": 2,
       "source": "player-360-summary-mobile.png",
-      "review": "Phone width; same hidden parts and masks as the desktop customer file (RHS-072); status, KYC, balance and lifetime value in view.",
+      "review": "Phone width; the same record, nothing hidden (RHS-075).",
       "file": {
         "path": "assets/product/sentinel-customer-mobile.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 44622,
+        "bytes": 58320,
         "quality": 0.82,
-        "sha256": "af5ccc85b273c886a53e5c8c64a61a721146cc197aa052a8ca613b1878ebd1fa"
+        "sha256": "0636f5d6bddd9ab48909432b898c600a5ac84fdec372401893762ddb216a7ce3"
       }
     },
     "sentinel-radar": {
@@ -258,22 +258,22 @@
       ],
       "scale": 2,
       "source": "radar.png",
-      "review": "Dashboard; no IP address, cookie or fingerprint value, personal data or place name visible; maps hidden.",
+      "review": "Dashboard: risk signals and multi-account indicators, links by attribute, device clusters (device identifiers) and the network risk lists; nothing hidden (RHS-075).",
       "hero": {
         "path": "assets/hero/sentinel-radar.webp",
         "width": 1586,
         "height": 992,
-        "bytes": 57394,
+        "bytes": 61334,
         "quality": 0.82,
-        "sha256": "4d19ab09cbcaeb425c2b759c220a6b2e53bab4ec7a0018e67d59bb48cbcdb5a2"
+        "sha256": "21b183f6733fc65e0daffab44d1d4f9273e5bf95d5ed2e436d7982441dfd8c92"
       },
       "file": {
         "path": "assets/product/sentinel-radar.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 152068,
+        "bytes": 163168,
         "quality": 0.82,
-        "sha256": "3548fd716920890687467af1ccb5b607e5b9f519d3064f2809fa788d87e1f8ea"
+        "sha256": "a05d014e9001740678db2177573470e64d5d9d258e5fa0544ed46a32d6e6e154"
       }
     },
     "sentinel-connections": {
@@ -284,14 +284,14 @@
       ],
       "scale": 2,
       "source": "connections.png",
-      "review": "The Table tab (RHS-073): each link with the account and the person by ID, strength, shared signals, date and stance; names in the Account and Person columns and in the persons list masked in gray, column labels kept; the note on counting IP addresses per provider (CGNAT) out of the layout; e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
+      "review": "The Graph tab, as the screen opens, with the names of persons and accounts (RHS-075, in place of the Table tab of RHS-073), the shared values as nodes (cookies, fingerprint and header hashes, device identifiers) and, below, the \"In view\" list with names, IDs, strength and dates; the note on counting IP addresses once per provider (CGNAT) is in view again. The graph shows IP addresses by network (\"198.19.*.*\"): that is the product's own label, not a mask (the Links tab shows the whole address).",
       "file": {
         "path": "assets/product/sentinel-connections.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 136902,
-        "quality": 0.82,
-        "sha256": "af9e44e5ec59fbc1d3fbb9264bf42fb13ee5d248975e04bd47bfb67c37bce3a8"
+        "bytes": 240570,
+        "quality": 0.78,
+        "sha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88"
       }
     },
     "sentinel-customer-overview": {
@@ -302,14 +302,14 @@
       ],
       "scale": 2,
       "source": "customer-overview.png",
-      "review": "Fraud signals of one customer; name, e-mail, IP addresses, cookie and fingerprint values and any place name hidden; maps hidden.",
+      "review": "Fraud signals of one customer: names, IP addresses, cookie and fingerprint values, devices, places and the map; nothing hidden (RHS-075). Map © OpenStreetMap contributors (the credit is in the image, partly under the badge).",
       "file": {
         "path": "assets/product/sentinel-customer-overview.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 196326,
-        "quality": 0.82,
-        "sha256": "71051f55ce07dbe36d059629df17bc8ccb0c341a9f8da0f203a1b01dc6a972e7"
+        "bytes": 250310,
+        "quality": 0.74,
+        "sha256": "04e37b6ac68fa68dd756e1fa5b487746efcd4c61bc599550bb381f3f1616f69d"
       }
     },
     "sentinel-customer-links": {
@@ -320,8 +320,15 @@
       ],
       "scale": 2,
       "source": "customer-links.png",
-      "review": "Linked accounts of one customer, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
-      "failed": "source not found: customer-links.png"
+      "review": "Links tab of one customer: why the accounts are linked, with names, an IP address, cookie and fingerprint values and device identifiers, the customer's e-mail in the header, and the map of where the IP is; imported for the first time in RHS-075 (left out in RHS-065 because of the names). Map © OpenStreetMap contributors (the credit is in the image, partly under the badge).",
+      "file": {
+        "path": "assets/product/sentinel-customer-links.webp",
+        "width": 3200,
+        "height": 2000,
+        "bytes": 254606,
+        "quality": 0.7,
+        "sha256": "47e6911fbd763719a9bfa8a3dac78ddf350a093010d4c2b8137833a8f455f245"
+      }
     }
   }
 }
