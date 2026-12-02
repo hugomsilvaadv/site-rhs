@@ -115,6 +115,9 @@ BACKOFFICE_ICONS = ['users', 'payments', 'scale', 'gift', 'chart', 'settings']
 PILOT_ICONS = ['search', 'sliders', 'api', 'users']
 PRINCIPLE_ICONS = ['layers', 'sliders', 'fraud']
 SHOTS = [spec['shot'] for spec in TOUR] + [HOW_SHOT, SECURITY_SHOT]
+# Since RHS-075 the customer capture shows an OpenStreetMap map. The credit inside the image is too small to read on
+# the page (and the badge covers part of it), so the footer gives it while the page shows that capture.
+MAP_SHOT = 'sentinel-customer'
 
 COPY = {
 'en': {
@@ -204,7 +207,8 @@ COPY = {
  'footer': {'tagline': 'Risk and fraud control for regulated operators.', 'nav': ['Platform', 'How it works', 'Integration', 'Modules', 'Back-office', 'Pilot', 'Company'], 'nav_label': 'Footer',
   'notice': {'available': 'Sentinel is available; scope and terms are confirmed in commercial discussions. The PAM back-office is in development.',
              'concept': 'The dashboards at the top of the page are concept illustrations with simulated data, not the current product.',
-             'product': 'Product screens show synthetic demo data, with some parts hidden.'},
+             'product': 'Product screens show synthetic demo data.',
+             'map': 'Map in the customer screen: © OpenStreetMap contributors.'},
   'privacy': 'Privacy & inquiries', 'privacynote': 'This static website has no inquiry form or analytics tracker. Only your language preference is stored in this browser. Email links open your own email app; please do not share player personal data. Organizational and data-handling details are confirmed before any pilot.'},
 },
 'es': {
@@ -294,7 +298,8 @@ COPY = {
  'footer': {'tagline': 'Control de riesgo y fraude para operadores regulados.', 'nav': ['Plataforma', 'Cómo funciona', 'Integración', 'Módulos', 'Back-office', 'Piloto', 'Empresa'], 'nav_label': 'Pie de página',
   'notice': {'available': 'Sentinel está disponible; el alcance y las condiciones se confirman en las conversaciones comerciales. El back-office PAM está en desarrollo.',
              'concept': 'Los paneles de la parte superior son ilustraciones conceptuales con datos simulados, no el producto actual.',
-             'product': 'Las pantallas del producto muestran datos sintéticos de demostración, con algunas partes ocultas.'},
+             'product': 'Las pantallas del producto muestran datos sintéticos de demostración.',
+             'map': 'Mapa de la pantalla del cliente: © colaboradores de OpenStreetMap.'},
   'privacy': 'Privacidad y consultas', 'privacynote': 'Este sitio estático no tiene formularios de consulta ni herramientas de analítica. Solo guarda su preferencia de idioma en este navegador. Los enlaces de correo abren su propia aplicación de correo; por favor, no comparta datos personales de jugadores. Los detalles organizativos y de tratamiento de datos se confirman antes de cualquier piloto.'},
 },
 }
@@ -434,5 +439,5 @@ def lower_page(lang, languages='', hero_kind='concept'):
  sectors = [tour(t, 2), how(t, 3), security(t, 4), modules(t, 5), backoffice(t, 6), pilot(t, 7), about(t, 8), contact(t, 9)]
  html = '\n'.join(sectors)
  shown = any(captured(name) for name in SHOTS)
- notice = ['available'] + (['concept'] if hero_kind == 'concept' else []) + (['product'] if shown or hero_kind == 'product' else [])
+ notice = ['available'] + (['concept'] if hero_kind == 'concept' else []) + (['product'] if shown or hero_kind == 'product' else []) + (['map'] if captured(MAP_SHOT) else [])
  return '<div class="rhs-content">\n' + html + '\n' + footer(t, languages, notice) + '\n</div>'
