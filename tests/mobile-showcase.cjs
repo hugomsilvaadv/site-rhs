@@ -14,7 +14,10 @@ fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
-  const reports=await Promise.all([320,375,390,430].flatMap(width=>['en','es','pt'].map(async lang=>{
+  // One width at a time (its three languages in parallel): twelve pages at once could hold a page past the first
+  // automatic turn of the hero (6.5 s) before it is inspected.
+  const reports=[];
+  for(const width of [320,375,390,430])reports.push(...await Promise.all(['en','es','pt'].map(async lang=>{
     const page=await browser.newPage({viewport:{width,height:900},isMobile:true,hasTouch:true});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -67,6 +70,6 @@ fs.mkdirSync(out,{recursive:true});
     return {lang,width,first,clicked,tour:switched,errors};
   })));
   fs.writeFileSync(out+'/mobile-showcase.json',JSON.stringify(reports,null,2));
-  console.log('PASS: mobile single hero screen with pause control, tour one area and at most one image (the phone capture) at a time, no overflow; 8 EN/ES cases');
+  console.log('PASS: mobile single hero screen with pause control, tour one area and at most one image (the phone capture) at a time, no overflow; '+reports.length+' EN/ES/PT cases');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
