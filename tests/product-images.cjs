@@ -51,7 +51,7 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhs-product-images-'));
   let server; const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
-    for (const name of ['tools', 'tests', 'assets', 'docs/web-studio/evidence', 'es', 'index.html', 'site.css', 'site.js', 'robots.txt', 'site.config.json']) fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
+    for (const name of ['tools', 'tests', 'assets', 'docs/web-studio/evidence', 'es', 'pt', 'index.html', 'site.css', 'site.js', 'robots.txt', 'site.config.json']) fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
     const painter = await browser.newPage();
     const fixture = async (width, height, label) => Buffer.from(await painter.evaluate(async ({ width, height, label }) => {
       const c = document.createElement('canvas'); c.width = width; c.height = height; const x = c.getContext('2d');
@@ -59,7 +59,7 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
       const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.8)); const b = new Uint8Array(await blob.arrayBuffer());
       let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s);
     }, { width, height, label }), 'base64');
-    const pages = () => ['index.html', 'es/index.html'].map(f => fs.readFileSync(path.join(dir, f), 'utf8'));
+    const pages = () => ['index.html', 'es/index.html', 'pt/index.html'].map(f => fs.readFileSync(path.join(dir, f), 'utf8'));
     const referenced = html => [...new Set([...html.matchAll(/\/assets\/product\/[a-z0-9-]+\.webp/g)].map(m => m[0].slice(1)))].sort();
     const render = () => { const r = spawnSync('python3', ['tools/render.py'], { cwd: dir, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
     // 2. a placeholder is never shown: every product image the checked-in pages reference is a real capture

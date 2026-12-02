@@ -26,9 +26,13 @@ const path=require('node:path');const root=path.join(__dirname,'..');const out=r
   await p.goto('http://127.0.0.1:8000/es/',{waitUntil:'networkidle'});
   const es=await p.evaluate(()=>({lang:document.documentElement.lang,viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
   assert.equal(es.lang,'es');assert.equal(es.scroll,es.viewport,`ES overflow ${width}`);
+  await p.goto('http://127.0.0.1:8000/pt/',{waitUntil:'networkidle'});
+  const pt=await p.evaluate(()=>({lang:document.documentElement.lang,viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
+  assert.equal(pt.lang,'pt-BR');assert.equal(pt.scroll,pt.viewport,`PT overflow ${width}`);
+  await p.goto('http://127.0.0.1:8000/es/',{waitUntil:'networkidle'});
   if([390,1440].includes(width))await p.screenshot({path:out+`spanish-${width}.png`,fullPage:true});
-  results.push({width,...state,es,errors,failed});await p.close();
+  results.push({width,...state,es,pt,errors,failed});await p.close();
  }
- fs.writeFileSync(out+'responsive.json',JSON.stringify(results,null,2));console.log('PASS: responsive EN/ES, assets, anchors, console, network at 320/390/768/1024/1280/1440/1920');
+ fs.writeFileSync(out+'responsive.json',JSON.stringify(results,null,2));console.log('PASS: responsive EN/ES/PT, assets, anchors, console, network at 320/390/768/1024/1280/1440/1920');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

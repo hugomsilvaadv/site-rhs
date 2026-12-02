@@ -14,12 +14,12 @@ fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
-  const reports=await Promise.all([320,375,390,430].flatMap(width=>['en','es'].map(async lang=>{
+  const reports=await Promise.all([320,375,390,430].flatMap(width=>['en','es','pt'].map(async lang=>{
     const page=await browser.newPage({viewport:{width,height:900},isMobile:true,hasTouch:true});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
-    await page.goto('http://127.0.0.1:8000/'+(lang==='es'?'es/':''),{waitUntil:'networkidle'});
+    await page.goto('http://127.0.0.1:8000/'+(lang==='en'?'':lang+'/'),{waitUntil:'networkidle'});
     await page.evaluate(()=>document.fonts.ready);
     const inspect=()=>page.evaluate(()=>{
       const panels=[...document.querySelectorAll('.product-screen')];
