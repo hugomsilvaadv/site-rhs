@@ -1,17 +1,17 @@
 [
   {
     "file": "assets/hero/sentinel-transactions.webp",
-    "sha256": "5b18bdedf48c589718c25f54cc439891b74e31747cd90dd8ba1c5465fbef8464",
-    "bytes": 77170
+    "sha256": "d4e0a5ab7c165f5925e6a963db0c4de37c38e2c6e5265a98e88a8a7030af56d9",
+    "bytes": 90164
   },
   {
     "file": "assets/hero/sentinel-alerts.webp",
-    "sha256": "7d719393d68bc21fb284aca3ef37d50f2ad294d3d8b94b1dadfd11e6d9a1bdbb",
-    "bytes": 57334
+    "sha256": "b33186f2ffac0b4a21558c0470bb0f0638ea78bb45d4fb2e04408d7c5439b489",
+    "bytes": 83566
   },
   {
     "file": "assets/hero/sentinel-rules.webp",
-    "sha256": "f8a37a559e13c92b2e823149ca51b4f7746713160bb2398b280564909a11f0fa",
-    "bytes": 73472
+    "sha256": "30aa85f24d72761613bcb046adb60cbdb2b9e259b3c5972b5929a7ecbc686181",
+    "bytes": 75206
   }
 ]
