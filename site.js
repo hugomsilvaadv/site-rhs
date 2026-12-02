@@ -3,13 +3,15 @@
  'use strict';
  document.documentElement.classList.add('rhs-js');
  // Published languages and their routes come from the page's hreflang links (any number of them).
+ // Languages are keyed by their primary subtag, so "pt", "pt-BR" and "pt-br" are one language.
+ const key = tag => String(tag || '').toLowerCase().split('-')[0];
  const routes = new Map([...document.querySelectorAll('link[rel="alternate"][hreflang]')]
-  .filter(link => link.hreflang !== 'x-default').map(link => [link.hreflang, new URL(link.href, location.href).pathname]));
- const lang = document.documentElement.lang;
+  .filter(link => link.hreflang !== 'x-default').map(link => [key(link.hreflang), new URL(link.href, location.href).pathname]));
+ const lang = key(document.documentElement.lang);
  const qs = new URLSearchParams(location.search);
- const requested = qs.get('lang');
+ const requested = qs.has('lang') ? key(qs.get('lang')) : null;
  let preferred;
- try { preferred = localStorage.getItem('rhs-language'); } catch {}
+ try { preferred = key(localStorage.getItem('rhs-language')); } catch {}
  if (routes.has(requested) && requested !== lang) {
   try { localStorage.setItem('rhs-language', requested); } catch {}
   location.replace(routes.get(requested) + location.hash); return;

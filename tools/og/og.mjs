@@ -11,7 +11,10 @@ import { launch } from '../capture/lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const pick = (html, pattern) => (html.match(pattern) || [])[1] || '';
-const pages = [['en', 'index.html'], ['es', 'es/index.html']].filter(([, file]) => existsSync(path.join(root, file)));
+// The published languages are the root page's hreflang links (tools/render.py decides them).
+const rootHtml = await readFile(path.join(root, 'index.html'), 'utf8');
+const pages = [...rootHtml.matchAll(/<link rel="alternate" hreflang="(?!x-default)([^"]+)" href="\/([^"]*)"/g)]
+  .map(([, tag, route]) => [tag.slice(0, 2), route + 'index.html']).filter(([, file]) => existsSync(path.join(root, file)));
 // Fonts are embedded: a page set from a string cannot load file:// fonts.
 const fontData = {};
 for (const file of ['sora-latin-600-normal.woff2', 'dm-sans-latin-400-normal.woff2', 'dm-sans-latin-700-normal.woff2']) fontData[file] = (await readFile(path.join(root, 'assets/fonts', file))).toString('base64');
