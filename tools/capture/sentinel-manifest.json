@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "capturedAt": "2026-12-01T12:45:23.215Z",
+  "capturedAt": "2026-12-01T23:37:06.179Z",
   "source": {
     "repo": "Sentinel demo (fictitious data)",
     "commit": "-",
@@ -124,14 +124,14 @@
       ],
       "scale": 2,
       "source": "withdrawal-detail.png",
-      "review": "A withdrawal recommended for rejection: 100 points, the \"Overall\" gauge also at 100, so the badge, the gauge and the decision band agree (RHS-068; it replaces the 30-point withdrawal in the manual queue, whose badge and gauge diverged). The multi-account verdict and the shared signals show as counts; names, IP addresses, cookie and fingerprint values (hashes), device identifiers, places, the network operator, the currency and the map hidden.",
+      "review": "A withdrawal recommended for rejection: 100 points, the \"Overall\" gauge also at 100, so the badge, the gauge and the decision band agree (RHS-068; it replaces the 30-point withdrawal in the manual queue, whose badge and gauge diverged). The multi-account verdict and the shared signals show as counts; names, IP addresses, cookie and fingerprint values (hashes), device identifiers, places, the network operator and the map hidden. Since RHS-072, what is hidden shows as a gray mask, and the ID chip with its copy button, the separator before the amount and the currency are out of the layout, so the heading reads \"Withdrawal 400.00\".",
       "file": {
         "path": "assets/product/sentinel-transaction-detail.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 164278,
+        "bytes": 170766,
         "quality": 0.82,
-        "sha256": "5a23fe1b0a2a380748e64a460a2f6ab889aadc8b6bcfb5f9a5bde7ea5bc06e2f"
+        "sha256": "dd003a7a3bff7ed9bad18410ac4dbc87f4238e62e0c9fbfac6702fdacb4e1fdf"
       }
     },
     "sentinel-rules": {
@@ -222,14 +222,14 @@
       ],
       "scale": 2,
       "source": "player-360-summary.png",
-      "review": "Status, KYC, balance and lifetime value visible; name, e-mail, avatar initials, IP addresses, cookie and fingerprint values and the country value hidden; no \"CPF\" text or \"Ver CPF\" button; currency hidden where possible (decision t).",
+      "review": "Status, KYC, balance and lifetime value visible; name, e-mail, avatar initials, IP addresses, cookie and fingerprint values and the country value hidden; no \"CPF\" text or \"Ver CPF\" button. Since RHS-072, what is hidden shows as a gray mask (the map as a hatched box), and the e-mail chip and the currency are out of the layout.",
       "file": {
         "path": "assets/product/sentinel-customer.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 156838,
+        "bytes": 158638,
         "quality": 0.82,
-        "sha256": "2fdefc10432a8825071e6a130c11230e30e35ead70fb090deb70d1fd18910c0a"
+        "sha256": "2aaf436052f875e862f80ba89fd9d1cdc175249d77a823de469e533c48c3bdbc"
       }
     },
     "sentinel-customer-mobile": {
@@ -240,14 +240,14 @@
       ],
       "scale": 2,
       "source": "player-360-summary-mobile.png",
-      "review": "Phone width; same hidden parts as the desktop customer file; status, KYC, balance and lifetime value in view.",
+      "review": "Phone width; same hidden parts and masks as the desktop customer file (RHS-072); status, KYC, balance and lifetime value in view.",
       "file": {
         "path": "assets/product/sentinel-customer-mobile.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 43766,
+        "bytes": 44622,
         "quality": 0.82,
-        "sha256": "91f0690f4ab9a1fefec903febbbd2c4f6904e79bbc53140add05d8443ea2c5e1"
+        "sha256": "af5ccc85b273c886a53e5c8c64a61a721146cc197aa052a8ca613b1878ebd1fa"
       }
     },
     "sentinel-radar": {

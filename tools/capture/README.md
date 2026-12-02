@@ -61,7 +61,7 @@ O mock reproduz a jurisdição de um único país (moeda, meio de pagamento, doc
 
 ## Sentinel (demo com dados fictícios)
 
-As telas do Sentinel vêm do demo da RHS, fotografadas no notebook do proprietário, que faz o login. Antes de cada print, os dados pessoais e os blocos que o site não mostra são escondidos na própria página. Depois, `import.mjs` transforma os PNGs no formato do site, sem reescrever nada:
+As telas do Sentinel vêm do demo da RHS, fotografadas no notebook do proprietário, que faz o login. Antes de cada print, os dados pessoais e os blocos que o site não mostra são escondidos na própria página. Desde a terceira rodada (RHS-072), o que fica escondido aparece coberto por uma máscara cinza, desenhada numa camada por cima da página, sem reescrever nada; a moeda e as caixas que ficariam vazias saem do layout. Depois, `import.mjs` transforma os PNGs no formato do site, sem reescrever nada:
 
 ```powershell
 cd C:\caminho\site-rhs
