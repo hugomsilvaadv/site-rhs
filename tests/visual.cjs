@@ -12,8 +12,8 @@ const path=require('node:path');const root=path.join(__dirname,'..');const out=r
   await p.evaluate(()=>document.fonts.ready);
   await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=innerHeight/2){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}scrollTo(0,0)});
   await p.evaluate(async()=>{for(const tab of document.querySelectorAll('#platform [role="tab"]')){tab.click();const img=document.getElementById(tab.getAttribute('aria-controls')).querySelector('img');if(img){img.scrollIntoView({block:'center'});await img.decode().catch(()=>{});}}document.querySelector('#platform [role="tab"]').click();scrollTo(0,0);});await p.waitForLoadState('networkidle');
-  const state=await p.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.images].every(i=>i.complete&&i.naturalWidth>0),links:[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1)))}));
-  assert.equal(state.scroll,state.viewport,`EN overflow ${width}`);assert.ok(state.images);assert.deepEqual(state.links,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+  const state=await p.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.images].filter(i=>i.checkVisibility()).every(i=>i.complete&&i.naturalWidth>0),hiddenShown:[...document.querySelectorAll('.rhs-no-phone')].filter(e=>innerWidth<768&&e.checkVisibility()).length,links:[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1)))}));
+  assert.equal(state.scroll,state.viewport,`EN overflow ${width}`);assert.ok(state.images,`every visible image loads ${width}`);assert.equal(state.hiddenShown,0,`no desktop-only image shown on phones ${width}`);assert.deepEqual(state.links,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
   if([390,1440].includes(width)){
    await p.locator('#home').screenshot({path:out+`hero-integrated-${width}.png`});
    const ref=await b.newPage({viewport:{width,height:1000},reducedMotion:'reduce'});

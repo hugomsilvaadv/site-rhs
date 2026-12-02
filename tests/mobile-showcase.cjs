@@ -53,7 +53,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.deepEqual(switched.shown,['tour-alerts'],'switching areas '+width+'/'+lang);
     if(shot){
       const phone=isCapture('assets/product/sentinel-alerts-mobile.webp');
-      assert.deepEqual(switched.images.map(i=>i.src),[phone?'sentinel-alerts-mobile.webp':'sentinel-alerts.webp'],'one image at a time, the phone capture on phones when it exists '+width+'/'+lang);
+      // The browser picks a size from srcset (RHS-077): any size of the phone capture is the phone capture.
+      assert.deepEqual(switched.images.map(i=>i.src.replace(/-\d+\.webp$/,'.webp')),[phone?'sentinel-alerts-mobile.webp':'sentinel-alerts.webp'],'one image at a time, the phone capture on phones when it exists '+width+'/'+lang);
       if(phone)assert.ok(switched.images[0].width<=300.5,'phone capture shown at phone size '+width+'/'+lang);
     }else{
       assert.deepEqual(switched.images,[],'no image where the capture is missing '+width+'/'+lang);

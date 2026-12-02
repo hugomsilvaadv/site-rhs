@@ -34,9 +34,20 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
   //     lists exists: a screen taken out of the plan cannot leave its image behind unnoticed (RHS-069)
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools/capture/sentinel-manifest.json'), 'utf8')).screens;
   const listed = new Map(Object.values(manifest).flatMap(screen => [screen.file, screen.hero].filter(Boolean)).map(file => [file.path, file.sha256]));
-  const onDisk = ['assets/product', 'assets/hero'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(n => /^sentinel-.*\.webp$/.test(n)).map(n => `${d}/${n}`));
-  for (const rel of onDisk) assert.equal(sha(fs.readFileSync(path.join(root, rel))), listed.get(rel), rel + ' is in the capture manifest with the same hash');
+  //     The images derived from the captures (smaller copies and crops, RHS-077) are in tools/capture/derived.json with
+  //     their hash and the hash of the capture they came from, which must be the capture as it is now.
+  const derived = JSON.parse(fs.readFileSync(path.join(root, 'tools/capture/derived.json'), 'utf8')).files;
+  const onDisk = ['assets/product', 'assets/hero'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(n => /^(sentinel|callout)-.*\.webp$/.test(n)).map(n => `${d}/${n}`));
+  for (const rel of onDisk) {
+    const hash = sha(fs.readFileSync(path.join(root, rel)));
+    if (derived[rel]) {
+      assert.equal(hash, derived[rel].sha256, rel + ' is in the derived manifest with the same hash');
+      assert.ok(listed.has(derived[rel].source), rel + ' comes from a capture of the manifest');
+      assert.equal(sha(fs.readFileSync(path.join(root, derived[rel].source))), derived[rel].sourceSha256, rel + ' was derived from the capture as it is now (run tools/capture/derive.mjs after an import)');
+    } else assert.equal(hash, listed.get(rel), rel + ' is in the capture manifest with the same hash');
+  }
   for (const rel of listed.keys()) assert.ok(onDisk.includes(rel), rel + ' is listed in the manifest and exists');
+  for (const rel of Object.keys(derived)) assert.ok(onDisk.includes(rel), rel + ' is listed in the derived manifest and exists');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhs-product-images-'));
   let server; const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
