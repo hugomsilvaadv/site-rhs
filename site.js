@@ -89,6 +89,14 @@
  document.querySelectorAll('a[href="#privacy"]').forEach(a => a.addEventListener('click', () => { document.getElementById('privacy').open = true; }));
  if (location.hash === '#privacy') document.getElementById('privacy').open = true;
 
+ // FAQ (RHS-077): each question opens and closes its own answer; without this script every answer stays open.
+ document.querySelectorAll('.rhs-faq-q').forEach(button => {
+  const answer = document.getElementById(button.getAttribute('aria-controls'));
+  const set = open => { button.setAttribute('aria-expanded', String(open)); answer.hidden = !open; };
+  set(false);
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+ });
+
  // Copy email (RHS-076): for visitors without an email app. Without this script the button stays hidden.
  const copyStatus = document.getElementById('rhs-copy-status');
  const copyText = async text => {

@@ -8,7 +8,7 @@ replacement must match exactly once, so a changed fragment fails loudly instead 
 import json
 from html import escape as esc
 from pathlib import Path
-from sections import COPY, check_structure, cta_link, icon, lower_page, mailto, whatsapp_href
+from sections import COPY, check_structure, cta_link, faq_jsonld, icon, lower_page, mailto, whatsapp_href
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO_STATE = ROOT / 'tools/capture/hero.json'  # written by tools/capture/hero-swap.mjs, the hero swap point
@@ -40,8 +40,9 @@ PAGE = {
 HERO = {
  'en': {'section': 'Sentinel platform showcase', 'eyebrow': 'SENTINEL PLATFORM',
         'h1': 'See risk. Decide with confidence. <span>Stay&nbsp;ahead.</span>',  # kept together: no lone "ahead." on a line
-        'subtitle': 'RHS Labs Sentinel is risk and fraud control for regulated betting operators: '
-                    'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and recommendations on withdrawals.',
+        # RHS-077: the outcome first; every part is a screen of the demo (score per event, rules that fired, policy bands).
+        'subtitle': 'Catch multi-accounting and risky withdrawals before you pay them out: '
+                    'a risk score for every transaction, the signals behind it and a clear recommendation for your team.',
         'carousel': {'concept': 'Three concept illustrations of Sentinel', 'product': 'Three Sentinel screens'},
         'choose': 'Choose showcase screen', 'show': 'Show {name}', 'roledescription': 'carousel',
         'pause': 'Pause motion', 'resume': 'Resume motion',
@@ -53,8 +54,8 @@ HERO = {
                    ['Rules', 'Ready-made packages and basic rules']]},
  'es': {'section': 'Presentación de la plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
         'h1': 'Vea el riesgo. Decida con confianza. <span>Anticípese.</span>',
-        'subtitle': 'RHS Labs Sentinel es control de riesgo y fraude para operadores de apuestas regulados: '
-                    'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
+        'subtitle': 'Detecte multicuentas y retiros de riesgo antes de pagarlos: '
+                    'una puntuación de riesgo para cada transacción, las señales que la explican y una recomendación clara para su equipo.',
         'carousel': {'concept': 'Tres ilustraciones conceptuales de Sentinel', 'product': 'Tres pantallas de Sentinel'},
         'choose': 'Elegir una pantalla', 'show': 'Mostrar {name}', 'roledescription': 'carrusel',
         'pause': 'Pausar movimiento', 'resume': 'Reanudar movimiento',
@@ -269,6 +270,7 @@ def render(code, state=None):
 <link rel="preload" href="/assets/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/hero-v6.css"><link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script><script src="/assets/hero-v6.js" defer></script>
+<script type="application/ld+json">{faq_jsonld(code)}</script>
 </head><body><a class="rhs-skip" href="#platform">{p['skip']}</a>
 {header}<main>{hero}
 {lower_page(code, languages, hero_kind)}</main></body></html>'''
