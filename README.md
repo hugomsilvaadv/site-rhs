@@ -41,9 +41,12 @@ node tests/geometry.cjs
 node tests/product-images.cjs
 node tests/contact.cjs
 node tests/responsive-images.cjs
+node tests/privacy.cjs
 ```
 
 `tests/generator.cjs` and `tests/integrity.cjs` need no browser: the first checks that the checked-in pages equal the generator output, that EN/ES keep the same copy structure, that a registered but unpublished third language changes nothing, and that the hero swap point stays off until `tools/capture/hero-swap.mjs` turns it on with the capture copies; the second checks the orbit images against the integrity manifest and the badge under the orbit.
+
+`tests/privacy.cjs` keeps the privacy policy off the site until the owner reviews it: the page exists only with `"privacyPage": true` in `site.config.json`, the generator refuses a draft that still has its notice or a placeholder in brackets, and the pages, the footer link and the sitemap follow the flag (RHS-079). The drafts are in `docs/web-studio/drafts/`.
 
 Visual/geometry reference tests also require the SHA-verified approved reference served on port 8001. Source reference is supplied separately in the user's handoff ZIP, not a public deployment asset. In this cloud task it is in `/workspace/rhs-handoff/RHS_WEB_STUDIO_HANDOFF/reference/`.
 

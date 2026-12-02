@@ -12,6 +12,11 @@ from sections import COPY, check_structure, cta_link, faq_jsonld, icon, lower_pa
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO_STATE = ROOT / 'tools/capture/hero.json'  # written by tools/capture/hero-swap.mjs, the hero swap point
+SITE_CONFIG = json.loads((ROOT / 'site.config.json').read_text(encoding='utf-8'))
+# RHS-079: the privacy policy page, from the drafts in docs/web-studio/drafts/, is built only when this flag is on.
+# It stays off until the owner, a lawyer, reviews the drafts.
+PRIVACY_PAGE = SITE_CONFIG.get('privacyPage') is True
+DRAFTS = ROOT / 'docs/web-studio/drafts'
 
 LANGUAGES = {
  'en': {'path': '/', 'og_locale': 'en_US', 'label': 'EN', 'name': 'English', 'published': True},
@@ -273,7 +278,73 @@ def render(code, state=None):
 <script type="application/ld+json">{faq_jsonld(code)}</script>
 </head><body><a class="rhs-skip" href="#platform">{p['skip']}</a>
 {header}<main>{hero}
-{lower_page(code, languages, hero_kind)}</main></body></html>'''
+{lower_page(code, languages, hero_kind, privacy_href(code))}</main></body></html>'''
+
+
+def unreviewed(text):
+ """What still marks a privacy text as a draft: the RHS-079 draft notice and placeholders in capitals between
+ brackets, such as [CNPJ] or [TO CONFIRM: ...]. Markdown links, [text](url), are not placeholders."""
+ import re
+ marks = ['draft notice (RHS-079)'] if any(line.startswith('> ') and 'RHS-079' in line for line in text.splitlines()) else []
+ return marks + re.findall(r'\[[A-ZÀ-Ý][A-ZÀ-Ý0-9 .,:/@-]{2,}[^\]]*\](?!\()', text)
+
+
+def privacy_href(code):
+ draft = DRAFTS / f'privacy-{code}.md'
+ if not (PRIVACY_PAGE and draft.exists()):
+  return None
+ # Turning the flag on never publishes an unreviewed draft: the owner fills the placeholders and removes the notice first.
+ left = unreviewed(draft.read_text(encoding='utf-8'))
+ if left:
+  where = draft.relative_to(ROOT).as_posix() if draft.is_relative_to(ROOT) else draft.as_posix()
+  raise SystemExit(f'"privacyPage" is on, but {where} is still a draft: {", ".join(left[:6])}. Nothing was rendered.')
+ return LANGUAGES[code]['path'] + 'privacy/'
+
+
+def inline(text):
+ """Bold, inline code and links of the drafts' Markdown, after escaping."""
+ import re
+ text = esc(text, quote=False)
+ text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+ text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+ return re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', r'<a href="\2">\1</a>', text)
+
+
+def markdown(source):
+ """The small Markdown subset of the drafts: headings, paragraphs, lists and quotes."""
+ html, para, items = [], [], []
+ def flush():
+  if para: html.append('<p>' + inline(' '.join(para)) + '</p>'); para.clear()
+  if items: html.append('<ul>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + '</ul>'); items.clear()
+ for line in source.splitlines():
+  s = line.strip()
+  if not s: flush(); continue
+  if s.startswith('#'):
+   flush(); level = len(s) - len(s.lstrip('#')); html.append(f'<h{level}>{inline(s[level:].strip())}</h{level}>'); continue
+  if s.startswith('- '): para and flush(); items.append(s[2:]); continue
+  if s.startswith('> '): flush(); html.append('<blockquote><p>' + inline(s[2:]) + '</p></blockquote>'); continue
+  if items: items[-1] += ' ' + s
+  else: para.append(s)
+ flush()
+ return '\n'.join(html)
+
+
+def render_privacy(code):
+ language, p = LANGUAGES[code], PAGE[code]
+ body = markdown((DRAFTS / f'privacy-{code}.md').read_text(encoding='utf-8'))
+ title = COPY[code]['footer']['privacy_page']
+ return f'''<!DOCTYPE html>
+<html lang="{code}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0A1426">
+<title>{esc(title)} — RHS Labs</title><link rel="canonical" href="{language['path']}privacy/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/site.css">
+</head><body class="rhs-legal-page"><header class="rhs-legal-header"><div><a href="{language['path']}">RHS Labs <em>/ Sentinel</em></a></div></header>
+<main class="rhs-legal">{body}</main></body></html>'''
+
+
+def privacy_file(code):
+ path = LANGUAGES[code]['path'].strip('/')
+ return ROOT / ((path + '/') if path else '') / 'privacy/index.html'
 
 
 def route_file(code):
@@ -284,6 +355,14 @@ def route_file(code):
 if __name__ == '__main__':
  check_parity()
  state = hero_state()
+ for code in published(): privacy_href(code)  # an unreviewed privacy draft stops the render before any file is written
  for code in published():
   out = route_file(code); out.parent.mkdir(exist_ok=True, parents=True); out.write_bytes(render(code, state).encode('utf-8'))  # UTF-8 and LF on every system, Windows included
+  # The privacy page exists only while its flag is on; turning it off removes it, so staging never finds an old copy.
+  legal = privacy_file(code)
+  if privacy_href(code):
+   legal.parent.mkdir(exist_ok=True, parents=True); legal.write_bytes(render_privacy(code).encode('utf-8'))
+  elif legal.exists():
+   legal.unlink()
+   if not any(legal.parent.iterdir()): legal.parent.rmdir()
  print('Rendered ' + ', '.join(LANGUAGES[c]['path'] for c in published()) + ' from shared content source.')
