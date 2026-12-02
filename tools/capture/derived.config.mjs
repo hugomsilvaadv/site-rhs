@@ -28,10 +28,10 @@ export const CALLOUTS = [
   { name: 'callout-withdrawal-phone', screen: 'sentinel-transaction-detail', rect: [345, 555, 345, 215] }, // the score gauge
   { name: 'callout-alert-queue', screen: 'sentinel-alerts', rect: [750, 120, 815, 350] }, // filters, deadline, assignee and status
   { name: 'callout-connections-phone', screen: 'sentinel-connections', rect: [266, 150, 239, 350] }, // persons with group ID, accounts and strength
-  { name: 'callout-rules-phone', screen: 'sentinel-rules', rect: [560, 628, 475, 252] }, // a recipe card with its points and threshold
+  { name: 'callout-rules-phone', screen: 'sentinel-rules', rect: [556, 384, 320, 188] }, // the Essential starter pack: level, who it is for, recipes
   { name: 'callout-risk-policy', screen: 'sentinel-rules', rect: [297, 170, 1243, 100] }, // the decision bands of the policy
   { name: 'callout-risk-policy-phone', screen: 'sentinel-rules', rect: [712, 212, 428, 50] },
-  { name: 'callout-roles', screen: 'sentinel-roles', rect: [525, 140, 990, 630] }, // the permission matrix
+  { name: 'callout-roles', screen: 'sentinel-roles', rect: [540, 145, 790, 625] }, // the permission matrix, Administrator and Fraud analyst side by side
 ];
 
 export const BAND = 36; // CSS px below each crop, for the badge

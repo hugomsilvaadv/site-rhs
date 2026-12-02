@@ -102,9 +102,9 @@
       ],
       "width": 760,
       "height": 768,
-      "bytes": 40206,
+      "bytes": 40216,
       "quality": 0.82,
-      "sha256": "1170c8aa3f6f82ee668e6028cf4e272a0adaff2ddee5bac52ea28c1206ca24f1"
+      "sha256": "20aea7e0cf052dfb39aec008c2c5ebc8adf816b4abc9746e3981ac57820a0278"
     },
     "assets/product/callout-pix-payer-478.webp": {
       "source": "assets/product/sentinel-connections.webp",
@@ -196,50 +196,50 @@
       "quality": 0.82,
       "sha256": "93dbde4e1c8cb1863db0d0f9835994b0c28b4366c276e2b1477c93f30148c622"
     },
-    "assets/product/callout-roles-1980.webp": {
+    "assets/product/callout-roles-1580.webp": {
       "source": "assets/product/sentinel-roles.webp",
       "sourceSha256": "a03eca5684b9a4cf9eccb49d984fd68cd1bd98c7066181a8c18327e81355477d",
       "rect": [
-        525,
-        140,
-        990,
-        630
+        540,
+        145,
+        790,
+        625
       ],
-      "width": 1980,
-      "height": 1332,
-      "bytes": 41990,
+      "width": 1580,
+      "height": 1322,
+      "bytes": 43216,
       "quality": 0.82,
-      "sha256": "8a03fd2420a444a2f35ddbd08dad477ed4e373b6bc0742006a230465984e73f9"
+      "sha256": "8c3681be2ba60c157ca41296e33c92f3abc4e86ee8355db6a65a563f615d0287"
     },
     "assets/product/callout-roles-800.webp": {
       "source": "assets/product/sentinel-roles.webp",
       "sourceSha256": "a03eca5684b9a4cf9eccb49d984fd68cd1bd98c7066181a8c18327e81355477d",
       "rect": [
-        525,
-        140,
-        990,
-        630
+        540,
+        145,
+        790,
+        625
       ],
       "width": 800,
-      "height": 538,
-      "bytes": 13058,
+      "height": 669,
+      "bytes": 18030,
       "quality": 0.82,
-      "sha256": "fefe503a11a78e0aad85b083cd730b63d6004fb96c12f6b2ad8cc5aa61aeed9e"
+      "sha256": "1af51e1ba23ff202c8668fed42a24287ee2d021504ed3f800708e128dedb437b"
     },
-    "assets/product/callout-rules-phone-950.webp": {
+    "assets/product/callout-rules-phone-640.webp": {
       "source": "assets/product/sentinel-rules.webp",
       "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
       "rect": [
-        560,
-        628,
-        475,
-        252
+        556,
+        384,
+        320,
+        188
       ],
-      "width": 950,
-      "height": 576,
-      "bytes": 30272,
+      "width": 640,
+      "height": 448,
+      "bytes": 16170,
       "quality": 0.82,
-      "sha256": "ee283ad39630084ede1d02f496ec35c1c65307c89deb87147252bcdb009af231"
+      "sha256": "d498b41c134a788d47567a0310dcd70b490d962db7446cbc04545a9791e0e482"
     },
     "assets/product/callout-withdrawal-1610.webp": {
       "source": "assets/product/sentinel-transaction-detail.webp",

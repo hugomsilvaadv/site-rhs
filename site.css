@@ -198,3 +198,8 @@ html:not(.rhs-js) .rhs-content .rhs-tour-panel[hidden]:target{display:grid}
 @media(max-width:767px){.rhs-callout{max-width:min(100%,var(--pw))}.rhs-no-phone{display:none}.rhs-cases{gap:42px}.rhs-content .rhs-frame-phone{max-width:300px;margin:0 auto}.rhs-content .rhs-frame-phone.rhs-frame-crop{max-width:min(100%,var(--pw))}}
 @media(prefers-reduced-motion:reduce){.rhs-faq-q .rhs-icon{transition:none}}
 @media(min-width:1101px){.rhs-content .rhs-how .rhs-capabilities{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* RHS-078, phase 3: the permission matrix at medium size beside the access points. */
+.rhs-security-row{display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,.42fr);gap:40px;align-items:center;margin-top:36px}
+.rhs-security-row .rhs-callout{justify-self:start}
+.rhs-security-row .rhs-security-list{margin:0}
+@media(max-width:900px){.rhs-security-row{grid-template-columns:1fr;gap:24px}}

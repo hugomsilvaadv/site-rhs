@@ -124,7 +124,7 @@ PROBLEM_SHOTS = [('callout-multi-account', 'callout-multi-account-phone'), ('cal
                  ('callout-alert-queue', 'sentinel-alerts-mobile')]
 CONNECTIONS_SHOT, CONNECTIONS_PHONE = 'sentinel-connections', 'callout-connections-phone'
 SECURITY_ICONS = ['users', 'person', 'record', 'api']
-SECURITY_SHOT = 'sentinel-roles'
+SECURITY_SHOT = 'callout-roles'  # the top of the permission matrix, medium size beside the access points (RHS-078)
 MODULE_CARDS = [('fraud', 'fraud', '#platform', 'available'), ('core', 'core', '#back-office', 'development'),
                 ('payments', 'payments', '#back-office', 'development'), ('intelligence', 'chart', '#back-office', 'development')]
 BACKOFFICE_ICONS = ['users', 'payments', 'scale', 'gift', 'chart', 'settings']
@@ -417,6 +417,7 @@ PHONE_SIZES = 'calc(100vw - 32px)'
 TOUR_SIZES = '(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 90vw, 740px'
 WIDE_SIZES = '(max-width: 767px) calc(100vw - 32px), (max-width: 1280px) 92vw, 1180px'
 CASE_SIZES = '(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 60vw, 660px'
+ROLES_SIZES = '(max-width: 900px) 92vw, 680px'
 
 
 def webp_size(path):
@@ -472,11 +473,13 @@ def picture(name, alt, sizes, phone=None, lazy=True):
  return f'<picture>{source}<img src="{fallback[0]}" srcset="{srcset(main)}" sizes="{sizes}" width="{largest[1]}" height="{largest[2]}" alt="{esc(alt)}"{loading} decoding="async"></picture>'
 
 
-def callout(name, phone, alt, sizes=CASE_SIZES):
- """A readable crop at most at its own size (2× pixels shown at 1×), and its phone crop below 768 px."""
+def callout(name, phone, alt, sizes=CASE_SIZES, phone_hidden=False):
+ """A readable crop at most at its own size (2× pixels shown at 1×), and its phone crop below 768 px; a crop with
+ no readable phone version is left out on phones (phone_hidden)."""
  width = sources(name)[-1][1] // 2
  phone_width = (sources(phone)[-1][1] // 2) if phone and sources(phone) else width
- return f'<figure class="rhs-callout" style="--w:{width}px;--pw:{round(phone_width * 1.25)}px">{picture(name, alt, sizes, phone=phone)}</figure>'
+ cls = ' rhs-no-phone' if phone_hidden else ''
+ return f'<figure class="rhs-callout{cls}" style="--w:{width}px;--pw:{round(phone_width * 1.25)}px">{picture(name, alt, sizes, phone=phone)}</figure>'
 
 
 def frame(inner, cls='', phone=None):
@@ -551,8 +554,8 @@ def security(t, n):
  items = ''.join(f'<li><span class="rhs-mini-icon">{icon(ic)}</span><div><h3>{title}</h3><p>{text}</p></div></li>' for ic, (title, text) in zip(SECURITY_ICONS, c['items']))
  platform, sentinel, team, hooks = c['arch']
  arch = f'<figure class="rhs-arch"><figcaption>{c["arch_title"]}</figcaption><ol><li><b>{platform[0]}</b><small>{platform[1]}</small></li><li><b>{sentinel[0]}</b><small>{sentinel[1]}</small></li><li><b>{team[0]}</b><small>{team[1]}</small></li></ol><p class="rhs-arch-idp rhs-arch-out"><b>{hooks[0]}</b><small>{hooks[1]}</small></p></figure>'
- shot = f'<div class="rhs-wide-shot">{frame(picture(SECURITY_SHOT, c["alt"], WIDE_SIZES), "rhs-no-phone")}</div>' if captured(SECURITY_SHOT) else ''
- return f'''<section id="security" class="rhs-sector rhs-security" data-sector="{n}" data-status="available"><div class="wrap"><div class="rhs-split">{intro(n, c['head'])}<div class="rhs-security-visual">{arch}<ul class="rhs-control-grid rhs-security-list">{items}</ul></div></div>{shot}</div></section>'''
+ shot = callout(SECURITY_SHOT, None, c['alt'], ROLES_SIZES, phone_hidden=True) if sources(SECURITY_SHOT) else ''
+ return f'''<section id="security" class="rhs-sector rhs-security" data-sector="{n}" data-status="available"><div class="wrap"><div class="rhs-split">{intro(n, c['head'])}<div class="rhs-security-visual">{arch}</div></div><div class="rhs-security-row">{shot}<ul class="rhs-control-grid rhs-security-list">{items}</ul></div></div></section>'''
 
 
 def modules(t, n):
