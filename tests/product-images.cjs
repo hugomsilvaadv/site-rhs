@@ -34,13 +34,24 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
   //     lists exists: a screen taken out of the plan cannot leave its image behind unnoticed (RHS-069)
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools/capture/sentinel-manifest.json'), 'utf8')).screens;
   const listed = new Map(Object.values(manifest).flatMap(screen => [screen.file, screen.hero].filter(Boolean)).map(file => [file.path, file.sha256]));
-  const onDisk = ['assets/product', 'assets/hero'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(n => /^sentinel-.*\.webp$/.test(n)).map(n => `${d}/${n}`));
-  for (const rel of onDisk) assert.equal(sha(fs.readFileSync(path.join(root, rel))), listed.get(rel), rel + ' is in the capture manifest with the same hash');
+  //     The images derived from the captures (smaller copies and crops, RHS-077) are in tools/capture/derived.json with
+  //     their hash and the hash of the capture they came from, which must be the capture as it is now.
+  const derived = JSON.parse(fs.readFileSync(path.join(root, 'tools/capture/derived.json'), 'utf8')).files;
+  const onDisk = ['assets/product', 'assets/hero'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(n => /^(sentinel|callout)-.*\.webp$/.test(n)).map(n => `${d}/${n}`));
+  for (const rel of onDisk) {
+    const hash = sha(fs.readFileSync(path.join(root, rel)));
+    if (derived[rel]) {
+      assert.equal(hash, derived[rel].sha256, rel + ' is in the derived manifest with the same hash');
+      assert.ok(listed.has(derived[rel].source), rel + ' comes from a capture of the manifest');
+      assert.equal(sha(fs.readFileSync(path.join(root, derived[rel].source))), derived[rel].sourceSha256, rel + ' was derived from the capture as it is now (run tools/capture/derive.mjs after an import)');
+    } else assert.equal(hash, listed.get(rel), rel + ' is in the capture manifest with the same hash');
+  }
   for (const rel of listed.keys()) assert.ok(onDisk.includes(rel), rel + ' is listed in the manifest and exists');
+  for (const rel of Object.keys(derived)) assert.ok(onDisk.includes(rel), rel + ' is listed in the derived manifest and exists');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhs-product-images-'));
   let server; const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
-    for (const name of ['tools', 'tests', 'assets', 'docs/web-studio/evidence', 'es', 'index.html', 'site.css', 'site.js', 'robots.txt', 'site.config.json']) fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
+    for (const name of ['tools', 'tests', 'assets', 'docs/web-studio/evidence', 'es', 'pt', 'index.html', 'site.css', 'site.js', 'robots.txt', 'site.config.json']) fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
     const painter = await browser.newPage();
     const fixture = async (width, height, label) => Buffer.from(await painter.evaluate(async ({ width, height, label }) => {
       const c = document.createElement('canvas'); c.width = width; c.height = height; const x = c.getContext('2d');
@@ -48,7 +59,7 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
       const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.8)); const b = new Uint8Array(await blob.arrayBuffer());
       let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s);
     }, { width, height, label }), 'base64');
-    const pages = () => ['index.html', 'es/index.html'].map(f => fs.readFileSync(path.join(dir, f), 'utf8'));
+    const pages = () => ['index.html', 'es/index.html', 'pt/index.html'].map(f => fs.readFileSync(path.join(dir, f), 'utf8'));
     const referenced = html => [...new Set([...html.matchAll(/\/assets\/product\/[a-z0-9-]+\.webp/g)].map(m => m[0].slice(1)))].sort();
     const render = () => { const r = spawnSync('python3', ['tools/render.py'], { cwd: dir, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
     // 2. a placeholder is never shown: every product image the checked-in pages reference is a real capture

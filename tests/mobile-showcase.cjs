@@ -14,12 +14,15 @@ fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
-  const reports=await Promise.all([320,375,390,430].flatMap(width=>['en','es'].map(async lang=>{
+  // One width at a time (its three languages in parallel): twelve pages at once could hold a page past the first
+  // automatic turn of the hero (6.5 s) before it is inspected.
+  const reports=[];
+  for(const width of [320,375,390,430])reports.push(...await Promise.all(['en','es','pt'].map(async lang=>{
     const page=await browser.newPage({viewport:{width,height:900},isMobile:true,hasTouch:true});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
-    await page.goto('http://127.0.0.1:8000/'+(lang==='es'?'es/':''),{waitUntil:'networkidle'});
+    await page.goto('http://127.0.0.1:8000/'+(lang==='en'?'':lang+'/'),{waitUntil:'networkidle'});
     await page.evaluate(()=>document.fonts.ready);
     const inspect=()=>page.evaluate(()=>{
       const panels=[...document.querySelectorAll('.product-screen')];
@@ -53,7 +56,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.deepEqual(switched.shown,['tour-alerts'],'switching areas '+width+'/'+lang);
     if(shot){
       const phone=isCapture('assets/product/sentinel-alerts-mobile.webp');
-      assert.deepEqual(switched.images.map(i=>i.src),[phone?'sentinel-alerts-mobile.webp':'sentinel-alerts.webp'],'one image at a time, the phone capture on phones when it exists '+width+'/'+lang);
+      // The browser picks a size from srcset (RHS-077): any size of the phone capture is the phone capture.
+      assert.deepEqual(switched.images.map(i=>i.src.replace(/-\d+\.webp$/,'.webp')),[phone?'sentinel-alerts-mobile.webp':'sentinel-alerts.webp'],'one image at a time, the phone capture on phones when it exists '+width+'/'+lang);
       if(phone)assert.ok(switched.images[0].width<=300.5,'phone capture shown at phone size '+width+'/'+lang);
     }else{
       assert.deepEqual(switched.images,[],'no image where the capture is missing '+width+'/'+lang);
@@ -66,6 +70,6 @@ fs.mkdirSync(out,{recursive:true});
     return {lang,width,first,clicked,tour:switched,errors};
   })));
   fs.writeFileSync(out+'/mobile-showcase.json',JSON.stringify(reports,null,2));
-  console.log('PASS: mobile single hero screen with pause control, tour one area and at most one image (the phone capture) at a time, no overflow; 8 EN/ES cases');
+  console.log('PASS: mobile single hero screen with pause control, tour one area and at most one image (the phone capture) at a time, no overflow; '+reports.length+' EN/ES/PT cases');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

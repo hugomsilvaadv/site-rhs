@@ -8,27 +8,47 @@ replacement must match exactly once, so a changed fragment fails loudly instead 
 import json
 from html import escape as esc
 from pathlib import Path
-from sections import COPY, check_structure, cta_link, lower_page, mailto
+from sections import CONTACT, COPY, LINKEDIN, check_structure, cta_link, faq_jsonld, icon, lower_page, mailto, whatsapp_href
 
 ROOT = Path(__file__).resolve().parent.parent
 HERO_STATE = ROOT / 'tools/capture/hero.json'  # written by tools/capture/hero-swap.mjs, the hero swap point
+SITE_CONFIG = json.loads((ROOT / 'site.config.json').read_text(encoding='utf-8'))
+# RHS-079: the privacy policy page, from the drafts in docs/web-studio/drafts/, is built only when this flag is on.
+# It stays off until the owner, a lawyer, reviews the drafts.
+PRIVACY_PAGE = SITE_CONFIG.get('privacyPage') is True
+ORIGIN = SITE_CONFIG['productionOrigin'].rstrip('/')  # structured data needs absolute addresses
+DRAFTS = ROOT / 'docs/web-studio/drafts'
 
 LANGUAGES = {
  'en': {'path': '/', 'og_locale': 'en_US', 'label': 'EN', 'name': 'English', 'published': True},
  'es': {'path': '/es/', 'og_locale': 'es_ES', 'label': 'ES', 'name': 'Español', 'published': True},
+ # RHS-080: Portuguese for Brazil, where the demo is set up (Pix, CPF). x-default stays English.
+ 'pt': {'path': '/pt/', 'og_locale': 'pt_BR', 'label': 'PT', 'name': 'Português', 'published': True, 'tag': 'pt-BR'},
 }
 
+
+def tag(code):
+ """The language tag of a page (html lang, hreflang, the lang of its links): pt-BR for Portuguese, else the code."""
+ return LANGUAGES[code].get('tag', code)
+
 PAGE = {
- 'en': {'title': 'RHS Labs Sentinel — Risk and fraud control for regulated betting operators',
-        'description': 'Risk and fraud control for regulated betting operators: transaction risk scores, multi-account signals, '
-                       'alerts, rules with ready-made packages and recommendations on withdrawals.',
+ 'en': {'title': 'RHS Labs Sentinel — Fraud and risk control for betting operators',
+        'description': 'Fraud and risk control for betting operators: a risk score per transaction, '
+                       'multi-account signals, alerts, ready-made rules and withdrawal recommendations.',
         'og_alt': 'RHS Labs Sentinel: risk and fraud control for regulated operators.',
         'nav': [['Platform', '#platform'], ['How it works', '#how'], ['Integration', '#security'], ['Modules', '#modules'], ['Back-office', '#back-office'], ['Pilot', '#pilot']],
         'skip': 'Skip to content', 'back_to_top': 'RHS Labs Sentinel — back to top', 'main_menu': 'Main menu',
         'open_navigation': 'Open navigation', 'close_navigation': 'Close navigation'},
- 'es': {'title': 'RHS Labs Sentinel — Control de riesgo y fraude para operadores de apuestas regulados',
-        'description': 'Control de riesgo y fraude para operadores de apuestas regulados: puntuación de riesgo de las transacciones, '
-                       'señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
+ 'pt': {'title': 'RHS Labs Sentinel — Antifraude para bets autorizadas',
+        'description': 'Antifraude para bets autorizadas: controle de risco com score em cada transação, sinais '
+                       'de multicontas, alertas, regras prontas e recomendações sobre saques.',
+        'og_alt': 'RHS Labs Sentinel: controle de risco e fraude para operadoras reguladas.',
+        'nav': [['Plataforma', '#platform'], ['Como funciona', '#how'], ['Integração', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
+        'skip': 'Pular para o conteúdo', 'back_to_top': 'RHS Labs Sentinel — voltar ao topo', 'main_menu': 'Menu principal',
+        'open_navigation': 'Abrir navegação', 'close_navigation': 'Fechar navegação'},
+ 'es': {'title': 'RHS Labs Sentinel — Antifraude para operadores de apuestas',
+        'description': 'Antifraude para operadores de apuestas: puntuación de riesgo por transacción, señales de '
+                       'multicuenta, alertas, reglas predefinidas y recomendaciones de retiro.',
         'og_alt': 'RHS Labs Sentinel: control de riesgo y fraude para operadores regulados.',
         'nav': [['Plataforma', '#platform'], ['Cómo funciona', '#how'], ['Integración', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Saltar al contenido', 'back_to_top': 'RHS Labs Sentinel — volver al inicio', 'main_menu': 'Menú principal',
@@ -40,8 +60,9 @@ PAGE = {
 HERO = {
  'en': {'section': 'Sentinel platform showcase', 'eyebrow': 'SENTINEL PLATFORM',
         'h1': 'See risk. Decide with confidence. <span>Stay&nbsp;ahead.</span>',  # kept together: no lone "ahead." on a line
-        'subtitle': 'RHS Labs Sentinel is risk and fraud control for regulated betting operators: '
-                    'transaction risk scores, multi-account signals, alerts, rules with ready-made packages and recommendations on withdrawals.',
+        # RHS-077: the outcome first; every part is a screen of the demo (score per event, rules that fired, policy bands).
+        'subtitle': 'Catch multi-accounting and risky withdrawals before you pay them out: '
+                    'a risk score for every transaction, the signals behind it and a clear recommendation for your team.',
         'carousel': {'concept': 'Three concept illustrations of Sentinel', 'product': 'Three Sentinel screens'},
         'choose': 'Choose showcase screen', 'show': 'Show {name}', 'roledescription': 'carousel',
         'pause': 'Pause motion', 'resume': 'Resume motion',
@@ -51,10 +72,23 @@ HERO = {
                    ['Multi-account signals', 'Shared IP addresses, cookies and devices'],
                    ['Alerts', 'Triggers and review steps'],
                    ['Rules', 'Ready-made packages and basic rules']]},
+ 'pt': {'section': 'Apresentação da plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
+        'h1': 'Veja o risco. Decida com confiança. <span>Saia na&nbsp;frente.</span>',
+        'subtitle': 'Identifique multicontas e saques de risco antes do pagamento: '
+                    'um score de risco para cada transação, os sinais que o explicam e uma recomendação clara para a sua equipe.',
+        'carousel': {'concept': 'Três ilustrações conceituais do Sentinel', 'product': 'Três telas do Sentinel'},
+        'choose': 'Escolher uma tela', 'show': 'Mostrar {name}', 'roledescription': 'carrossel',
+        'pause': 'Pausar animação', 'resume': 'Retomar animação',
+        'badge': {'concept': ['CONCEITO ILUSTRATIVO', 'DADOS SIMULADOS', 'NÃO É O PRODUTO ATUAL'],
+                  'product': ['DISPONÍVEL', 'INTERFACE DO PRODUTO', 'DADOS SINTÉTICOS']},
+        'values': [['Risco das transações', 'Um nível e um score por evento'],
+                   ['Sinais de multicontas', 'Endereços IP, cookies e dispositivos compartilhados'],
+                   ['Alertas', 'Gatilhos e etapas de análise'],
+                   ['Regras', 'Pacotes prontos e regras básicas']]},
  'es': {'section': 'Presentación de la plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
         'h1': 'Vea el riesgo. Decida con confianza. <span>Anticípese.</span>',
-        'subtitle': 'RHS Labs Sentinel es control de riesgo y fraude para operadores de apuestas regulados: '
-                    'puntuación de riesgo de las transacciones, señales de multicuenta, alertas, reglas con paquetes listos para usar y recomendaciones sobre los retiros.',
+        'subtitle': 'Detecte multicuentas y retiros de riesgo antes de pagarlos: '
+                    'una puntuación de riesgo para cada transacción, las señales que la explican y una recomendación clara para su equipo.',
         'carousel': {'concept': 'Tres ilustraciones conceptuales de Sentinel', 'product': 'Tres pantallas de Sentinel'},
         'choose': 'Elegir una pantalla', 'show': 'Mostrar {name}', 'roledescription': 'carrusel',
         'pause': 'Pausar movimiento', 'resume': 'Reanudar movimiento',
@@ -69,32 +103,38 @@ HERO = {
 # The approved V6 concept images: kept byte for byte (integrity manifest) until the swap.
 HERO_CONCEPT = [
  {'src': '/assets/dashboard-1.webp',
-  'name': {'en': 'Operations overview (concept)', 'es': 'Vista de operaciones (concepto)'},
+  'name': {'en': 'Operations overview (concept)', 'es': 'Vista de operaciones (concepto)', 'pt': 'Visão das operações (conceito)'},
   'alt': {'en': 'Concept illustration, not the current product: an operations dashboard with simulated data.',
-          'es': 'Ilustración conceptual, no el producto actual: un panel de operaciones con datos simulados.'}},
+          'es': 'Ilustración conceptual, no el producto actual: un panel de operaciones con datos simulados.',
+          'pt': 'Ilustração conceitual, não o produto atual: um painel de operações com dados simulados.'}},
  {'src': '/assets/dashboard-2.webp',
-  'name': {'en': 'Investigation workspace (concept)', 'es': 'Espacio de investigación (concepto)'},
+  'name': {'en': 'Investigation workspace (concept)', 'es': 'Espacio de investigación (concepto)', 'pt': 'Espaço de investigação (conceito)'},
   'alt': {'en': 'Concept illustration, not the current product: an investigation dashboard with simulated data.',
-          'es': 'Ilustración conceptual, no el producto actual: un panel de investigación con datos simulados.'}},
+          'es': 'Ilustración conceptual, no el producto actual: un panel de investigación con datos simulados.',
+          'pt': 'Ilustração conceitual, não o produto atual: um painel de investigação com dados simulados.'}},
  {'src': '/assets/dashboard-3.webp',
-  'name': {'en': 'Payments overview (concept)', 'es': 'Vista de pagos (concepto)'},
+  'name': {'en': 'Payments overview (concept)', 'es': 'Vista de pagos (concepto)', 'pt': 'Visão de pagamentos (conceito)'},
   'alt': {'en': 'Concept illustration, not the current product: a payments dashboard with simulated data.',
-          'es': 'Ilustración conceptual, no el producto actual: un panel de pagos con datos simulados.'}},
+          'es': 'Ilustración conceptual, no el producto actual: un panel de pagos con datos simulados.',
+          'pt': 'Ilustração conceitual, não o produto atual: um painel de pagamentos com dados simulados.'}},
 ]
 # Sentinel captures for the swap, front panel first (see tools/capture/hero-swap.mjs).
 HERO_PRODUCT = [
  {'screen': 'sentinel-transactions',
-  'name': {'en': 'Transactions', 'es': 'Transacciones'},
+  'name': {'en': 'Transactions', 'es': 'Transacciones', 'pt': 'Transações'},
   'alt': {'en': 'Sentinel: transaction list with risk levels and scores, with synthetic data.',
-          'es': 'Sentinel: lista de transacciones con niveles y puntuaciones de riesgo, con datos sintéticos.'}},
+          'es': 'Sentinel: lista de transacciones con niveles y puntuaciones de riesgo, con datos sintéticos.',
+          'pt': 'Sentinel: lista de transações com níveis e scores de risco, com dados sintéticos.'}},
  {'screen': 'sentinel-alerts',
-  'name': {'en': 'Alerts', 'es': 'Alertas'},
+  'name': {'en': 'Alerts', 'es': 'Alertas', 'pt': 'Alertas'},
   'alt': {'en': 'Sentinel: alert queue with synthetic alerts.',
-          'es': 'Sentinel: cola de alertas con alertas sintéticas.'}},
+          'es': 'Sentinel: cola de alertas con alertas sintéticas.',
+          'pt': 'Sentinel: fila de alertas com alertas sintéticos.'}},
  {'screen': 'sentinel-rules',
-  'name': {'en': 'Rules', 'es': 'Reglas'},
+  'name': {'en': 'Rules', 'es': 'Reglas', 'pt': 'Regras'},
   'alt': {'en': 'Sentinel: basic rules with ready-made packages and rule categories.',
-          'es': 'Sentinel: reglas básicas con paquetes listos para usar y categorías de reglas.'}},
+          'es': 'Sentinel: reglas básicas con paquetes listos para usar y categorías de reglas.',
+          'pt': 'Sentinel: regras básicas com pacotes prontos e categorias de regras.'}},
 ]
 
 VALUE_ICONS = ['<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/>',
@@ -194,7 +234,7 @@ def hero_panels(state):
 
 
 def language_links(code, cls=None):
- links = [f'<a href="{LANGUAGES[c]["path"]}" data-language="{c}" lang="{c}" aria-label="{LANGUAGES[c]["name"]}"'
+ links = [f'<a href="{LANGUAGES[c]["path"]}" data-language="{c}" lang="{tag(c)}" aria-label="{LANGUAGES[c]["name"]}"'
           + (' aria-current="page"' if c == code and cls else '') + f'>{LANGUAGES[c]["label"]}</a>' for c in published()]
  return links
 
@@ -240,7 +280,9 @@ def render_header(code):
  html = replace_once(html, v['main_menu'], f'aria-label="{esc(p["main_menu"])}"')
  html = replace_once(html, v['open_navigation'], f'aria-label="{esc(p["open_navigation"])}" data-label-open="{esc(p["open_navigation"])}" data-label-close="{esc(p["close_navigation"])}"')
  html = replace_once(html, v['languages'], '<span class="lang">' + ' · '.join(language_links(code)) + '</span>')
- html = replace_once(html, v['nav_close'], '<span class="rhs-mobile-language">' + ' · '.join(language_links(code)) + '</span></nav>')
+ # WhatsApp in the phone menu only (RHS-076); the desktop header keeps the demo button alone.
+ whatsapp = f'<a class="rhs-nav-whatsapp" href="{esc(whatsapp_href(code))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp-menu">{icon("whatsapp")}WhatsApp<span class="rhs-sr"> {COPY[code]["cta"]["whatsapp_opens"]}</span></a>'
+ html = replace_once(html, v['nav_close'], whatsapp + '<span class="rhs-mobile-language">' + ' · '.join(language_links(code)) + '</span></nav>')
  cta = COPY[code]['cta']
  html = replace_once(html, v['cta'], f'<a class="btn sm" href="{esc(mailto(code, "demo"))}" data-cta="demo">{cta["demo_short"]}<span class="rhs-sr"> {cta["opens"]}</span> <span aria-hidden="true">↗</span></a>')
  html = replace_once(html, v['links'], ''.join(f'<a href="{href}">{label}</a>' for label, href in p['nav']))
@@ -253,23 +295,104 @@ def render(code, state=None):
  hero, panels = render_hero(code, state)
  header = render_header(code)
  hero_kind = 'product' if (state or {}).get('active') else 'concept'
- languages = ''.join(f'<a href="{LANGUAGES[c]["path"]}" data-language="{c}" lang="{c}"' + (' aria-current="page"' if c == code else '') + f'>{LANGUAGES[c]["label"]}</a>' for c in published())
+ languages = ''.join(f'<a href="{LANGUAGES[c]["path"]}" data-language="{c}" lang="{tag(c)}" aria-label="{LANGUAGES[c]["name"]}"' + (' aria-current="page"' if c == code else '') + f'>{LANGUAGES[c]["label"]}</a>' for c in published())
  og_image = f'/assets/og-image-{code}.jpg' if (ROOT / f'assets/og-image-{code}.jpg').exists() else '/assets/og-image-en.jpg'
  locale_alternates = ''.join(f'<meta property="og:locale:alternate" content="{LANGUAGES[c]["og_locale"]}">' for c in published() if c != code)
- alternates = ''.join(f'<link rel="alternate" hreflang="{c}" href="{LANGUAGES[c]["path"]}">' for c in published())
+ alternates = ''.join(f'<link rel="alternate" hreflang="{tag(c)}" href="{LANGUAGES[c]["path"]}">' for c in published())
  return f'''<!DOCTYPE html>
-<html lang="{code}"><head>
+<html lang="{tag(code)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0A1426">
 <title>{p['title']}</title><meta name="description" content="{p['description']}">
 <link rel="canonical" href="{language['path']}">{alternates}<link rel="alternate" hreflang="x-default" href="/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="RHS Labs"><meta property="og:title" content="{p['title']}"><meta property="og:description" content="{p['description']}"><meta property="og:locale" content="{language['og_locale']}">{locale_alternates}<meta property="og:image" content="{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(p['og_alt'])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_image}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="{panels[0]['src']}" as="image" fetchpriority="high">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preload" href="{panels[0]['src']}" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/hero-v6.css"><link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script><script src="/assets/hero-v6.js" defer></script>
+<script type="application/ld+json">{site_jsonld(code)}</script>
+<script type="application/ld+json">{faq_jsonld(code)}</script>
 </head><body><a class="rhs-skip" href="#platform">{p['skip']}</a>
 {header}<main>{hero}
-{lower_page(code, languages, hero_kind)}</main></body></html>'''
+{lower_page(code, languages, hero_kind, privacy_href(code))}</main></body></html>'''
+
+
+def site_jsonld(code):
+ """Organization and SoftwareApplication structured data (RHS-081): only facts the page states. No rating,
+ review, price or offer: none exists to show."""
+ org = f'{ORIGIN}/#organization'
+ data = {'@context': 'https://schema.org', '@graph': [
+  {'@type': 'Organization', '@id': org, 'name': 'RHS Labs', 'url': f'{ORIGIN}/', 'logo': f'{ORIGIN}/assets/icon-512.png',
+   'email': CONTACT, 'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressCountry': 'BR'}},
+  {'@type': 'SoftwareApplication', '@id': f'{ORIGIN}/#sentinel', 'name': 'Sentinel', 'applicationCategory': 'BusinessApplication',
+   'operatingSystem': 'Web', 'description': PAGE[code]['description'], 'url': ORIGIN + LANGUAGES[code]['path'],
+   'publisher': {'@id': org}}]}  # no inLanguage: on an application it would state the software's language, not the page's
+ return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+def unreviewed(text):
+ """What still marks a privacy text as a draft: the RHS-079 draft notice and placeholders in capitals between
+ brackets, such as [CNPJ] or [TO CONFIRM: ...]. Markdown links, [text](url), are not placeholders."""
+ import re
+ marks = ['draft notice (RHS-079)'] if any(line.startswith('> ') and 'RHS-079' in line for line in text.splitlines()) else []
+ return marks + re.findall(r'\[[A-ZÀ-Ý][A-ZÀ-Ý0-9 .,:/@-]{2,}[^\]]*\](?!\()', text)
+
+
+def privacy_href(code):
+ draft = DRAFTS / f'privacy-{code}.md'
+ if not (PRIVACY_PAGE and draft.exists()):
+  return None
+ # Turning the flag on never publishes an unreviewed draft: the owner fills the placeholders and removes the notice first.
+ left = unreviewed(draft.read_text(encoding='utf-8'))
+ if left:
+  where = draft.relative_to(ROOT).as_posix() if draft.is_relative_to(ROOT) else draft.as_posix()
+  raise SystemExit(f'"privacyPage" is on, but {where} is still a draft: {", ".join(left[:6])}. Nothing was rendered.')
+ return LANGUAGES[code]['path'] + 'privacy/'
+
+
+def inline(text):
+ """Bold, inline code and links of the drafts' Markdown, after escaping."""
+ import re
+ text = esc(text, quote=False)
+ text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+ text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+ return re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', r'<a href="\2">\1</a>', text)
+
+
+def markdown(source):
+ """The small Markdown subset of the drafts: headings, paragraphs, lists and quotes."""
+ html, para, items = [], [], []
+ def flush():
+  if para: html.append('<p>' + inline(' '.join(para)) + '</p>'); para.clear()
+  if items: html.append('<ul>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + '</ul>'); items.clear()
+ for line in source.splitlines():
+  s = line.strip()
+  if not s: flush(); continue
+  if s.startswith('#'):
+   flush(); level = len(s) - len(s.lstrip('#')); html.append(f'<h{level}>{inline(s[level:].strip())}</h{level}>'); continue
+  if s.startswith('- '): para and flush(); items.append(s[2:]); continue
+  if s.startswith('> '): flush(); html.append('<blockquote><p>' + inline(s[2:]) + '</p></blockquote>'); continue
+  if items: items[-1] += ' ' + s
+  else: para.append(s)
+ flush()
+ return '\n'.join(html)
+
+
+def render_privacy(code):
+ language, p = LANGUAGES[code], PAGE[code]
+ body = markdown((DRAFTS / f'privacy-{code}.md').read_text(encoding='utf-8'))
+ title = COPY[code]['footer']['privacy_page']
+ return f'''<!DOCTYPE html>
+<html lang="{tag(code)}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0A1426">
+<title>{esc(title)} — RHS Labs</title><link rel="canonical" href="{language['path']}privacy/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/site.css">
+</head><body class="rhs-legal-page"><header class="rhs-legal-header"><div><a href="{language['path']}">RHS Labs <em>/ Sentinel</em></a></div></header>
+<main class="rhs-legal">{body}</main></body></html>'''
+
+
+def privacy_file(code):
+ path = LANGUAGES[code]['path'].strip('/')
+ return ROOT / ((path + '/') if path else '') / 'privacy/index.html'
 
 
 def route_file(code):
@@ -280,6 +403,14 @@ def route_file(code):
 if __name__ == '__main__':
  check_parity()
  state = hero_state()
+ for code in published(): privacy_href(code)  # an unreviewed privacy draft stops the render before any file is written
  for code in published():
   out = route_file(code); out.parent.mkdir(exist_ok=True, parents=True); out.write_bytes(render(code, state).encode('utf-8'))  # UTF-8 and LF on every system, Windows included
+  # The privacy page exists only while its flag is on; turning it off removes it, so staging never finds an old copy.
+  legal = privacy_file(code)
+  if privacy_href(code):
+   legal.parent.mkdir(exist_ok=True, parents=True); legal.write_bytes(render_privacy(code).encode('utf-8'))
+  elif legal.exists():
+   legal.unlink()
+   if not any(legal.parent.iterdir()): legal.parent.rmdir()
  print('Rendered ' + ', '.join(LANGUAGES[c]['path'] for c in published()) + ' from shared content source.')

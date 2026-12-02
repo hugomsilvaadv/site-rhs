@@ -5,7 +5,10 @@ const fs = require('node:fs'); const path = require('node:path'); const crypto =
 const root = path.join(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'docs/web-studio/evidence/asset-integrity.json'), 'utf8'));
 const concept = ['assets/dashboard-1.webp', 'assets/dashboard-2.webp', 'assets/dashboard-3.webp'];
-for (const page of ['index.html', 'es/index.html']) {
+// Every published page: the routes the root page links with hreflang.
+const routes = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<link rel="alternate" hreflang="(?!x-default)[^"]+" href="\/([^"]*)"/g)].map(m => m[1] + 'index.html');
+assert.ok(routes.length >= 3, 'EN, ES and PT pages');
+for (const page of routes) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   const hero = html.slice(html.indexOf('id="carousel-track"'), html.indexOf('class="carousel-controls"'));
   const images = [...hero.matchAll(/<img src="\/([^"]+)"/g)].map(match => match[1]);
@@ -21,4 +24,4 @@ for (const entry of manifest) {
   assert.equal(buffer.length, entry.bytes, `${entry.file}: size`);
   assert.equal(crypto.createHash('sha256').update(buffer).digest('hex'), entry.sha256, `${entry.file}: SHA-256`);
 }
-console.log('PASS: orbit images match the integrity manifest byte for byte, in order, with a truthful badge (EN/ES)');
+console.log('PASS: orbit images match the integrity manifest byte for byte, in order, with a truthful badge (every published language)');

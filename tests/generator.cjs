@@ -1,5 +1,5 @@
 // Generator contracts that need no browser: the checked-in pages equal the generator output,
-// EN/ES copy keeps the same structure, a third language can be added without being published,
+// EN/ES/PT copy keeps the same structure, another language can be added without being published,
 // and the hero swap only uses approved product captures.
 const { spawnSync } = require('node:child_process'); const path = require('node:path'); const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
@@ -32,7 +32,7 @@ for table in (render.PAGE, render.HERO, sections.COPY):
 for item in render.HERO_CONCEPT + render.HERO_PRODUCT:
     item['name']['xx'] = item['name']['en']; item['alt']['xx'] = item['alt']['en']
 state = render.hero_state()
-results['unpublished_hidden'] = '/xx/' not in render.render('en', state) and render.published() == ['en', 'es']
+results['unpublished_hidden'] = '/xx/' not in render.render('en', state) and render.published() == ['en', 'es', 'pt']
 render.LANGUAGES['xx']['published'] = True
 render.check_parity()
 en, xx = render.render('en', state), render.render('xx', state)
@@ -69,4 +69,4 @@ assert.equal(run.status, 0, run.stderr);
 const results = JSON.parse(run.stdout.trim().split('\n').pop());
 for (const [name, ok] of Object.entries(results)) assert.equal(ok, true, name);
 assert.ok(results.current_en && results.current_es, 'pages regenerated');
-console.log('PASS: generator parity (checked-in pages = output), EN/ES structure guard, unpublished third language, hero swap point (off by default; on only as hero-swap.mjs leaves it, with the capture copies)');
+console.log('PASS: generator parity (checked-in pages = output), EN/ES/PT structure guard, unpublished extra language, hero swap point (off by default; on only as hero-swap.mjs leaves it, with the capture copies)');

@@ -20,6 +20,18 @@ const site = process.env.SITE_URL || 'http://127.0.0.1:8000/';
  assert.equal(await page.locator('html').getAttribute('lang'),'es','the root restores the stored language');
  await page.goto(site+'?lang=en',{waitUntil:'networkidle'});
  assert.equal(await page.locator('html').getAttribute('lang'),'en','an explicit language wins');
+ // Portuguese (Brazil): pt-BR on the page; the language keys are the primary subtag, so pt and pt-BR are one language.
+ await page.locator('#menu-toggle').click();
+ await page.locator('#main-nav [data-language="pt"]').click();
+ await page.waitForURL(/\/pt\/$/);
+ assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+ await page.goto(site,{waitUntil:'networkidle'});
+ await page.waitForURL(/\/pt\/$/);await page.waitForLoadState('networkidle');
+ assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR','the root restores Portuguese');
+ await page.goto(site+'?lang=pt-BR',{waitUntil:'networkidle'});
+ assert.equal(new URL(page.url()).pathname,'/pt/','?lang=pt-BR opens /pt/');
+ await page.goto(site+'?lang=en',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('html').getAttribute('lang'),'en','an explicit language wins over Portuguese');
  // Mobile menu: open, Escape closes and returns focus; labels come from the page.
  const toggle=page.locator('#menu-toggle');
  await toggle.click();
@@ -27,7 +39,7 @@ const site = process.env.SITE_URL || 'http://127.0.0.1:8000/';
  await page.keyboard.press('Escape');
  assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await toggle.getAttribute('aria-label'),'Open navigation');
  assert.ok(await toggle.evaluate(el=>document.activeElement===el),'focus returns to the menu button');
- assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(els=>els.map(a=>a.hash).filter(h=>!document.getElementById(h.slice(1)))),[],'menu anchors exist');
+ assert.deepEqual(await page.locator('#main-nav > a[href^="#"]').evaluateAll(els=>els.map(a=>a.hash).filter(h=>!document.getElementById(h.slice(1)))),[],'menu anchors exist');
  // Tour: click each area; exactly one panel visible and labelled by its tab.
  const tabs=page.locator('#platform [role="tab"]');
  for(let i=0;i<await tabs.count();i++){
@@ -42,8 +54,8 @@ const site = process.env.SITE_URL || 'http://127.0.0.1:8000/';
  assert.match(page.url(),/#tour-customers$/,'the selected area is in the address');
  // Keyboard: arrows, Home and End move the selection and the focus (automatic activation).
  await tabs.first().focus();
- await page.keyboard.press('ArrowRight');assert.equal(await page.evaluate(()=>document.activeElement.id),'tour-tab-connections');
- assert.equal(await page.locator('#tour-connections').isVisible(),true);
+ await page.keyboard.press('ArrowRight');assert.equal(await page.evaluate(()=>document.activeElement.id),'tour-tab-alerts');
+ assert.equal(await page.locator('#tour-alerts').isVisible(),true);
  await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');assert.equal(await page.evaluate(()=>document.activeElement.id),'tour-tab-customers','wraps around');
  await page.keyboard.press('Home');assert.equal(await page.evaluate(()=>document.activeElement.id),'tour-tab-transactions');
  await page.keyboard.press('End');assert.equal(await page.evaluate(()=>document.activeElement.id),'tour-tab-customers');

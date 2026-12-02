@@ -1,5 +1,24 @@
 # Estado real — RHS Labs / Sentinel
 
+## Missão de conversão (2026-12-02)
+
+Objetivo do proprietário: deixar o site o mais profissional e conversor possível para operadoras de apostas reguladas. Trabalho em branches por fase, `feat/site-conv-f1-20261202` a `feat/site-conv-f8-20261202`, cada uma criada a partir da anterior, e publicado num único PR para o `main` (merge autorizado pelo proprietário na missão).
+
+| Fase | Estado |
+|---|---|
+| 1. Contato | Feita (RHS-076). WhatsApp com mensagem no idioma da página no cartão de contato, no menu do celular e num botão flutuante abaixo de 768 px; "Copy email" com confirmação acessível; nota de privacidade sobre o WhatsApp (Meta). Sem link de agenda: o proprietário não informou. |
+| 2. Mensagem | Feita (RHS-077). Subtítulo de resultado no hero, "Problems we solve" com cinco casos e recortes, linguagem de comprador, um aviso só no rodapé e FAQ com oito perguntas e FAQPage. |
+| 3. Visual | Feita (RHS-077, RHS-078). Recortes com `srcset`, imagens próprias para o celular, Connections em bloco largo, matriz de papéis em recorte médio. |
+| 4. Confiança | Feita em parte (RHS-079). Faixa de fatos, bloco "Security and data handling" e linha de contato no rodapé. Pendentes do proprietário: fundadores (Sobre), razão social e CNPJ (rodapé). Política de privacidade em rascunho, fora do ar atrás de `"privacyPage": false`. |
+| 5. Back-office | Pendente: o proprietário não escolheu entre telas e um bloco de roadmap. A seção continua como estava, "em desenvolvimento". |
+| 6. Português | Feita (RHS-080). `/pt/` com paridade completa, `pt-BR`, imagem de compartilhamento própria e seletor EN · ES · PT. |
+| 7. SEO e acessibilidade | Feita (RHS-081). Títulos e descrições com as palavras do comprador, Organization e SoftwareApplication sem nota nem preço, apple-touch-icon e manifest, testes de links, metadados e acessibilidade. |
+| 8. Verificação | Feita (RHS-082). Revisão adversarial das 198 frases factuais (tabela em `evidence/conversion/claims-table.md`), leitura do português por um head de risco de bet brasileira, prints de depois e métricas de laboratório. O Lighthouse não está instalado; as notas oficiais saem do PageSpeed Insights no site publicado. |
+
+Testes: os 19 do README (os 11 anteriores, mais `contact`, `responsive-images`, `privacy`, `links`, `seo` e `a11y`), o autoteste da importação, o da captura e o `hero-swap --check`, no notebook Windows com o Chromium headless 1243 do Playwright.
+
+Pendências do proprietário: razão social e CNPJ, fundadores, link de agenda, a escolha do back-office (fase 5), a revisão jurídica da política de privacidade e as respostas sobre hospedagem, região dos dados, criptografia e LGPD. Melhorias que dependem de uma nova rodada de capturas: prints da interface em português, com formato brasileiro de número e data, o selo das imagens nos três idiomas e exemplos com prazos em dia e coordenação de grupo alta.
+
 ## Quarta rodada das capturas, sem máscara (2026-12-02)
 
 O PR #10 (fase 8) entrou no `main` em 2026-12-02 (`3669c84`, merge do proprietário). Em seguida, o proprietário decidiu que todos os dados do demo são sintéticos e que as imagens mostram tudo o que está na tela (RHS-075). O branch `feat/site-f8-sem-mascara-20261202`, criado a partir do `main`, traz:

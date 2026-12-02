@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "files": {
+    "assets/product/callout-alert-queue-1630.webp": {
+      "source": "assets/product/sentinel-alerts.webp",
+      "sourceSha256": "6798b4da65a1506fcd7961349676a9f95b638a550144166afa52c350473ed314",
+      "rect": [
+        750,
+        120,
+        815,
+        350
+      ],
+      "width": 1630,
+      "height": 772,
+      "bytes": 45366,
+      "quality": 0.82,
+      "sha256": "cbb9bbaa8af11f5688db5d2538cf1494c2b17b9ac468187b6113046d0fd54fa6"
+    },
+    "assets/product/callout-alert-queue-800.webp": {
+      "source": "assets/product/sentinel-alerts.webp",
+      "sourceSha256": "6798b4da65a1506fcd7961349676a9f95b638a550144166afa52c350473ed314",
+      "rect": [
+        750,
+        120,
+        815,
+        350
+      ],
+      "width": 800,
+      "height": 379,
+      "bytes": 16884,
+      "quality": 0.82,
+      "sha256": "1eeba8d50e6dabac363a7f6a114f909ad02e3fa4883ac50f59b1e2d016e2662b"
+    },
+    "assets/product/callout-connections-phone-478.webp": {
+      "source": "assets/product/sentinel-connections.webp",
+      "sourceSha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88",
+      "rect": [
+        266,
+        150,
+        239,
+        350
+      ],
+      "width": 478,
+      "height": 772,
+      "bytes": 27924,
+      "quality": 0.82,
+      "sha256": "63f4e81638e0aebfa37ddf8cccf8fb1f259fbbc240d7a0b646b50f59135817e5"
+    },
+    "assets/product/callout-coordination-760.webp": {
+      "source": "assets/product/sentinel-transaction-detail.webp",
+      "sourceSha256": "a8bcb9de2bf4cf1620392c25e2006e4dc4d6d40ab393619bc00874dd5da72903",
+      "rect": [
+        1175,
+        245,
+        380,
+        525
+      ],
+      "width": 760,
+      "height": 1122,
+      "bytes": 46288,
+      "quality": 0.82,
+      "sha256": "0ea823a30dce5e8e3d8577175bb5bb16e4de216ca9205d54037050279d843bf0"
+    },
+    "assets/product/callout-multi-account-1708.webp": {
+      "source": "assets/product/sentinel-customer-links.webp",
+      "sourceSha256": "47e6911fbd763719a9bfa8a3dac78ddf350a093010d4c2b8137833a8f455f245",
+      "rect": [
+        284,
+        340,
+        854,
+        585
+      ],
+      "width": 1708,
+      "height": 1242,
+      "bytes": 151728,
+      "quality": 0.82,
+      "sha256": "f8c42cca764e310f9154c8317ec7d2648c209328eed575e8c5ef367548ce8c5a"
+    },
+    "assets/product/callout-multi-account-800.webp": {
+      "source": "assets/product/sentinel-customer-links.webp",
+      "sourceSha256": "47e6911fbd763719a9bfa8a3dac78ddf350a093010d4c2b8137833a8f455f245",
+      "rect": [
+        284,
+        340,
+        854,
+        585
+      ],
+      "width": 800,
+      "height": 582,
+      "bytes": 54148,
+      "quality": 0.82,
+      "sha256": "8217af0721d4f210ec9b5809ff6f35a99dd5b7f01e59b182e868cba4d9bb6732"
+    },
+    "assets/product/callout-multi-account-phone-760.webp": {
+      "source": "assets/product/sentinel-customer-overview.webp",
+      "sourceSha256": "04e37b6ac68fa68dd756e1fa5b487746efcd4c61bc599550bb381f3f1616f69d",
+      "rect": [
+        1175,
+        92,
+        380,
+        348
+      ],
+      "width": 760,
+      "height": 768,
+      "bytes": 40216,
+      "quality": 0.82,
+      "sha256": "20aea7e0cf052dfb39aec008c2c5ebc8adf816b4abc9746e3981ac57820a0278"
+    },
+    "assets/product/callout-pix-payer-478.webp": {
+      "source": "assets/product/sentinel-connections.webp",
+      "sourceSha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88",
+      "rect": [
+        266,
+        150,
+        239,
+        595
+      ],
+      "width": 478,
+      "height": 1262,
+      "bytes": 37870,
+      "quality": 0.82,
+      "sha256": "c186bb6d7400f8378e1232a56c213d098776c22e8a65b88485df63d4f4b8dbe6"
+    },
+    "assets/product/callout-pix-payer-phone-478.webp": {
+      "source": "assets/product/sentinel-connections.webp",
+      "sourceSha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88",
+      "rect": [
+        266,
+        515,
+        239,
+        230
+      ],
+      "width": 478,
+      "height": 532,
+      "bytes": 13586,
+      "quality": 0.82,
+      "sha256": "ed6bb0c4520c12166987c4f55cc18557fcdb685883d28e1afda0401e473d7db4"
+    },
+    "assets/product/callout-risk-policy-1600.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "rect": [
+        297,
+        170,
+        1243,
+        100
+      ],
+      "width": 1600,
+      "height": 175,
+      "bytes": 10032,
+      "quality": 0.82,
+      "sha256": "f1291da70024fca8b86ce8aa4a66a66540121c098bc65cc8d6a069391b9fe5d0"
+    },
+    "assets/product/callout-risk-policy-2486.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "rect": [
+        297,
+        170,
+        1243,
+        100
+      ],
+      "width": 2486,
+      "height": 272,
+      "bytes": 17464,
+      "quality": 0.82,
+      "sha256": "14f74ce4979f635285ccef85e73894316d230f473f94209e79058b3bd87ecef4"
+    },
+    "assets/product/callout-risk-policy-800.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "rect": [
+        297,
+        170,
+        1243,
+        100
+      ],
+      "width": 800,
+      "height": 88,
+      "bytes": 4156,
+      "quality": 0.82,
+      "sha256": "93fb37df01767eda8cc1faf078e21ec63e5b9a60c6ec7ba0fc7fdd47d03fbe65"
+    },
+    "assets/product/callout-risk-policy-phone-856.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "rect": [
+        712,
+        212,
+        428,
+        50
+      ],
+      "width": 856,
+      "height": 172,
+      "bytes": 9384,
+      "quality": 0.82,
+      "sha256": "93dbde4e1c8cb1863db0d0f9835994b0c28b4366c276e2b1477c93f30148c622"
+    },
+    "assets/product/callout-roles-1580.webp": {
+      "source": "assets/product/sentinel-roles.webp",
+      "sourceSha256": "a03eca5684b9a4cf9eccb49d984fd68cd1bd98c7066181a8c18327e81355477d",
+      "rect": [
+        540,
+        145,
+        790,
+        625
+      ],
+      "width": 1580,
+      "height": 1322,
+      "bytes": 43216,
+      "quality": 0.82,
+      "sha256": "8c3681be2ba60c157ca41296e33c92f3abc4e86ee8355db6a65a563f615d0287"
+    },
+    "assets/product/callout-roles-800.webp": {
+      "source": "assets/product/sentinel-roles.webp",
+      "sourceSha256": "a03eca5684b9a4cf9eccb49d984fd68cd1bd98c7066181a8c18327e81355477d",
+      "rect": [
+        540,
+        145,
+        790,
+        625
+      ],
+      "width": 800,
+      "height": 669,
+      "bytes": 18030,
+      "quality": 0.82,
+      "sha256": "1af51e1ba23ff202c8668fed42a24287ee2d021504ed3f800708e128dedb437b"
+    },
+    "assets/product/callout-rules-phone-640.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "rect": [
+        556,
+        384,
+        320,
+        188
+      ],
+      "width": 640,
+      "height": 448,
+      "bytes": 16170,
+      "quality": 0.82,
+      "sha256": "d498b41c134a788d47567a0310dcd70b490d962db7446cbc04545a9791e0e482"
+    },
+    "assets/product/callout-withdrawal-1610.webp": {
+      "source": "assets/product/sentinel-transaction-detail.webp",
+      "sourceSha256": "a8bcb9de2bf4cf1620392c25e2006e4dc4d6d40ab393619bc00874dd5da72903",
+      "rect": [
+        340,
+        85,
+        805,
+        685
+      ],
+      "width": 1610,
+      "height": 1442,
+      "bytes": 92914,
+      "quality": 0.82,
+      "sha256": "e616cf94f11d9d4bef9484ba4dccaa2be31ee467a2c066642f3fe1acaa2d1087"
+    },
+    "assets/product/callout-withdrawal-800.webp": {
+      "source": "assets/product/sentinel-transaction-detail.webp",
+      "sourceSha256": "a8bcb9de2bf4cf1620392c25e2006e4dc4d6d40ab393619bc00874dd5da72903",
+      "rect": [
+        340,
+        85,
+        805,
+        685
+      ],
+      "width": 800,
+      "height": 717,
+      "bytes": 33624,
+      "quality": 0.82,
+      "sha256": "352cb83ab88788de4073c768a4696d480c369907169e57f20650d1b2f9070f0b"
+    },
+    "assets/product/callout-withdrawal-phone-690.webp": {
+      "source": "assets/product/sentinel-transaction-detail.webp",
+      "sourceSha256": "a8bcb9de2bf4cf1620392c25e2006e4dc4d6d40ab393619bc00874dd5da72903",
+      "rect": [
+        345,
+        555,
+        345,
+        215
+      ],
+      "width": 690,
+      "height": 502,
+      "bytes": 19224,
+      "quality": 0.82,
+      "sha256": "0b76f6566ac0dfccbeb8c3c95f10dcd5aeb8fb84fe1dcb6d3b356560dc373dbd"
+    },
+    "assets/product/sentinel-alerts-1600.webp": {
+      "source": "assets/product/sentinel-alerts.webp",
+      "sourceSha256": "6798b4da65a1506fcd7961349676a9f95b638a550144166afa52c350473ed314",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 95718,
+      "quality": 0.82,
+      "sha256": "f864a7d98e9ea38d6e68d6152224e349b8593863c92b3f48bc0cb489453699a7"
+    },
+    "assets/product/sentinel-alerts-800.webp": {
+      "source": "assets/product/sentinel-alerts.webp",
+      "sourceSha256": "6798b4da65a1506fcd7961349676a9f95b638a550144166afa52c350473ed314",
+      "width": 800,
+      "height": 500,
+      "bytes": 35864,
+      "quality": 0.82,
+      "sha256": "8e9f7b2c8a419e926546d582b8c0e9fc8901d0f0eb8eba1793651393055d90e8"
+    },
+    "assets/product/sentinel-alerts-mobile-390.webp": {
+      "source": "assets/product/sentinel-alerts-mobile.webp",
+      "sourceSha256": "f2d4332936ff972e47e6ef012332787be57205cc6de0dc6b09b1dcfa135152d1",
+      "width": 390,
+      "height": 844,
+      "bytes": 29810,
+      "quality": 0.82,
+      "sha256": "5e9f4a56fe0b01af44a1dbb5dc27bd15e33e4a0f175213405a00b09ed27520f1"
+    },
+    "assets/product/sentinel-connections-1600.webp": {
+      "source": "assets/product/sentinel-connections.webp",
+      "sourceSha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 103394,
+      "quality": 0.82,
+      "sha256": "bf36f5a402d4a907d45bd95cd6660bb63395ba65b81d6cae54e1846ad7111037"
+    },
+    "assets/product/sentinel-connections-800.webp": {
+      "source": "assets/product/sentinel-connections.webp",
+      "sourceSha256": "5a1ef529f4293c6ca9543930ab289556f071764733a41bb8ddcfc760566b2b88",
+      "width": 800,
+      "height": 500,
+      "bytes": 34134,
+      "quality": 0.82,
+      "sha256": "3e076f9e28c0df2a8ea728c4419f89ab0c21762d0d941e93c2f89b31043ec933"
+    },
+    "assets/product/sentinel-customer-1600.webp": {
+      "source": "assets/product/sentinel-customer.webp",
+      "sourceSha256": "a09d8e1894e321533ff5eca90cbf18beb570362b481d79164dc99f9fed7b77dd",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 96398,
+      "quality": 0.82,
+      "sha256": "49f81b580d40d86b7f34f1eef9ad5b13f38caba85230e04b01cc39bc87f47881"
+    },
+    "assets/product/sentinel-customer-800.webp": {
+      "source": "assets/product/sentinel-customer.webp",
+      "sourceSha256": "a09d8e1894e321533ff5eca90cbf18beb570362b481d79164dc99f9fed7b77dd",
+      "width": 800,
+      "height": 500,
+      "bytes": 34046,
+      "quality": 0.82,
+      "sha256": "edebdc3cdbadfaa7e14edec91a7253ed4ba10fe6528bc1fe1de2077fc31210b6"
+    },
+    "assets/product/sentinel-customer-mobile-390.webp": {
+      "source": "assets/product/sentinel-customer-mobile.webp",
+      "sourceSha256": "0636f5d6bddd9ab48909432b898c600a5ac84fdec372401893762ddb216a7ce3",
+      "width": 390,
+      "height": 844,
+      "bytes": 24766,
+      "quality": 0.82,
+      "sha256": "95d11071f99154857d8c2e1391c580199088123f89e2197f64aea92070d89e76"
+    },
+    "assets/product/sentinel-rules-1600.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 83318,
+      "quality": 0.82,
+      "sha256": "3d6950e07df0173ca69095df710327398d75a9d7330339e71951f31bd9f36f15"
+    },
+    "assets/product/sentinel-rules-800.webp": {
+      "source": "assets/product/sentinel-rules.webp",
+      "sourceSha256": "c0445cfa06ba57e97d737a0cae8ee2479b698b67cfe7a2a8b59d9fcefa76e2a5",
+      "width": 800,
+      "height": 500,
+      "bytes": 29282,
+      "quality": 0.82,
+      "sha256": "556294135a04403914d4585ce16d814cc6f55d14e7c99e85225accb61cfe609d"
+    },
+    "assets/product/sentinel-transactions-1600.webp": {
+      "source": "assets/product/sentinel-transactions.webp",
+      "sourceSha256": "5badd4ac1a27ae1193573086b25c16ac5aa80e15c74263007d70247d2ef3a036",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 101506,
+      "quality": 0.82,
+      "sha256": "12c605029e51bf58b87678321b74cb0c61658eb0d126521d8fbefde2fbdd7707"
+    },
+    "assets/product/sentinel-transactions-800.webp": {
+      "source": "assets/product/sentinel-transactions.webp",
+      "sourceSha256": "5badd4ac1a27ae1193573086b25c16ac5aa80e15c74263007d70247d2ef3a036",
+      "width": 800,
+      "height": 500,
+      "bytes": 37236,
+      "quality": 0.82,
+      "sha256": "81c8ab6a9de58114ec2dbdf456adedede6ac0fa2640c93b4fe653521a35ba651"
+    },
+    "assets/product/sentinel-withdrawals-mobile-390.webp": {
+      "source": "assets/product/sentinel-withdrawals-mobile.webp",
+      "sourceSha256": "57de8514d2f864e220129429731c891a19baa9d1f53670da979209b84e8f81fa",
+      "width": 390,
+      "height": 844,
+      "bytes": 29746,
+      "quality": 0.82,
+      "sha256": "c02a4c292ad0bda7e40a9aefc2382fb37c24237d944b485062add4cad71e8aa3"
+    }
+  }
+}

@@ -20,7 +20,7 @@ Um coordenador pode combinar skills de forma sequencial, mas **não deve deixar 
 ## Regras não negociáveis
 1. Preservar o `main` e o deployment de produção até aprovação explícita de publicação; mudanças em branch/preview.
 2. Não inventar clientes, números, integrações, certificações, funcionalidade entregue, homologação ou demonstração real.
-3. Site comercial em **inglês e espanhol** nesta fase; não adicionar português sem decisão expressa.
+3. Site comercial em **inglês, espanhol e português do Brasil** (`/`, `/es/`, `/pt/`), com paridade completa entre os três (RHS-080). O x-default continua inglês e não há redirecionamento automático pelo idioma do navegador; só a escolha feita no seletor fica guardada. Outro idioma só com decisão expressa.
 4. Produto **em desenvolvimento**; diferenciar mockup/simulação de tela funcional e evitar promessas de disponibilidade imediata.
 5. RHS Labs é a empresa; Sentinel é o produto. Módulos: Core, Payments, Intelligence e Fraud; Complete é combinação comercial.
 6. Identidade: azul-marinho e verde-água; alta qualidade enterprise; Chainalysis foi referência de sofisticação, **não copiar componentes ou composição**.
