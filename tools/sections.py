@@ -20,6 +20,7 @@ CONTACT = 'sales@rhs-labs.com'
 # The owner's WhatsApp Business number (+55 31 99587-1227) and the company page (RHS-076). Plain links: no script,
 # no tracking.
 WHATSAPP = '5531995871227'
+WHATSAPP_DISPLAY = '+55 31 99587-1227'
 LINKEDIN = 'https://www.linkedin.com/company/145373465'
 # The registered placeholders (tools/capture/placeholders.json): a file that still matches one is never shown.
 PLACEHOLDERS = json.loads((ROOT / 'tools/capture/placeholders.json').read_text(encoding='utf-8'))['files']
@@ -123,7 +124,6 @@ PROBLEM_SHOTS = [('callout-multi-account', 'callout-multi-account-phone'), ('cal
                  ('callout-coordination', None), ('callout-withdrawal', 'callout-withdrawal-phone'),
                  ('callout-alert-queue', 'sentinel-alerts-mobile')]
 CONNECTIONS_SHOT, CONNECTIONS_PHONE = 'sentinel-connections', 'callout-connections-phone'
-SECURITY_ICONS = ['users', 'person', 'record', 'api']
 SECURITY_SHOT = 'callout-roles'  # the top of the permission matrix, medium size beside the access points (RHS-078)
 MODULE_CARDS = [('fraud', 'fraud', '#platform', 'available'), ('core', 'core', '#back-office', 'development'),
                 ('payments', 'payments', '#back-office', 'development'), ('intelligence', 'chart', '#back-office', 'development')]
@@ -138,6 +138,7 @@ MAP_SHOT = 'sentinel-customer'
 COPY = {
 'en': {
  'status': {'available': 'Available', 'development': 'In development'},
+ 'trust': {'label': 'Sentinel at a glance', 'items': ['Built for regulated betting operators', 'Your team decides', 'Role-based access and activity log', 'Synthetic demo data']},
  'problems': {'head': ['PROBLEMS WE SOLVE', 'What Sentinel helps<br><em>your team catch.</em>', 'Each case shows a real Sentinel screen from the demo, with synthetic data.'],
   'cases': [['One person, many accounts.', 'Sentinel links accounts that share a device, browser, cookie or IP address, or that take turns on the same device, and gives each customer a multi-account verdict with a confidence level.', 'Sentinel: shared browser and device signals of a customer next to the multi-account verdict, Strong signs of MA, with 90% confidence, in synthetic data.'],
             ['The same Pix payer behind several accounts.', 'Connections also links accounts that share the same Pix payer, next to device, device hand-off, browser, cookie and IP address, and groups linked accounts into persons.', 'Sentinel: persons grouped from linked accounts and the link types, Pix payer first, in synthetic data.'],
@@ -187,10 +188,14 @@ COPY = {
             ['Label and verdict', 'Your team labels each outcome as fraud or legitimate, which shows how accurate the rules are; each withdrawal also shows the customer\'s multi-account verdict.']],
   'alt': 'Sentinel: the decision bands of a risk policy, from approve to reject, with synthetic data.'},
  'security': {'head': ['ACCESS & INTEGRATION', 'Access by role.<br><em>Activity on record.</em>', 'Your team works through roles built from a permission matrix, and the activity log keeps each person\'s sign-ins and the screens they opened. Integration settings cover API keys, webhooks and field mapping.'],
-  'items': [['Roles and permissions', 'A permission matrix by role.'],
-            ['Teammates', 'The list of your team\'s users.'],
-            ['Activity log', 'Sign-ins and the screens and customer files opened.'],
-            ['Integration settings', 'API keys, webhooks and field mapping.']],
+  'facts_title': 'Security and data handling',
+  'facts': ['Roles and permissions: Administrator and Fraud analyst built in, and roles you create from a permission matrix.',
+            'An activity log of who did what: sign-ins, screens and customer files opened, list changes and new alert triggers.',
+            'Production and Sandbox environments, with API keys you create and revoke and can limit to your IP addresses.',
+            'Webhooks to your systems, with a delivery report and a signing secret.',
+            'Sign-in controls: sign-out after an idle time and an optional list of allowed IP addresses.',
+            'A separate permission to erase personal data, held by administrators by default.',
+            'An emergency pause for the SDK: your pages stop sending data to Sentinel in seconds and keep working.'],
   'arch': [['Your platform', 'Sends its transactions'], ['Sentinel', 'Scores, recommends and alerts'], ['Your team', 'Reviews and labels'], ['Webhooks', 'From Sentinel to your systems']], 'arch_title': 'How a transaction travels',
   'alt': 'Sentinel: the permission matrix by role.'},
  'modules': {'head': ['MODULES', 'Sentinel, available.<br><em>The PAM back-office, in development.</em>', 'Fraud, the risk and fraud control described above, is available. Core, Payments and Intelligence make up the PAM back-office, in development.'],
@@ -229,7 +234,7 @@ COPY = {
   'items': [['Does Sentinel block withdrawals?', 'No. Sentinel scores each withdrawal and recommends approve, verify, manual queue or reject; your team approves or rejects it in your own platform. Sentinel can also open an alert and notify your systems through webhooks.'],
             ['How does Sentinel connect to my platform?', 'Your platform sends its events through the API, or through a native endpoint with a field mapping that translates your format on arrival. Sentinel\'s SDK on your pages adds device and browser signals, and webhooks send decisions, labels and alerts back to your systems. We set it up with you during the pilot.'],
             ['What data does my platform need to send?', 'The events you want scored, such as sign-ups, logins, deposits, withdrawals and bets, with the account and the amount. The field mapping takes them in your own format; device and browser signals come from the SDK on your pages.'],
-            ['Where is the data stored, and how is it handled (LGPD)?', 'Inside Sentinel, access depends on each person\'s role, the activity log records who did what, and a separate permission lets administrators erase personal data. Hosting, data location and the data-processing terms are set out with you before a pilot.'],
+            ['Where is the data stored, and how is it handled (LGPD)?', 'Inside Sentinel, access depends on each person\'s role, the activity log records who did what, and a separate permission lets administrators erase personal data. Hosting and data-processing details are confirmed with you before any pilot.'],
             ['Can I adjust the rules and my risk policy?', 'Yes. Start from a ready-made package (Essential, Balanced or Strict), change each recipe\'s value, level and status, test it on past events, or write your own rules in the full editor. We go over the bands of your risk policy with you during setup.'],
             ['How does a pilot work?', 'We map your operation and the transactions to score, choose a starting package and the alert triggers with you, connect your platform, and then your team works day to day, with regular rule reviews.'],
             ['Do you work with operators outside Brazil?', 'Sentinel\'s screens are in English and Portuguese, and the currency and time zone are settings. The demo is set up for Brazil, with Pix, CPF and a rule category for Brazilian regulation. Tell us your jurisdiction and we will tell you what applies.'],
@@ -239,10 +244,12 @@ COPY = {
              'concept': 'The dashboards at the top of the page are concept illustrations with simulated data, not the current product.',
              'product': 'Product screens show synthetic demo data.',
              'map': 'Map in the customer screen: © OpenStreetMap contributors.'},
+  'contact': 'Contact', 'location': 'Brazil', 'privacy_page': 'Privacy policy',
   'privacy': 'Privacy & inquiries', 'privacynote': 'This static website has no inquiry form or analytics tracker. Only your language preference is stored in this browser. Email links open your own email app; the WhatsApp links open WhatsApp, a third-party service run by Meta. Please do not share player personal data through either channel. Organizational and data-handling details are confirmed before any pilot.'},
 },
 'es': {
  'status': {'available': 'Disponible', 'development': 'En desarrollo'},
+ 'trust': {'label': 'Sentinel en pocas palabras', 'items': ['Pensado para operadores de apuestas regulados', 'Su equipo decide', 'Acceso por rol y registro de actividad', 'Datos de demostración sintéticos']},
  'problems': {'head': ['PROBLEMAS QUE RESOLVEMOS', 'Lo que Sentinel ayuda<br><em>a detectar a su equipo.</em>', 'Cada caso muestra una pantalla real de Sentinel en la demostración, con datos sintéticos.'],
   'cases': [['Una persona, muchas cuentas.', 'Sentinel vincula las cuentas que comparten dispositivo, navegador, cookie o dirección IP, o que se turnan en el mismo dispositivo, y da a cada cliente un veredicto de multicuenta con un nivel de confianza.', 'Sentinel: señales de navegador y dispositivo compartidos de un cliente junto al veredicto de multicuenta, Strong signs of MA, con 90 % de confianza, con datos sintéticos.'],
             ['El mismo pagador de Pix detrás de varias cuentas.', 'Connections también vincula las cuentas que comparten el mismo pagador de Pix, además de dispositivo, cambio de dispositivo, navegador, cookie y dirección IP, y agrupa las cuentas vinculadas en personas.', 'Sentinel: personas agrupadas a partir de cuentas vinculadas y los tipos de vínculo, con el pagador de Pix primero, con datos sintéticos.'],
@@ -292,10 +299,14 @@ COPY = {
             ['Etiqueta y veredicto', 'Su equipo etiqueta cada resultado como fraude o legítimo, lo que muestra cuán precisas son las reglas; cada retiro muestra también el veredicto de multicuenta del cliente.']],
   'alt': 'Sentinel: los rangos de decisión de una política de riesgo, de aprobar a rechazar, con datos sintéticos.'},
  'security': {'head': ['ACCESO E INTEGRACIÓN', 'Acceso por rol.<br><em>Actividad registrada.</em>', 'Su equipo trabaja con roles formados por una matriz de permisos, y el registro de actividad guarda los inicios de sesión de cada persona y las pantallas que abrió. La configuración de integración incluye claves de API, webhooks y mapeo de campos.'],
-  'items': [['Roles y permisos', 'Una matriz de permisos por rol.'],
-            ['Equipo', 'La lista de usuarios de su equipo.'],
-            ['Registro de actividad', 'Los inicios de sesión y las pantallas y fichas de clientes abiertas.'],
-            ['Configuración de integración', 'Claves de API, webhooks y mapeo de campos.']],
+  'facts_title': 'Seguridad y tratamiento de datos',
+  'facts': ['Roles y permisos: Administrator y Fraud analyst de serie, y los roles que usted crea a partir de una matriz de permisos.',
+            'Un registro de actividad de quién hizo qué: inicios de sesión, pantallas y fichas de clientes abiertas, cambios en las listas y nuevos disparadores de alertas.',
+            'Entornos Production y Sandbox, con claves de API que usted crea y revoca y que puede limitar a sus direcciones IP.',
+            'Webhooks hacia sus sistemas, con un informe de entregas y un secreto de firma.',
+            'Controles de acceso: cierre de sesión tras un tiempo de inactividad y una lista opcional de direcciones IP permitidas.',
+            'Un permiso aparte para borrar datos personales, que tienen los administradores por defecto.',
+            'Una pausa de emergencia del SDK: sus páginas dejan de enviar datos a Sentinel en segundos y siguen funcionando.'],
   'arch': [['Su plataforma', 'Envía sus transacciones'], ['Sentinel', 'Puntúa, recomienda y alerta'], ['Su equipo', 'Revisa y etiqueta'], ['Webhooks', 'Desde Sentinel hacia sus sistemas']], 'arch_title': 'El recorrido de una transacción',
   'alt': 'Sentinel: la matriz de permisos por rol.'},
  'modules': {'head': ['MÓDULOS', 'Sentinel, disponible.<br><em>El back-office PAM, en desarrollo.</em>', 'Fraud, el control de riesgo y fraude descrito arriba, está disponible. Core, Payments e Intelligence forman el back-office PAM, en desarrollo.'],
@@ -334,7 +345,7 @@ COPY = {
   'items': [['¿Sentinel bloquea los retiros?', 'No. Sentinel puntúa cada retiro y recomienda aprobar, verificar, cola manual o rechazar; su equipo lo aprueba o lo rechaza en su propia plataforma. Sentinel también puede abrir una alerta y avisar a sus sistemas por webhooks.'],
             ['¿Cómo se conecta Sentinel a mi plataforma?', 'Su plataforma envía sus eventos por la API o por un endpoint nativo con un mapeo de campos que traduce su formato al llegar. El SDK de Sentinel en sus páginas suma señales de dispositivo y navegador, y los webhooks devuelven decisiones, etiquetas y alertas a sus sistemas. Lo configuramos con usted durante el piloto.'],
             ['¿Qué datos debe enviar mi plataforma?', 'Los eventos que quiere puntuar, como registros, inicios de sesión, depósitos, retiros y apuestas, con la cuenta y el monto. El mapeo de campos los recibe en su propio formato; las señales de dispositivo y navegador vienen del SDK en sus páginas.'],
-            ['¿Dónde se guardan los datos y cómo se tratan?', 'Dentro de Sentinel, el acceso depende del rol de cada persona, el registro de actividad guarda quién hizo qué y un permiso aparte permite a los administradores borrar datos personales. El alojamiento, la ubicación de los datos y las condiciones de tratamiento se definen con usted antes de un piloto.'],
+            ['¿Dónde se guardan los datos y cómo se tratan?', 'Dentro de Sentinel, el acceso depende del rol de cada persona, el registro de actividad guarda quién hizo qué y un permiso aparte permite a los administradores borrar datos personales. Los detalles de alojamiento y de tratamiento de datos se confirman con usted antes de cualquier piloto.'],
             ['¿Puedo ajustar las reglas y mi política de riesgo?', 'Sí. Parta de un paquete listo para usar (Essential, Balanced o Strict), cambie el valor, el nivel y el estado de cada receta, pruébela con eventos pasados o escriba sus propias reglas en el editor completo. Repasamos con usted los rangos de su política de riesgo durante la configuración.'],
             ['¿Cómo funciona un piloto?', 'Mapeamos su operación y las transacciones que se van a puntuar, elegimos con usted un paquete inicial y los disparadores de alertas, conectamos su plataforma y luego su equipo trabaja en el día a día, con revisiones periódicas de las reglas.'],
             ['¿Trabajan con operadores fuera de Brasil?', 'Las pantallas de Sentinel están en inglés y portugués, y la moneda y el huso horario son configuraciones. La demostración está preparada para Brasil, con Pix, CPF y una categoría de reglas para la regulación brasileña. Cuéntenos su jurisdicción y le diremos qué se aplica.'],
@@ -344,6 +355,7 @@ COPY = {
              'concept': 'Los paneles de la parte superior son ilustraciones conceptuales con datos simulados, no el producto actual.',
              'product': 'Las pantallas del producto muestran datos sintéticos de demostración.',
              'map': 'Mapa de la pantalla del cliente: © colaboradores de OpenStreetMap.'},
+  'contact': 'Contacto', 'location': 'Brasil', 'privacy_page': 'Política de privacidad',
   'privacy': 'Privacidad y consultas', 'privacynote': 'Este sitio estático no tiene formularios de consulta ni herramientas de analítica. Solo guarda su preferencia de idioma en este navegador. Los enlaces de correo abren su propia aplicación de correo; los de WhatsApp abren WhatsApp, un servicio de terceros operado por Meta. Por favor, no comparta datos personales de jugadores por ninguno de los dos canales. Los detalles organizativos y de tratamiento de datos se confirman antes de cualquier piloto.'},
 },
 }
@@ -352,7 +364,7 @@ FOOTER_LINKS = ['#platform', '#how', '#security', '#modules', '#back-office', '#
 
 def check_structure():
  """The language-independent lists and every language's copy line up item by item (zip would hide a gap)."""
- pairs = lambda c: [(TOUR, c['tour']['tabs']), (PROBLEM_SHOTS, c['problems']['cases']), (HOW_ICONS, c['how']['items']), (SECURITY_ICONS, c['security']['items']),
+ pairs = lambda c: [(TOUR, c['tour']['tabs']), (PROBLEM_SHOTS, c['problems']['cases']), (HOW_ICONS, c['how']['items']),
                     (MODULE_CARDS, c['modules']['cards']), (BACKOFFICE_ICONS, c['backoffice']['items']),
                     (PILOT_ICONS, c['pilot']['steps']), (PRINCIPLE_ICONS, c['about']['principles']), (FOOTER_LINKS, c['footer']['nav'])]
  for code, c in COPY.items():
@@ -550,12 +562,14 @@ def how(t, n):
 
 
 def security(t, n):
+ """Access and integration: the path of a transaction, the role matrix and the security facts the demo shows
+ (RHS-079). Hosting, data location and encryption are not described: the demo does not show them."""
  c = t['security']
- items = ''.join(f'<li><span class="rhs-mini-icon">{icon(ic)}</span><div><h3>{title}</h3><p>{text}</p></div></li>' for ic, (title, text) in zip(SECURITY_ICONS, c['items']))
+ facts = ''.join(f'<li>{icon("check")}<span>{fact}</span></li>' for fact in c['facts'])
  platform, sentinel, team, hooks = c['arch']
  arch = f'<figure class="rhs-arch"><figcaption>{c["arch_title"]}</figcaption><ol><li><b>{platform[0]}</b><small>{platform[1]}</small></li><li><b>{sentinel[0]}</b><small>{sentinel[1]}</small></li><li><b>{team[0]}</b><small>{team[1]}</small></li></ol><p class="rhs-arch-idp rhs-arch-out"><b>{hooks[0]}</b><small>{hooks[1]}</small></p></figure>'
  shot = callout(SECURITY_SHOT, None, c['alt'], ROLES_SIZES, phone_hidden=True) if sources(SECURITY_SHOT) else ''
- return f'''<section id="security" class="rhs-sector rhs-security" data-sector="{n}" data-status="available"><div class="wrap"><div class="rhs-split">{intro(n, c['head'])}<div class="rhs-security-visual">{arch}</div></div><div class="rhs-security-row">{shot}<ul class="rhs-control-grid rhs-security-list">{items}</ul></div></div></section>'''
+ return f'''<section id="security" class="rhs-sector rhs-security" data-sector="{n}" data-status="available"><div class="wrap"><div class="rhs-split">{intro(n, c['head'])}<div class="rhs-security-visual">{arch}</div></div><div class="rhs-security-row">{shot}<div class="rhs-security-facts"><h3>{c['facts_title']}</h3><ul class="rhs-ticks rhs-security-list">{facts}</ul></div></div></div></section>'''
 
 
 def modules(t, n):
@@ -589,14 +603,25 @@ def contact(t, n):
  return f'''<section id="contact" class="rhs-sector rhs-contact" data-sector="{n}"><div class="wrap rhs-split">{intro(n, c['head'])}<div class="rhs-sales-panel"><span class="rhs-icon-box">{icon('layers')}</span><div><h3>{c['sales']}</h3><p>{c['salessub']}</p><p class="rhs-sales-email-row"><a class="rhs-sales-email" href="mailto:{CONTACT}">{CONTACT}</a>{copy_button(lang)}</p></div><div class="rhs-cta-group">{cta_link(lang, 'demo')}{whatsapp_link(lang)}{cta_link(lang, 'pilot', 'btn rhs-cta rhs-cta-alt', arrow=False)}</div><small>{c['emailnote']}</small></div></div></section>'''
 
 
-def footer(t, languages, notice):
+def footer(t, languages, notice, privacy_href=None):
  c = t['footer']
  links = ''.join(f'<a href="{href}">{label}</a>' for href, label in zip(FOOTER_LINKS, c['nav']))
  text = ' '.join(c['notice'][part] for part in notice)
- return f'''<footer class="rhs-footer"><div class="wrap"><div class="rhs-footer-top"><a href="#home" class="rhs-footer-brand">{icon('brand')}<b>RHS Labs <em>/ Sentinel</em></b></a><nav aria-label="{esc(c['nav_label'])}">{links}</nav><div class="rhs-languages">{languages}</div></div><div class="rhs-footer-notes"><p data-notice="{' '.join(notice)}">{text}</p><details id="privacy"><summary>{c['privacy']}</summary><p>{c['privacynote']}</p></details></div></div></footer>'''
+ # Contact and company (RHS-079): legal name and CNPJ join once the owner provides them.
+ contact = (f'<p class="rhs-footer-contact"><b>{c["contact"]}</b><a href="mailto:{CONTACT}">{CONTACT}</a>'
+            f'<a href="{esc(whatsapp_href(t["lang"]))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp-footer">WhatsApp {WHATSAPP_DISPLAY}</a>'
+            f'<a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>{c["location"]}</span></p>')
+ privacy_link = f'<a class="rhs-privacy-link" href="{privacy_href}">{c["privacy_page"]}</a>' if privacy_href else ''
+ return f'''<footer class="rhs-footer"><div class="wrap"><div class="rhs-footer-top"><a href="#home" class="rhs-footer-brand">{icon('brand')}<b>RHS Labs <em>/ Sentinel</em></b></a><nav aria-label="{esc(c['nav_label'])}">{links}</nav><div class="rhs-languages">{languages}</div></div>{contact}<div class="rhs-footer-notes"><p data-notice="{' '.join(notice)}">{text}</p>{privacy_link}<details id="privacy"><summary>{c['privacy']}</summary><p>{c['privacynote']}</p></details></div></div></footer>'''
 
 
-def lower_page(lang, languages='', hero_kind='concept'):
+def trust(t):
+ """The facts strip under the hero (RHS-079): only facts, no client logos."""
+ items = ''.join(f'<li>{icon("check")}<span>{item}</span></li>' for item in t['trust']['items'])
+ return f'<div class="rhs-trust"><ul class="wrap" aria-label="{esc(t["trust"]["label"])}">{items}</ul></div>'
+
+
+def lower_page(lang, languages='', hero_kind='concept', privacy_href=None):
  """Sectors 02–09 and the footer. The single footer notice says what the page's images are."""
  check_structure()
  t = dict(COPY[lang], lang=lang)
@@ -608,4 +633,4 @@ def lower_page(lang, languages='', hero_kind='concept'):
  # One status line for the copy buttons (aria-live) and the floating WhatsApp button, phones only (site.css).
  copy_status = f'<p class="rhs-sr" id="rhs-copy-status" role="status" aria-live="polite" data-done="{esc(cta["copy_done"])}" data-failed="{esc(cta["copy_failed"])}"></p>'
  float_whatsapp = f'<a class="rhs-wa-float" href="{esc(whatsapp_href(lang))}" target="_blank" rel="noopener noreferrer" data-cta="whatsapp-float" aria-label="{esc(cta["whatsapp_float"] + " " + cta["whatsapp_opens"])}">{icon("whatsapp")}</a>'
- return '<div class="rhs-content">\n' + html + '\n' + footer(t, languages, notice) + '\n' + copy_status + float_whatsapp + '\n</div>'
+ return '<div class="rhs-content">\n' + trust(t) + '\n' + html + '\n' + footer(t, languages, notice, privacy_href) + '\n' + copy_status + float_whatsapp + '\n</div>'

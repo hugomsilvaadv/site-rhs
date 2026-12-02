@@ -54,7 +54,15 @@ assert.equal(await p.locator('#connections #tour-connections').count(),1,'#tour-
 assert.equal(await p.locator('#how .rhs-flow-step').count(),6,'six steps of a withdrawal '+where);
 assert.equal(await p.locator('#how .rhs-flow-optional').count(),2,'two steps depend on the settings '+where);
 assert.equal(await p.locator('#how .rhs-capabilities li').count(),4,'four review capabilities '+where);
-assert.equal(await p.locator('#security .rhs-security-list li').count(),4,'four access and integration points '+where);assert.equal(await p.locator('#security .rhs-arch li').count(),3);
+assert.equal(await p.locator('#security .rhs-security-facts h3').count(),1,'the security and data handling block has its title '+where);
+assert.equal(await p.locator('#security .rhs-security-list li').count(),7,'seven security facts the demo shows (RHS-079) '+where);assert.equal(await p.locator('#security .rhs-arch li').count(),3);
+// The facts strip right under the hero: four facts, no client logos or images (RHS-079).
+assert.equal(await p.locator('.rhs-content > .rhs-trust:first-child li').count(),4,'four facts in the strip under the hero '+where);
+assert.equal(await p.locator('.rhs-trust img, .rhs-trust picture').count(),0,'no logos in the facts strip '+where);
+// Footer contact row: e-mail, WhatsApp, LinkedIn and the location; legal name and CNPJ wait for the owner.
+const footer=p.locator('footer .rhs-footer-contact');
+assert.deepEqual(await footer.locator('a').evaluateAll(as=>as.map(a=>new URL(a.href).protocol==='mailto:'?a.href:new URL(a.href).origin+new URL(a.href).pathname)),['mailto:sales@rhs-labs.com','https://wa.me/5531995871227','https://www.linkedin.com/company/145373465'],'footer contact links '+where);
+assert.ok(/Bra[sz]il/.test(await footer.textContent()),'footer location '+where);
 assert.deepEqual(await p.locator('#modules .rhs-product').evaluateAll(els=>els.map(e=>e.dataset.status)),['available','development','development','development'],'Fraud available, the other modules in development '+where);
 assert.deepEqual(await p.locator('#modules .rhs-product .rhs-card-link').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),['#platform','#back-office','#back-office','#back-office']);
 for(const text of await p.locator('#modules .rhs-product p').allTextContents())assert.ok(text.length<190,'module copy stays concise');
@@ -103,10 +111,10 @@ assert.equal(await p.locator('.rhs-footer [data-notice]').count(),1,'one footer 
 // Conversion: "Request a demo" first (header, hero, contact), "Discuss a pilot" second (hero → #pilot, pilot, contact);
 // every e-mail CTA is a pre-filled e-mail with a subject and the template fields, never a form. WhatsApp (RHS-076) is in
 // the phone menu, the contact card and the floating button; tests/contact.cjs checks its number and greeting.
-const all=await p.locator('a[data-cta]').evaluateAll(els=>els.map(a=>({kind:a.dataset.cta,href:a.getAttribute('href'),where:a.closest('header')?'header':a.closest('#home')?'hero':a.closest('section')?.id||'page'})));
+const all=await p.locator('a[data-cta]').evaluateAll(els=>els.map(a=>({kind:a.dataset.cta,href:a.getAttribute('href'),where:a.closest('header')?'header':a.closest('#home')?'hero':a.closest('footer')?'footer':a.closest('section')?.id||'page'})));
 const ctas=all.filter(c=>!c.kind.startsWith('whatsapp'));
 assert.deepEqual(ctas.map(c=>c.where+':'+c.kind),['header:demo','hero:demo','pilot:pilot','contact:demo','contact:pilot'],'CTA placement '+where);
-assert.deepEqual(all.filter(c=>c.kind.startsWith('whatsapp')).map(c=>c.where+':'+c.kind),['header:whatsapp-menu','contact:whatsapp','page:whatsapp-float'],'WhatsApp placement '+where);
+assert.deepEqual(all.filter(c=>c.kind.startsWith('whatsapp')).map(c=>c.where+':'+c.kind),['header:whatsapp-menu','contact:whatsapp','footer:whatsapp-footer','page:whatsapp-float'],'WhatsApp placement '+where);
 assert.equal(await p.locator('#home .hero-buttons a.alt').getAttribute('href'),'#pilot','secondary hero CTA explains how to start');
 const fields=FIELDS[lang];
 for(const c of ctas){const url=new URL(c.href);assert.equal(url.protocol+url.pathname,'mailto:sales@rhs-labs.com');
