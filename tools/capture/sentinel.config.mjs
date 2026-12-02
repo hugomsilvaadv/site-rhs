@@ -28,7 +28,7 @@ export const screens = [
   // Multi-account and device detection may be shown since 2026-11-27 (RHS-062). Personal data, IP addresses and
   // cookie or fingerprint values stay hidden.
   { name: 'sentinel-radar', source: 'radar.png', hero: true, route: 'Radar', review: 'Dashboard; no IP address, cookie or fingerprint value, personal data or place name visible; maps hidden.' },
-  { name: 'sentinel-connections', source: 'connections.png', route: 'Investigate › Connections', review: 'Links between accounts, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.' },
+  { name: 'sentinel-connections', source: 'connections.png', route: 'Investigate › Connections', review: 'The Table tab (RHS-073): each link with the account and the person by ID, strength, shared signals, date and stance; names in the Account and Person columns and in the persons list masked in gray, column labels kept; the note on counting IP addresses per provider (CGNAT) out of the layout; e-mails, IP addresses, cookie and fingerprint values and any place name hidden.' },
   { name: 'sentinel-customer-overview', source: 'customer-overview.png', route: 'Customer file › Overview', review: 'Fraud signals of one customer; name, e-mail, IP addresses, cookie and fingerprint values and any place name hidden; maps hidden.' },
   { name: 'sentinel-customer-links', source: 'customer-links.png', route: 'Customer file › Links', review: 'Linked accounts of one customer, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.' },
 ];

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "capturedAt": "2026-12-01T23:37:06.179Z",
+  "capturedAt": "2026-12-02T01:04:19.607Z",
   "source": {
     "repo": "Sentinel demo (fictitious data)",
     "commit": "-",
@@ -284,14 +284,14 @@
       ],
       "scale": 2,
       "source": "connections.png",
-      "review": "Links between accounts, still visible; names, e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
+      "review": "The Table tab (RHS-073): each link with the account and the person by ID, strength, shared signals, date and stance; names in the Account and Person columns and in the persons list masked in gray, column labels kept; the note on counting IP addresses per provider (CGNAT) out of the layout; e-mails, IP addresses, cookie and fingerprint values and any place name hidden.",
       "file": {
         "path": "assets/product/sentinel-connections.webp",
         "width": 3200,
         "height": 2000,
-        "bytes": 119456,
+        "bytes": 136902,
         "quality": 0.82,
-        "sha256": "af6bf3632d69db08d3c79aa2c0c18d0896a111992fb5b73157416b1183318619"
+        "sha256": "af9e44e5ec59fbc1d3fbb9264bf42fb13ee5d248975e04bd47bfb67c37bce3a8"
       }
     },
     "sentinel-customer-overview": {
