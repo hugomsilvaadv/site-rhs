@@ -18,7 +18,7 @@ const family=src=>src.replace(/-\d+\.webp$/,'.webp'); // a derived size → the 
 const available=name=>isCapture('/assets/product/'+name+'.webp')||Object.keys(derived).some(k=>family('/'+k)==='/assets/product/'+name+'.webp');
 const dims=src=>Object.hasOwn(derived,src.slice(1))?[String(derived[src.slice(1)].width),String(derived[src.slice(1)].height)]:(src.endsWith('-mobile.webp')?['780','1688']:['3200','2000']);
 const entries=srcset=>srcset.split(',').map(s=>s.trim().split(/\s+/)).map(([url,w])=>({url,w:parseInt(w,10)}));
-const FIELDS={en:['Company:','Jurisdiction(s):','Approximate volume','Modules of interest'],es:['Empresa:','Jurisdicción(es):','Volumen aproximado','Módulos de interés'],pt:['Empresa:','Jurisdição','Volume aproximado','Módulos de interesse']};
+const FIELDS={en:['Company:','Jurisdiction(s):','Approximate volume','Modules of interest'],es:['Empresa:','Jurisdicción(es):','Volumen aproximado','Módulos de interés'],pt:['Empresa:','Mercado(s) em que opera','Volume aproximado','Módulos de interesse']};
 const BACKOFFICE={en:/in development and not yet available/,es:/en desarrollo y todavía no están disponibles/,pt:/em desenvolvimento e ainda não estão disponíveis/};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});try{
 // Every published language, from the page's own hreflang links.

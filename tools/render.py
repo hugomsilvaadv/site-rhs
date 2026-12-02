@@ -40,15 +40,15 @@ PAGE = {
         'skip': 'Skip to content', 'back_to_top': 'RHS Labs Sentinel — back to top', 'main_menu': 'Main menu',
         'open_navigation': 'Open navigation', 'close_navigation': 'Close navigation'},
  'pt': {'title': 'RHS Labs Sentinel — Antifraude para bets autorizadas',
-        'description': 'Antifraude para bets: score de risco em cada transação, sinais de multicontas, alertas, '
-                       'regras prontas e recomendações sobre saques para operadoras reguladas.',
+        'description': 'Antifraude para bets autorizadas: controle de risco com score em cada transação, sinais '
+                       'de multicontas, alertas, regras prontas e recomendações sobre saques.',
         'og_alt': 'RHS Labs Sentinel: controle de risco e fraude para operadoras reguladas.',
         'nav': [['Plataforma', '#platform'], ['Como funciona', '#how'], ['Integração', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Pular para o conteúdo', 'back_to_top': 'RHS Labs Sentinel — voltar ao topo', 'main_menu': 'Menu principal',
         'open_navigation': 'Abrir navegação', 'close_navigation': 'Fechar navegação'},
  'es': {'title': 'RHS Labs Sentinel — Antifraude para operadores de apuestas',
-        'description': 'Antifraude para operadores de apuestas: puntuación de riesgo de cada transacción, señales '
-                       'de multicuenta, alertas, reglas listas y recomendaciones de retiros.',
+        'description': 'Antifraude para operadores de apuestas: puntuación de riesgo por transacción, señales de '
+                       'multicuenta, alertas, reglas predefinidas y recomendaciones de retiro.',
         'og_alt': 'RHS Labs Sentinel: control de riesgo y fraude para operadores regulados.',
         'nav': [['Plataforma', '#platform'], ['Cómo funciona', '#how'], ['Integración', '#security'], ['Módulos', '#modules'], ['Back-office', '#back-office'], ['Piloto', '#pilot']],
         'skip': 'Saltar al contenido', 'back_to_top': 'RHS Labs Sentinel — volver al inicio', 'main_menu': 'Menú principal',
@@ -78,12 +78,12 @@ HERO = {
                     'um score de risco para cada transação, os sinais que o explicam e uma recomendação clara para a sua equipe.',
         'carousel': {'concept': 'Três ilustrações conceituais do Sentinel', 'product': 'Três telas do Sentinel'},
         'choose': 'Escolher uma tela', 'show': 'Mostrar {name}', 'roledescription': 'carrossel',
-        'pause': 'Pausar movimento', 'resume': 'Retomar movimento',
+        'pause': 'Pausar animação', 'resume': 'Retomar animação',
         'badge': {'concept': ['CONCEITO ILUSTRATIVO', 'DADOS SIMULADOS', 'NÃO É O PRODUTO ATUAL'],
                   'product': ['DISPONÍVEL', 'INTERFACE DO PRODUTO', 'DADOS SINTÉTICOS']},
         'values': [['Risco das transações', 'Um nível e um score por evento'],
                    ['Sinais de multicontas', 'Endereços IP, cookies e dispositivos compartilhados'],
-                   ['Alertas', 'Gatilhos e passos de revisão'],
+                   ['Alertas', 'Gatilhos e etapas de análise'],
                    ['Regras', 'Pacotes prontos e regras básicas']]},
  'es': {'section': 'Presentación de la plataforma Sentinel', 'eyebrow': 'PLATAFORMA SENTINEL',
         'h1': 'Vea el riesgo. Decida con confianza. <span>Anticípese.</span>',
@@ -325,7 +325,7 @@ def site_jsonld(code):
    'email': CONTACT, 'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressCountry': 'BR'}},
   {'@type': 'SoftwareApplication', '@id': f'{ORIGIN}/#sentinel', 'name': 'Sentinel', 'applicationCategory': 'BusinessApplication',
    'operatingSystem': 'Web', 'description': PAGE[code]['description'], 'url': ORIGIN + LANGUAGES[code]['path'],
-   'inLanguage': tag(code), 'publisher': {'@id': org}}]}
+   'publisher': {'@id': org}}]}  # no inLanguage: on an application it would state the software's language, not the page's
  return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 

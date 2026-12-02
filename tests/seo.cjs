@@ -51,7 +51,7 @@ const get = async rel => { const res = await fetch(new URL(rel, site)); assert.e
   assert.ok(app, `SoftwareApplication ${where}`);
   assert.equal(app.name, 'Sentinel'); assert.equal(app.applicationCategory, 'BusinessApplication');
   assert.equal(app.publisher['@id'], org['@id'], `the application is published by the organization ${where}`);
-  assert.equal(app.inLanguage, tag);
+  assert.ok(!('inLanguage' in app), `no inLanguage on the application: it would state the software's language ${where}`);
   for (const invented of ['aggregateRating', 'review', 'offers', 'award', 'certification']) assert.ok(!(invented in app) && !(invented in org), `no ${invented} ${where}`);
   assert.ok(graph.some(n => n['@type'] === 'FAQPage'), `FAQPage ${where}`);
   // Icons and manifest.
