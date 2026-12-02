@@ -1,5 +1,5 @@
 // Stage only public website files; never publish studio docs, tests, Git metadata or tools.
-import {cp,mkdir,rm,readdir,readFile,writeFile} from 'node:fs/promises';
+import {access,cp,mkdir,rm,readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -14,6 +14,16 @@ if(supplied){
  origin=url.origin;
 }
 if(!origin && process.env.VERCEL_ENV==='production')throw new Error('Production needs PUBLIC_SITE_ORIGIN or Vercel-provided VERCEL_PROJECT_PRODUCTION_URL; do not guess the official domain.');
+// From assets/product/ and assets/hero/, only the files the two pages reference are published (RHS-069): the
+// captures the page does not use and the back-office placeholders stay in the repository, out of the deploy.
+// Every referenced file is checked before public/ is touched: a missing one stops the staging and leaves the
+// last staged site as it was, instead of publishing a page with a broken image.
+const IMAGE_DIRS=['product','hero'];
+const referenced=new Set();
+for(const rel of ['index.html','es/index.html'])for(const m of (await readFile(path.join(root,rel),'utf8')).matchAll(/\/?assets\/(product|hero)\/([A-Za-z0-9._-]+)/g))referenced.add(m[1]+'/'+m[2]);
+const missing=[];
+for(const ref of [...referenced].sort())try{await access(path.join(root,'assets',ref));}catch{missing.push('assets/'+ref);}
+if(missing.length)throw new Error('Referenced images missing: '+missing.join(', ')+'. Restore them or render the pages again; public/ was not changed.');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 for(const name of ['index.html','es','site.css','site.js','robots.txt'])await cp(path.join(root,name),path.join(output,name),{recursive:true});
@@ -22,12 +32,6 @@ await mkdir(path.join(output,'assets'),{recursive:true});
 // never shows one, and the back-office capture plan keeps them only for its own future captures.
 const placeholders=JSON.parse(await readFile(path.join(root,'tools/capture/placeholders.json'),'utf8')).files;
 const placeholder=async rel=>placeholders[rel]!==undefined&&createHash('sha256').update(await readFile(path.join(root,rel))).digest('hex')===placeholders[rel];
-// From assets/product/ and assets/hero/, only the files the two pages reference are published (RHS-069): the
-// captures the page does not use and the back-office placeholders stay in the repository, out of the deploy.
-// A referenced file that is missing stops the staging instead of publishing a page with a broken image.
-const IMAGE_DIRS=['product','hero'];
-const referenced=new Set();
-for(const rel of ['index.html','es/index.html'])for(const m of (await readFile(path.join(root,rel),'utf8')).matchAll(/\/?assets\/(product|hero)\/([A-Za-z0-9._-]+)/g))referenced.add(m[1]+'/'+m[2]);
 for(const name of await readdir(path.join(root,'assets'))){
  if(name.endsWith('-fragment.html')||IMAGE_DIRS.includes(name))continue;
  await cp(path.join(root,'assets',name),path.join(output,'assets',name),{recursive:true});

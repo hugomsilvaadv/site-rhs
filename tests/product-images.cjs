@@ -30,6 +30,13 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
     if (sha(buffer) === registry[rel]) assert.deepEqual([width, height], phone ? [780, 1688] : [3200, 2000], rel + ' placeholder size');
     else assert.ok(Math.abs(width / height - (phone ? 780 / 1688 : 1.6)) < 0.01, rel + ' capture keeps the proportion of its screen');
   }
+  // 1b. every Sentinel image in assets/ is in the capture manifest with the same hash, and every file the manifest
+  //     lists exists: a screen taken out of the plan cannot leave its image behind unnoticed (RHS-069)
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools/capture/sentinel-manifest.json'), 'utf8')).screens;
+  const listed = new Map(Object.values(manifest).flatMap(screen => [screen.file, screen.hero].filter(Boolean)).map(file => [file.path, file.sha256]));
+  const onDisk = ['assets/product', 'assets/hero'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(n => /^sentinel-.*\.webp$/.test(n)).map(n => `${d}/${n}`));
+  for (const rel of onDisk) assert.equal(sha(fs.readFileSync(path.join(root, rel))), listed.get(rel), rel + ' is in the capture manifest with the same hash');
+  for (const rel of listed.keys()) assert.ok(onDisk.includes(rel), rel + ' is listed in the manifest and exists');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhs-product-images-'));
   let server; const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
@@ -104,11 +111,15 @@ const webpSize = b => { const c = b.toString('ascii', 12, 16); if (c === 'VP8X')
     assert.equal(staged.status, 0, staged.stderr);
     for (const name of ['dashboard-1.webp', 'dashboard-2.webp', 'dashboard-3.webp']) assert.ok(!fs.existsSync(path.join(dir, 'public/assets', name)), name + ' is not published after the swap');
     for (const name of HERO) assert.ok(fs.existsSync(path.join(dir, 'public/assets/hero', name + '.webp')), name + ' hero copy is published');
-    // a referenced image that is missing stops the staging instead of publishing a broken page
+    // a referenced image that is missing stops the staging before public/ is touched: the last staged site stays
+    const listing = dirPath => fs.readdirSync(path.join(dir, dirPath)).sort();
+    const lastHero = listing('public/assets/hero'); const lastAssets = listing('public/assets');
     fs.rmSync(path.join(dir, `assets/hero/${HERO[2]}.webp`));
     const broken = spawnSync(process.execPath, ['tools/stage.mjs'], { cwd: dir, encoding: 'utf8', env: { ...process.env, PUBLIC_SITE_ORIGIN: '' } });
     assert.notEqual(broken.status, 0, 'staging stops when a referenced image is missing');
-    assert.match(broken.stderr, /ENOENT/, 'the missing file is reported');
-    console.log('PASS: 30 back-office placeholders at the final paths, never shown nor published; an imported Sentinel capture appears after rendering again (desktop and phone); only referenced captures are published and a missing one stops the staging; hero swap refuses missing copies, rewrites the integrity manifest, turns the product badge on and unpublishes the concept dashboards');
+    assert.deepEqual(listing('public/assets/hero'), lastHero, 'the last staged hero copies are left as they were');
+    assert.deepEqual(listing('public/assets'), lastAssets, 'nothing else in public/assets changes (no concept dashboard comes back)');
+    assert.ok(broken.stderr.includes(`Referenced images missing: assets/hero/${HERO[2]}.webp`), 'the missing file is named');
+    console.log('PASS: 30 back-office placeholders at the final paths, never shown nor published; an imported Sentinel capture appears after rendering again (desktop and phone); only referenced captures are published and a missing one stops the staging before public/ changes; every Sentinel image matches the capture manifest; hero swap refuses missing copies, rewrites the integrity manifest, turns the product badge on and unpublishes the concept dashboards');
   } finally { server?.kill(); await browser.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
