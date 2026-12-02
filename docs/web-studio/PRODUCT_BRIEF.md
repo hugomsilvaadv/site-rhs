@@ -14,7 +14,7 @@ O produto não é apenas um aprovador de saques. Inclui na visão do produto: pe
 - Complete: combinação comercial dos módulos.
 
 ## Comunicação e restrições
-- Inglês/espanhol; português não incluído nesta fase, por escolha estratégica e cautela regulatória.
+- Inglês, espanhol e português do Brasil (RHS-080, missão de conversão de 2026-12-02): o português fala com as operadoras brasileiras, mercado para o qual o demo está preparado (Pix, CPF). O x-default continua inglês, sem redirecionamento automático. A Lei 14.790/2023 e a SPA/MF só aparecem como contexto de mercado, nunca como promessa de conformidade.
 - Público B2B; não promover apostas ao consumidor final, ou direcionar usuários brasileiros a plataformas.
 - Aviso global de desenvolvimento. Dados e telas fictícios; rotular visuais como `Illustrative / Simulated data`.
 - Nunca afirmar IA, fingerprint, integrações com terceiros, certificações ou capacidade financeira já disponíveis sem validação técnica/documental.
