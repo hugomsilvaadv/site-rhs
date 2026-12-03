@@ -2,7 +2,7 @@
 
 ## Missão de conversão (2026-12-02)
 
-Objetivo do proprietário: deixar o site o mais profissional e conversor possível para operadoras de apostas reguladas. Trabalho em branches por fase, `feat/site-conv-f1-20261202` a `feat/site-conv-f8-20261202`, cada uma criada a partir da anterior, e publicado num único PR para o `main` (merge autorizado pelo proprietário na missão).
+Objetivo do proprietário: deixar o site o mais profissional e conversor possível para operadoras de apostas reguladas. Trabalho em branches por fase, `feat/site-conv-f1-20261202` a `feat/site-conv-f8-20261202`, cada uma criada a partir da anterior, e publicado pelo PR #13 (merge `fb33e4b`, autorizado pelo proprietário na missão), com a correção do cabeçalho no PR seguinte (RHS-083).
 
 | Fase | Estado |
 |---|---|
@@ -13,7 +13,8 @@ Objetivo do proprietário: deixar o site o mais profissional e conversor possív
 | 5. Back-office | Pendente: o proprietário não escolheu entre telas e um bloco de roadmap. A seção continua como estava, "em desenvolvimento". |
 | 6. Português | Feita (RHS-080). `/pt/` com paridade completa, `pt-BR`, imagem de compartilhamento própria e seletor EN · ES · PT. |
 | 7. SEO e acessibilidade | Feita (RHS-081). Títulos e descrições com as palavras do comprador, Organization e SoftwareApplication sem nota nem preço, apple-touch-icon e manifest, testes de links, metadados e acessibilidade. |
-| 8. Verificação | Feita (RHS-082). Revisão adversarial das 198 frases factuais (tabela em `evidence/conversion/claims-table.md`), leitura do português por um head de risco de bet brasileira, prints de depois e métricas de laboratório. O Lighthouse não está instalado; as notas oficiais saem do PageSpeed Insights no site publicado. |
+| 8. Verificação | Feita (RHS-082). Revisão adversarial das 198 frases factuais (tabela em `evidence/conversion/claims-table.md`), leitura do português por um head de risco de bet brasileira, prints de depois e métricas de laboratório. |
+| Publicação | Feita em 2026-12-02 (RHS-083). Conferida no ar nos três idiomas; `links`, `seo` e `contact` passam contra o site publicado; a política de privacidade não está no ar. Lighthouse pelo PageSpeed Insights: desempenho 97, 99 e 98 no celular (EN, ES, PT) e 100 no computador; acessibilidade, práticas recomendadas e SEO em 100 nos seis casos. Correção depois da publicação: o cabeçalho em ES e PT quebrava linhas entre 1001 e 1100 px; o menu do celular passa a valer até 1100 px. |
 
 Testes: os 19 do README (os 11 anteriores, mais `contact`, `responsive-images`, `privacy`, `links`, `seo` e `a11y`), o autoteste da importação, o da captura e o `hero-swap --check`, no notebook Windows com o Chromium headless 1243 do Playwright.
 
